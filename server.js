@@ -33,5 +33,7 @@ app.get('/api/perusahaan', (req, res) => res.json(readDB()));
 app.post('/api/perusahaan', (req, res) => { const d = readDB(); const item = { id: Date.now().toString(), createdAt: new Date().toISOString(), ...req.body }; d.push(item); writeDB(d); res.json({ ok: true, item }); });
 app.put('/api/perusahaan/:id', (req, res) => { let d = readDB(); d = d.map(x => x.id === req.params.id ? { ...x, ...req.body, updatedAt: new Date().toISOString() } : x); writeDB(d); res.json({ ok: true }); });
 app.delete('/api/perusahaan/:id', (req, res) => { writeDB(readDB().filter(x => x.id !== req.params.id)); res.json({ ok: true }); });
+app.get('/api/users', (req, res) => { try { res.json(JSON.parse(require('fs').readFileSync(require('path').join(__dirname,'data','users.json'),'utf8')) } catch(e){ res.json([]) } });
+app.post('/api/users', (req,res)=>{ const f=require('path').join(__dirname,'data','users.json'); let d=[]; try{ d=JSON.parse(require('fs').readFileSync(f,'utf8')) }catch(e){} const u={id:Date.now().toString(),createdAt:new Date().toISOString(),...req.body}; d.push(u); require('fs').mkdirSync(require('path').dirname(f),{recursive:true}); require('fs').writeFileSync(f, JSON.stringify(d,null,2)); res.json({ok:true,item:u}) });
 app.get('/api/health', (req, res) => res.json({ ok: true, app: 'SISDATIN', upload: 'aktif 100% - Railway' }));
 app.listen(PORT, () => console.log('SISDATIN jalan di port ' + PORT));
