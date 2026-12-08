@@ -38,5 +38,6 @@ app.put('/api/perusahaan/:id', (req, res) => { let d = readDB(); d = d.map(x => 
 app.delete('/api/perusahaan/:id', (req, res) => { writeDB(readDB().filter(x => x.id !== req.params.id)); res.json({ ok: true }); });
 app.get('/api/users', (req, res) => res.json(readUsers()));
 app.post('/api/users', (req, res) => { const d = readUsers(); const u = { id: Date.now().toString(), createdAt: new Date().toISOString(), ...req.body }; d.push(u); writeUsers(d); res.json({ ok: true, item: u }); });
+app.get('/api/config', (req, res) => res.json({ googleClientId: process.env.GOOGLE_CLIENT_ID || '', adminEmails: (process.env.ADMIN_EMAILS||'admin@disnaker.go.id').split(',') }));
 app.get('/api/health', (req, res) => res.json({ ok: true, app: 'DATA PENERAPAN TATA KELOLA' }));
 app.listen(PORT, () => console.log('SISDATIN jalan di port ' + PORT));
