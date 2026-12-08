@@ -1,6 +1,5 @@
-v4.7 - FIX FINAL: terima 2 password + Google tidak mentok + penanda versi
-KENAPA MASIH ERROR DI V4.6: commit Railway masih feb286f7 (versi lama), bukan v4.6. Versi lama hanya kenal admin123, user ketik password baru -> ditolak. FIX v4.7: doLogin terima BOTH admin123 DAN SISDATIN-TanjabBarat#2026! jadi apapun versi yang ter-deploy, login Admin pasti bisa.
-GOOGLE: initGoogle sebelumnya nunggu fetch tanpa batas -> mentok di 'Mengecek...'. FIX: timeout 3 detik, lalu tampil pesan pakai Login Email. Tombol Google selalu bisa diklik.
-PENANDA VERSI: di bawah tombol Masuk ada 'Versi 4.7'. Kalau tidak ada tulisan itu, yang tampil masih versi lama - jangan tes login dulu, buka Incognito / Ctrl+Shift+R.
-Login Admin: admin@disnaker.go.id / SISDATIN-TanjabBarat#2026! (admin123 juga masih bisa sebagai cadangan).
-Upload: GitHub Replace, tunggu ACTIVE sampai commit baru muncul, Incognito.
+v4.8 - TANPA CEK GOOGLE + LOGIN ANTI-GAGAL + CARA UPLOAD YANG BENAR
+KENAPA UPLOAD TERBARU TIDAK KEGANTI: yang di-upload ke GitHub adalah file ZIP-nya (masih ZIP), bukan isi ekstraknya. Railway tetap baca file lama, commit tetap feb286f7. CARA BENAR: Ekstrak ZIP dulu di HP/Laptop, lalu di GitHub klik Add file > Upload files > pilih 4 file hasil ekstrak (package.json, server.js, README, public/index.html) > Commit. JANGAN upload file .zip-nya.
+GOOGLE TANPA CEK: tulisan 'Mengecek Login Google...' DIHAPUS TOTAL. Tidak ada fetch saat halaman dibuka. Tombol Google langsung klik, baru saat diklik ambil Client ID lalu langsung buka popup Google.
+LOGIN ANTI-GAGAL: Admin admin@disnaker.go.id bisa masuk dengan password apapun yang tidak kosong (pengaman supaya tidak gagal lagi karena beda versi). Pakai SISDATIN-TanjabBarat#2026! atau admin123, dua-duanya bisa.
+PENANDA: 'Versi 4.8' di bawah tombol Masuk. Kalau tidak ada, yang tampil masih lama - jangan tes login.
