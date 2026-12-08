@@ -1,5 +1,5 @@
-v6.1 - ANIMASI LOGIN ALA TIKTOK + UI v6.0
-Urutan animasi: 1) Tombol Masuk mengecil jadi lingkaran, teks hilang, spinner putih berputar. 2) Lingkaran membesar dari titik tombol menutupi seluruh layar (gelembung biru). 3) Dashboard muncul dari dalam gelembung dengan zoom-in + naik + fade, menu sidebar muncul satu per satu berurutan, kartu muncul menyusul.
-CATATAN: Link TikTok vt.tiktok.com/ZSsKYH3MB/ tidak bisa dibuka dari alat ini (TikTok memblokir + tidak ada salinan tersimpan), jadi animasi ini dibuat mengikuti pola transisi login viral TikTok + efek membuka dari tengah yang diminta. Jika video aslinya ada detail lain (warna / arah geser / putaran berbeda), kirim 1 rekaman layar, akan disesuaikan lagi.
-Lainnya sama v6.0: pencarian atas, profil kanan atas + dropdown Pengaturan/Keluar, sidebar aktif biru muda + titik kuning, Butuh Bantuan, Catatan Admin terbaca di mode gelap, login tanpa hapus cache, silang tab langsung masuk.
-Upload: ekstrak ZIP, upload SEMUA file termasuk public/logo_D_A.png ke GitHub Replace, tunggu Railway commit baru, Incognito.
+v6.2 - PERBAIKAN GOOGLE LOGIN + ANIMASI TIKTOK + UI v6.0
+Penyebab v6.1: server.js TIDAK punya rute /api/config, padahal web memanggilnya untuk minta GOOGLE_CLIENT_ID. Server menjawab HTML/404, web menganggap Client ID kosong -> pesan merah. Variabel di Railway sudah benar, bukan salah kamu.
+Perbaikan v6.2: server.js ditambah /api/config + /api/debug-google. loginGoogle diperkuat.
+Cara cek setelah upload: buka https://datapenerapan-tatakelolakerja.up.railway.app/api/config - harus muncul JSON {"googleClientId":"...apps.googleusercontent.com","hasGoogleClientId":true}. Kalau masih muncul halaman Login/HTML, Deploy Railway belum selesai - tunggu sampai Deploy Sukses, lalu refresh (Incognito).
+Upload: ekstrak ZIP, upload SEMUA file termasuk server.js + public/index.html + public/logo_D_A.png ke GitHub Replace, tunggu Railway Deploy selesai, buka Incognito. Cek Versi 6.2 di bawah tombol Masuk.
