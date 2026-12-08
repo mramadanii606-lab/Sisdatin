@@ -1,6 +1,5 @@
-v5.1 - LOGO A DIPASANG + 3 perubahan v5.0 tetap dipertahankan
-- Logo D Opsi A (lingkaran dinas: D biru dongker + bintang emas + padi emas) dipasang di halaman Login (lingkaran besar) dan di Sidebar (lingkaran kecil). File: public/logo_D_A.png
-- Hapus teks 'Klik langsung...' di bawah tombol Google.
-- Teks versi hanya 'Versi 5.1'.
-- Efek login->dashboard membuka dari TENGAH (circular reveal).
-Upload: ekstrak ZIP, upload SEMUA file hasil ekstrak termasuk public/logo_D_A.png (jangan sampai ketinggalan, kalau tidak logo tidak tampil) ke GitHub Replace, tunggu Railway commit baru, Incognito.
+v6.1 - ANIMASI LOGIN ALA TIKTOK + UI v6.0
+Urutan animasi: 1) Tombol Masuk mengecil jadi lingkaran, teks hilang, spinner putih berputar. 2) Lingkaran membesar dari titik tombol menutupi seluruh layar (gelembung biru). 3) Dashboard muncul dari dalam gelembung dengan zoom-in + naik + fade, menu sidebar muncul satu per satu berurutan, kartu muncul menyusul.
+CATATAN: Link TikTok vt.tiktok.com/ZSsKYH3MB/ tidak bisa dibuka dari alat ini (TikTok memblokir + tidak ada salinan tersimpan), jadi animasi ini dibuat mengikuti pola transisi login viral TikTok + efek membuka dari tengah yang diminta. Jika video aslinya ada detail lain (warna / arah geser / putaran berbeda), kirim 1 rekaman layar, akan disesuaikan lagi.
+Lainnya sama v6.0: pencarian atas, profil kanan atas + dropdown Pengaturan/Keluar, sidebar aktif biru muda + titik kuning, Butuh Bantuan, Catatan Admin terbaca di mode gelap, login tanpa hapus cache, silang tab langsung masuk.
+Upload: ekstrak ZIP, upload SEMUA file termasuk public/logo_D_A.png ke GitHub Replace, tunggu Railway commit baru, Incognito.
