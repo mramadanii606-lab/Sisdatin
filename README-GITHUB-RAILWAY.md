@@ -1,5 +1,5 @@
-v4.4 - FIX TOMBOL MASUK TIDAK JALAN
-PENYEBAB DI VERSI LAMA: Ada pilih peran Admin/Perusahaan. Bawaan = Perusahaan. Isi admin@disnaker.go.id + admin123 lalu klik Masuk saat peran masih Perusahaan = ditolak DIAM-DIAM tanpa pesan. Jadi terasa tombol Masuk mati.
-FIX v4.4: Pilih peran DIHAPUS. doLogin baru kenali peran dari email (admin@disnaker.go.id = Admin, sisanya Perusahaan). Kalau salah, muncul tulisan merah jelas + goyang, tidak diam. Tombol Masuk berubah jadi 'Memproses...' sesaat supaya ketahuan diklik. Enter di kolom Password juga bisa login. State awal dipaksa: Login tampil, Dashboard sembunyi (tidak ditumpuk lagi).
-Login Admin: admin@disnaker.go.id / admin123
+v4.5 - FIX LOGIN BERHASIL TAPI TETAP DI LOGIN + HILANGKAN BAYANGAN & PW OTOMATIS
+PENYEBAB 1 (fatal): v4.4 pakai #app{display:none !important}. !important mengalahkan JS, jadi login berhasil tapi Dashboard tetap sembunyi. FIX: !important DIHAPUS untuk display #auth/#app.
+PENYEBAB 2: Placeholder 'admin@disnaker.go.id' dan 'Masukkan password Anda' dikira isi beneran, padahal kosong. + Chrome autofill isi otomatis + bayangan fokus hitam. FIX: Placeholder diganti 'Tulis email di sini' / 'Tulis password di sini', autocomplete OFF, value dikosongkan saat load, autofill kuning dimatikan, semua box-shadow dihapus, ikon mata tetap 👁️ (tidak jadi 🙈/monyet).
+Login Admin: KETIK manual admin@disnaker.go.id / admin123 (jangan andalkan yang abu-abu).
 Upload: GitHub Replace, tunggu ACTIVE, Incognito / Ctrl+Shift+R.
