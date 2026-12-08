@@ -331,6 +331,86 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .search-drop .sd-head{padding:8px 10px;color:rgba(255,255,255,.55);font-size:11px;letter-spacing:.1em}
 @media(max-width:1000px){ .dash-grid3{grid-template-columns:1fr} .dash-grid2{grid-template-columns:1fr} }
 
+
+/* ===== v7.3 BAR ATAS COKELAT + DASHBOARD PERSIS GAMBAR + EFEK NYATA ===== */
+.topbar{background:linear-gradient(180deg,rgba(255,246,230,.96),rgba(255,238,210,.92)) !important;border:1px solid rgba(160,110,40,.35) !important;box-shadow:0 10px 30px rgba(80,40,0,.25), inset 0 1px 0 rgba(255,255,255,.9) !important}
+.topbar .sidebar-toggle{color:#6b3f0a !important;background:rgba(255,255,255,.6) !important;border-color:rgba(160,110,40,.4) !important}
+.top-search{background:rgba(255,255,255,.75) !important;border:1px solid rgba(160,110,40,.35) !important}
+.top-search input{color:#6b3f0a !important;font-weight:500}
+.top-search input::placeholder{color:#9a6b2f !important}
+.top-search span{color:#8a5a14 !important}
+.top-search span:last-child{color:#8a5a14 !important;background:rgba(255,235,190,.9) !important}
+.bell{color:#8a5a14 !important;background:rgba(255,255,255,.6) !important;border-color:rgba(160,110,40,.35) !important}
+.profile-name{color:#6b3f0a !important;font-weight:700}
+.profile-role{color:#9a6b2f !important}
+.profile-btn{border-color:rgba(160,110,40,.35) !important;background:rgba(255,255,255,.6) !important}
+.profile-btn .chev{color:#8a5a14 !important}
+/* Dashboard persis gambar: kartu cokelat kaca gelap, font Plus Jakarta */
+.dash73{padding:2px}
+.dash73 .dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.dash73 .dash-head h1{font-size:30px !important;color:#fff !important;line-height:1.2}
+.dash73 .dash-head .dash-sub{color:#d6b98a !important;font-size:14px;margin-top:6px}
+.dash73 .head-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip-date{display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.35);border:1px solid rgba(255,200,120,.35);color:#fde68a;border-radius:10px;padding:10px 14px;font-size:14px}
+.btn-tambah{background:linear-gradient(180deg,#fbbf24,#d97706) !important;color:#3a2100 !important;border:1px solid #fde68a !important;border-radius:10px !important;padding:11px 16px !important;font-weight:700 !important;cursor:pointer;box-shadow:0 10px 24px rgba(217,119,6,.45)}
+.btn-tambah:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(217,119,6,.55)}
+.dash73 .dash-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.dash73 .dash-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.d73{background:linear-gradient(165deg, rgba(60,32,0,.72), rgba(20,10,0,.78)) !important;backdrop-filter:blur(24px) !important;border:1px solid rgba(255,200,120,.28) !important;border-radius:18px !important;padding:20px !important;color:#fff;box-shadow:0 20px 44px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,220,150,.25) !important;position:relative;overflow:hidden;animation:cardIn .6s cubic-bezier(.22,1,.36,1) both}
+.d73:nth-child(2){animation-delay:.08s}.d73:nth-child(3){animation-delay:.16s}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.d73:hover{transform:translateY(-2px);border-color:rgba(255,200,120,.5) !important;box-shadow:0 26px 50px rgba(0,0,0,.5), 0 0 30px rgba(245,158,11,.18) !important;transition:.3s}
+.d73 .card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.d73 .card-title{display:flex;gap:12px;align-items:center}
+.d73 .card-title .t-ico{width:44px;height:44px;flex:none;border-radius:12px;background:linear-gradient(180deg,rgba(255,220,150,.25),rgba(120,60,0,.4));border:1px solid rgba(255,200,120,.45);display:grid;place-items:center;font-size:22px}
+.d73 .card-title h3{font-size:19px;font-weight:700;margin:0}
+.badge-verif{background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.45);color:#86efac;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+.badge-belum{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.7);border-radius:999px;padding:7px 12px;font-size:13px}
+.badge-tahap{background:rgba(120,60,0,.35);border:1px solid rgba(255,200,120,.4);color:#fcd34d;border-radius:999px;padding:7px 12px;font-size:13px}
+.link-gold{color:#fbbf24;font-weight:600;font-size:14px;cursor:pointer}
+.link-gold:hover{color:#fde68a}
+/* Status perusahaan */
+.co-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.co-head .co-ico{width:52px;height:52px;flex:none;border-radius:12px;background:linear-gradient(180deg,#f59e0b,#92400e);display:grid;place-items:center;font-size:26px}
+.co-head b{font-size:17px;display:block}
+.co-head small{color:#d6b98a;font-size:13px}
+.co-line{display:flex;gap:10px;align-items:center;color:#fde68a;font-size:14px;margin:8px 0}
+.co-line .ci{width:20px;text-align:center;flex:none}
+/* Progress ring */
+.prog-body{display:flex;gap:16px;align-items:center}
+.prog-ring{width:132px;height:132px;flex:none;position:relative}
+.prog-ring svg{transform:rotate(-90deg)}
+.prog-ring .pr-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.prog-ring .pr-txt b{font-size:30px}
+.prog-ring .pr-txt span{color:#d6b98a;font-size:12px}
+.prog-list{flex:1}
+.prog-item{margin:10px 0}
+.prog-item .pi-top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.prog-item .pi-top span{display:flex;gap:8px;align-items:center}
+.prog-item .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.bar-track2{height:7px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar-fill2{height:100%;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#fbbf24);box-shadow:0 0 12px rgba(245,158,11,.7);width:0%;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
+/* Ringkasan verifikasi */
+.ver-row{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px;margin:10px 0}
+.ver-row .v-ico{width:44px;height:44px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:22px}
+.ver-row b{font-size:14px;display:block}
+.ver-row small{color:#d6b98a;font-size:12px}
+.ver-row .v-num{margin-left:auto;font-size:26px;font-weight:800}
+.v-green{background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.4);color:#4ade80}
+.v-amber{background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.45);color:#fbbf24}
+.v-red{background:rgba(239,68,68,.18);border:1px solid rgba(239,68,68,.45);color:#f87171}
+/* Aktivitas + Dokumen */
+.act-row{display:flex;gap:12px;align-items:flex-start;margin:14px 0}
+.act-row .a-ico{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.act-row b{font-size:14px;display:block}
+.act-row small{color:#d6b98a;font-size:12px}
+.empty-box{border:1.5px dashed rgba(255,200,120,.5);border-radius:14px;padding:28px 16px;text-align:center;margin-top:12px;background:rgba(255,200,120,.06)}
+.empty-box .e-ico{font-size:44px;margin-bottom:10px}
+.empty-box b{font-size:18px;display:block}
+.empty-box p{color:#d6b98a;font-size:13px;margin:6px 0 16px;line-height:1.5}
+.btn-upload2{background:linear-gradient(180deg,#2563eb,#1d4ed8) !important;color:#fff !important;border:0 !important;border-radius:10px !important;padding:12px 18px !important;font-weight:700 !important;cursor:pointer;box-shadow:0 10px 24px rgba(37,99,235,.4)}
+@media(max-width:1000px){ .dash73 .dash-grid3,.dash73 .dash-grid2{grid-template-columns:1fr} .prog-body{flex-direction:column;align-items:flex-start} }
+
 </style><script src="https://accounts.google.com/gsi/client" async defer></script>
 </head><body>
 <div id="reveal"></div>
@@ -346,7 +426,7 @@ document.addEventListener("click", function(e){ var m=document.getElementById("p
 <div class="login-right"><div style="width:100%;max-width:480px"><div class="glass-card" style="position:relative"><div class="glass-avatar">👤</div><h2 id="authTitle" class="auth-title">Selamat Datang</h2><p class="small auth-sub" id="authSub">Silakan masuk untuk mengakses<br>dashboard Anda.</p>
 <div id="registerBox" style="display:none"><div class="field"><span class="f-ico">🏢</span><input id="regNama" placeholder="Nama perusahaan" value="" autocomplete="off"></div><div class="field"><span class="f-ico">✉️</span><input id="regEmail" placeholder="Email" value="" autocomplete="off"></div><div class="field"><span class="f-ico">🔒</span><input id="regPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass');return false;">👁️</button></div><div class="field"><span class="f-ico">🔒</span><input id="regPass2" type="password" placeholder="Ulangi password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass2');return false;">👁️</button></div><p class="small">Pendaftaran hanya untuk Perusahaan. Akun Admin dibuat otomatis oleh sistem.</p><button class="btn-masuk" type="button" onclick="doRegister()">Daftar <span class="arr">→</span></button><p class="glass-foot">Sudah punya akun? <a href="#" onclick="showLogin();return false">Masuk</a></p></div>
 <div id="loginBox"><div><button class="google-btn" type="button" onclick="loginGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.4 0 10.2-2.1 13.7-5.4l-6.3-5.3C29.4 34.8 26.9 36 24 36c-5.1 0-9.4-3.3-10.9-8l-6.5 5C9.9 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.4 4.3-4.8 5.3l6.3 5.3C40.2 35.4 44 30.4 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Continue with Google</button></div><div class="div-atau">atau</div><div class="field"><span class="f-ico">✉️</span><input id="loginEmail" placeholder="Email" value="" autocomplete="off"><span class="f-search">🔍</span></div><div class="field"><span class="f-ico">🔒</span><input id="loginPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('loginPass');return false;" title="Lihat / sembunyikan password">👁️</button></div><div class="row-remember"><label><input type="checkbox" id="rememberMe" checked> Ingat saya</label><a href="#" onclick="forgotPass();return false">Lupa password?</a></div><button class="btn-masuk" id="btnMasuk" type="button" onclick="doLogin();return false;">Masuk <span class="arr">→</span></button><p class="glass-foot">Belum memiliki akun? <a href="#" onclick="showRegister();return false">Hubungi Admin</a></p></div>
-<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 7.2</p></div><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
+<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 7.3</p></div><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
 <div id="app"
 
  class="app" style="display:none"><aside class="sidebar"><div style="display:flex;gap:10px;align-items:center;padding:18px 18px 10px"><div class="sidebar-logo"><img src="/logo_D_A.png" alt="Logo"></div><div><b>DATA PENERAPAN</b><br><span class="small" style="color:#cbd5e1">Tata Kelola Kerja Yang Layak</span></div></div><p class="small" style="color:#94a3b8;padding:0 18px">Dinas Tenaga Kerja - Tanjab Barat</p><div class="side-menu" id="sideMenu"><div id="sidePill" style="opacity:0"></div><div class="side-label">MENU UTAMA</div><div id="menuAdmin" style="display:none"><button data-page="dashAdmin" data-keywords="dashboard admin beranda" onclick="showPage('dashAdmin')"><span class="ico">⊞</span> Dashboard</button><button data-page="users" data-keywords="pengguna terdaftar perusahaan akun" onclick="showPage('users')"><span class="ico">👥</span> Pengguna Terdaftar</button><button data-page="rekap" data-keywords="rekap otomatis laporan excel" onclick="showPage('rekap')"><span class="ico">📊</span> Rekap Otomatis</button><button data-page="verif" data-keywords="verifikasi dokumen cek" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi Dokumen</button></div><div id="menuPerusahaan" style="display:none"><button data-page="dashPerusahaan" data-keywords="dashboard saya beranda" onclick="showPage('dashPerusahaan')"><span class="ico">⊞</span> Dashboard</button><button data-page="form" data-keywords="form upload dokumen profil perusahaan pp pkb lks" onclick="showPage('form')"><span class="ico">🏢</span> Profil Perusahaan</button><button data-page="form" data-keywords="dokumen upload pp pkb lks skala upah bpjs" onclick="showPage('form')"><span class="ico">📄</span> Dokumen</button><button data-page="verif" data-keywords="verifikasi status" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi</button><button data-page="status" data-keywords="status saya layak progress" onclick="showPage('status')"><span class="ico">📊</span> Status Saya</button></div></div><div class="help-card"><h4>Butuh Bantuan?</h4><p>Tim kami siap membantu Anda setiap hari kerja.</p><button class="btn-help" type="button" onclick="contactHelp()">Hubungi Kami →</button></div><p class="help-foot">Senin - Jumat<br>08.00 - 17.00 WIB<br>Disnaker Tanjab Barat</p></aside>
@@ -615,6 +695,118 @@ document.addEventListener('click', function(e){ var drop=document.getElementById
       }
     }catch(e){}
   };
+})();
+</script>
+
+
+<script>
+/* ===== v7.3 DASHBOARD PERSIS GAMBAR - DATA NYATA, EFEK NYATA ===== */
+function fmtDateID(ts){ try{ var d=new Date(ts); var bl=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']; return d.getDate()+' '+bl[d.getMonth()]+' '+d.getFullYear()+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }catch(e){ return ''; } }
+function getActivity(){ try{ return JSON.parse(localStorage.getItem('sisdatin-activity')||'[]'); }catch(e){ return []; } }
+function logActivity(text, ico){
+  try{
+    var a=getActivity(); a.unshift({t:text, ico:ico||'📄', ts:Date.now()}); a=a.slice(0,20);
+    localStorage.setItem('sisdatin-activity', JSON.stringify(a));
+  }catch(e){}
+}
+function realDashData(){
+  var co=null, docs=[];
+  try{ var all=(typeof perusahaan!=='undefined'?perusahaan:[]); if(all && all.length) co=all[all.length-1]; }catch(e){}
+  try{ docs=JSON.parse(localStorage.getItem('sisdatin-docs')||'[]'); }catch(e){}
+  // Dokumen dari data perusahaan (PP, PKB, LKS, Skala Upah, BPJS) -> hitung yang benar-benar terisi
+  var fields=[{k:'pp',label:'PP'},{k:'pkb',label:'PKB'},{k:'lks',label:'LKS'},{k:'upah',label:'Skala Upah'},{k:'bpjs',label:'BPJS'}];
+  var filled=fields.filter(function(f){ return co && co[f.k] && co[f.k].no; });
+  var total=5;
+  var verified=filled.length, menunggu=0, perbaikan=0;
+  // Kalau ada dokumen di localStorage dengan status, pakai itu untuk menunggu/perbaikan
+  try{ docs.forEach(function(d){ if(d.status==='menunggu') menunggu++; if(d.status==='perlu_perbaikan'||d.status==='ditolak') perbaikan++; }); }catch(e){}
+  var hasProfile = !!(co && (co.nama || co.email));
+  var pProfil = hasProfile ? 100 : 0;
+  var pDok = Math.round((filled.length/total)*100);
+  var pTambah = (co && co.alamat) ? 60 : 0;
+  var pct = Math.round((pProfil + pDok + pTambah)/3);
+  if(!hasProfile && filled.length===0){ pct=0; }
+  return {co:co, docs:docs, fields:fields, filled:filled, total:total, verified:verified, menunggu:menunggu, perbaikan:perbaikan, pProfil:pProfil, pDok:pDok, pTambah:pTambah, pct:pct, hasProfile:hasProfile};
+}
+function ringSVG73(pct){
+  var C=2*Math.PI*58; var off=C*(1-pct/100);
+  return '<svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="58" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="11"/><circle id="ringProg" cx="66" cy="66" r="58" fill="none" stroke="url(#g73)" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" style="transition:stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1)" data-off="'+off+'"/><defs><linearGradient id="g73" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fde68a"/></linearGradient></defs></svg>';
+}
+function renderDashboard73(){
+  try{
+    var d=realDashData();
+    var nama=(typeof currentUser!=='undefined'&&currentUser)?(currentUser.nama||currentUser.email||'Perusahaan'):'Perusahaan';
+    var isAdmin=(typeof currentUser!=='undefined'&&currentUser&&currentUser.peran==='admin');
+    var co=d.co||{};
+    var coNama = co.nama || nama;
+    var coBidang = co.bidang || 'Bidang: Belum diisi';
+    var coAlamat = co.alamat || 'Alamat belum diisi — lengkapi profil perusahaan';
+    var coNib = co.nib || 'NIB: Belum diisi';
+    var coTgl = co.tanggal_daftar ? ('Terdaftar: '+co.tanggal_daftar) : 'Belum terdaftar';
+    var lengkap = (d.pct>=100 && d.verified>=d.total);
+    var badge = lengkap ? '<span class="badge-verif">● Terverifikasi</span>' : '<span class="badge-belum">○ Belum Terverifikasi</span>';
+    var today=new Date(); var hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][today.getDay()]; var bln=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][today.getMonth()];
+    var dateStr=hari+', '+today.getDate()+' '+bln+' '+today.getFullYear();
+    var html='<div class="dash73"><div class="dash-head"><div><h1>Selamat datang kembali, '+nama+'</h1><p class="dash-sub">Berikut ringkasan status perusahaan dan kelengkapan dokumen Anda hari ini.</p></div><div class="head-actions"><span class="chip-date">📅 '+dateStr+'</span><button class="btn-tambah" type="button" onclick="showPage(\'form\')">⊕ Tambah Dokumen</button></div></div>';
+    html+='<div class="dash-grid3">';
+    // Status Perusahaan
+    html+='<div class="d73"><div class="card-top"><div class="card-title"><span class="t-ico">🏢</span><h3>Status Perusahaan</h3></div>'+badge+'</div><div class="co-head"><span class="co-ico">🏢</span><div><b>'+coNama+'</b><small>'+coBidang+'</small></div></div><div class="co-line"><span class="ci">📍</span><span>'+coAlamat+'</span></div><div class="co-line"><span class="ci">🪪</span><span>'+coNib+'</span></div><div class="co-line"><span class="ci">📅</span><span>'+coTgl+'</span></div><div style="margin-top:16px"><a class="link-gold" onclick="showPage(\'form\')">Lihat Detail Perusahaan →</a></div></div>';
+    // Progress
+    html+='<div class="d73"><div class="card-top"><div class="card-title"><span class="t-ico">📊</span><h3>Progress Kelengkapan</h3></div><span class="badge-tahap">Tahap Verifikasi</span></div><div class="prog-body"><div class="prog-ring">'+ringSVG73(d.pct)+'<div class="pr-txt"><div><b>'+d.pct+'%</b><br><span>'+(lengkap?'Lengkap':'Belum Lengkap')+'</span></div></div></div><div class="prog-list"><div class="prog-item"><div class="pi-top"><span><span class="dot" style="background:#f59e0b"></span>Data Perusahaan</span><b>'+d.pProfil+'%</b></div><div class="bar-track2"><div class="bar-fill2" data-w="'+d.pProfil+'%"></div></div></div><div class="prog-item"><div class="pi-top"><span><span class="dot" style="background:#fbbf24"></span>Dokumen Legal</span><b>'+d.pDok+'%</b></div><div class="bar-track2"><div class="bar-fill2" data-w="'+d.pDok+'%"></div></div></div><div class="prog-item"><div class="pi-top"><span><span class="dot" style="background:#d6b98a"></span>Informasi Tambahan</span><b>'+d.pTambah+'%</b></div><div class="bar-track2"><div class="bar-fill2" data-w="'+d.pTambah+'%"></div></div></div></div></div><div style="margin-top:16px"><a class="link-gold" onclick="showPage(\'form\')">Lengkapi Sekarang →</a></div></div>';
+    // Ringkasan Verifikasi - dikosongkan untuk akun baru (0/0/0 kalau belum ada data)
+    html+='<div class="d73"><div class="card-top"><div class="card-title"><span class="t-ico">🛡️</span><h3>Ringkasan Verifikasi</h3></div><a class="link-gold" onclick="showPage(\'verif\')">Lihat Semua →</a></div>';
+    html+='<div class="ver-row"><span class="v-ico v-green">✓</span><div><b>Terverifikasi</b><small>'+d.verified+' dokumen</small></div><span class="v-num">'+d.verified+'</span></div>';
+    html+='<div class="ver-row"><span class="v-ico v-amber">◷</span><div><b>Menunggu Verifikasi</b><small>'+d.menunggu+' dokumen</small></div><span class="v-num">'+d.menunggu+'</span></div>';
+    html+='<div class="ver-row"><span class="v-ico v-red">⚠</span><div><b>Perlu Perbaikan</b><small>'+d.perbaikan+' dokumen</small></div><span class="v-num">'+d.perbaikan+'</span></div></div>';
+    html+='</div><div class="dash-grid2">';
+    // Aktivitas Terbaru - dari aktivitas nyata
+    var acts=getActivity();
+    html+='<div class="d73"><div class="card-top"><div class="card-title"><span class="t-ico">🕐</span><h3>Aktivitas Terbaru</h3></div><a class="link-gold" onclick="showPage(\'verif\')">Lihat Semua</a></div>';
+    if(acts.length===0){
+      html+='<div class="empty-box"><div class="e-ico">🕐</div><b>Belum ada aktivitas</b><p>Aktivitas Anda — login, membuka menu, dan mengunggah dokumen — akan tercatat di sini.</p></div>';
+    } else {
+      acts.slice(0,3).forEach(function(a){
+        var cls=a.ico==='✓'?'v-green':(a.ico==='⚠'?'v-red':'v-amber');
+        html+='<div class="act-row"><span class="a-ico '+cls+'">'+a.ico+'</span><div><b>'+a.t+'</b><small>'+fmtDateID(a.ts)+'</small></div></div>';
+      });
+    }
+    html+='</div>';
+    // Dokumen Terbaru - KOSONG kalau belum upload, baru tampil kalau sudah upload
+    var realDocs=[];
+    // Dokumen nyata: dari field perusahaan yang terisi
+    d.filled.forEach(function(f){ realDocs.push({n:f.label+' — '+(d.co[f.k].no||''), t:'Nomor SK: '+(d.co[f.k].no||'-'), s:'Terverifikasi'}); });
+    // + dokumen di localStorage (kalau ada)
+    try{ d.docs.forEach(function(dd){ realDocs.push({n:dd.name||dd.nama||'Dokumen', t:fmtDateID(dd.ts||Date.now()), s:dd.status||'Menunggu Verifikasi'}); }); }catch(e){}
+    html+='<div class="d73"><div class="card-top"><div class="card-title"><span class="t-ico">📄</span><h3>Dokumen Terbaru</h3></div><span class="badge-tahap">'+realDocs.length+' Dokumen</span></div>';
+    if(realDocs.length===0){
+      html+='<div class="empty-box"><div class="e-ico">📁</div><b>Belum ada dokumen</b><p>Dokumen akan muncul di sini<br>setelah Anda upload</p><button class="btn-upload2" type="button" onclick="showPage(\'form\')">⬆ Upload / Perbaiki Dokumen</button></div>';
+    } else {
+      realDocs.slice(0,4).forEach(function(doc){
+        var ok = doc.s==='Terverifikasi';
+        html+='<div class="ver-row"><span class="v-ico" style="background:rgba(255,255,255,.08)">📄</span><div><b>'+doc.n+'</b><small>'+doc.t+'</small></div><span class="badge-verif" style="margin-left:auto;font-size:12px">'+doc.s+'</span></div>';
+      });
+      html+='<div style="margin-top:14px;text-align:center"><button class="btn-upload2" type="button" onclick="showPage(\'form\')">⬆ Upload / Perbaiki Dokumen</button></div>';
+    }
+    html+='</div></div></div>';
+    return html;
+  }catch(e){ return '<p>Gagal memuat dashboard.</p>'; }
+}
+/* Ganti renderDashboard72 dengan versi 73, dan catat aktivitas nyata */
+(function(){
+  window.renderDashboard72 = renderDashboard73;
+  var _origShowPage2 = window.showPage;
+  window.showPage = function(id){
+    try{ _origShowPage2(id); }catch(e){}
+    try{
+      var names={dashPerusahaan:'Membuka Dashboard',dashAdmin:'Membuka Dashboard',form:'Membuka Profil / Dokumen',verif:'Membuka Verifikasi',status:'Membuka Status Saya',rekap:'Membuka Rekap Otomatis',users:'Membuka Pengguna Terdaftar'};
+      if(names[id]) logActivity(names[id], '📄');
+      if(id==='dashPerusahaan' || id==='dashAdmin'){
+        var el=document.getElementById(id); if(el){ el.innerHTML=renderDashboard73(); setTimeout(function(){ document.querySelectorAll('.bar-fill2').forEach(function(b){ b.style.width=b.getAttribute('data-w')||'0%'; }); var r=document.getElementById('ringProg'); if(r) r.style.strokeDashoffset=r.getAttribute('data-off')||'0'; }, 200); }
+      }
+    }catch(e){}
+  };
+  var _origFinish = window.finishLogin;
+  window.finishLogin = function(email, peran, nama){ try{ logActivity('Login berhasil — '+email, '✓'); }catch(e){} try{ if(_origFinish) _origFinish(email, peran, nama); }catch(e){} };
 })();
 </script>
 
