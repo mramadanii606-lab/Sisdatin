@@ -194,6 +194,143 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradi
 @keyframes appEnterTikTok{0%{opacity:0;transform:translateY(34px) scale(.96)}60%{opacity:1;transform:translateY(-4px) scale(1.005)}100%{opacity:1;transform:translateY(0) scale(1)}}
 #app.app-enter{animation:appEnterTikTok .65s cubic-bezier(.22,1,.36,1) both !important}
 
+
+/* ===== v7.1 LOGIN PERSIS CONTOH GLASSY ===== */
+#auth{grid-template-columns:1fr 1fr !important;min-height:100vh !important;background:#0a1f4d !important}
+#auth .login-left{background:linear-gradient(165deg,#0a1f4d 0%,#0d2a66 55%,#0a1f4d 100%) !important;position:relative;overflow:hidden;padding:36px 44px !important;display:flex !important;flex-direction:column !important;justify-content:space-between !important}
+#auth .login-left::before{content:"";position:absolute;right:-120px;top:-80px;width:420px;height:600px;border:1px solid rgba(212,175,55,.35);border-radius:50%;transform:rotate(18deg)}
+#auth .login-left::after{content:"";position:absolute;right:-60px;bottom:-40px;width:520px;height:220px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.35),rgba(212,175,55,.6));border-radius:50% 50% 0 0;transform:rotate(-8deg)}
+#auth .login-left>*{position:relative;z-index:1}
+.login-brand{display:flex;gap:18px;align-items:center}
+.login-brand .logo-big{width:120px !important;height:120px !important;flex:none}
+.login-brand .brand-div{width:2px;align-self:stretch;background:rgba(212,175,55,.7)}
+.login-brand .brand-text{color:#fff}
+.login-brand .brand-text .b1{letter-spacing:.35em;font-size:15px}
+.login-brand .brand-text .b2{font-size:15px;color:#dbeafe}
+.badge-sistem{display:inline-flex;gap:10px;align-items:center;border:1.5px solid #d4af37;color:#fcd34d;border-radius:999px;padding:9px 18px;font-weight:700;letter-spacing:.22em;font-size:12px;margin:28px 0 20px}
+.login-big{color:#fff;font-weight:800;line-height:1.02;letter-spacing:-.01em}
+.login-big .l1{font-size:44px}
+.login-big .l2{font-size:62px;color:#d4af37;background:linear-gradient(180deg,#fde68a,#d4af37,#a16207);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.login-big .l3{font-size:44px}
+.login-big .l4{font-size:44px}
+.login-gold-line{width:110px;height:5px;background:#d4af37;border-radius:99px;margin:18px 0}
+.login-desc{color:#dbeafe;font-size:15px;line-height:1.6;max-width:460px}
+.login-desc2{color:#93c5fd;font-size:14px;line-height:1.6;max-width:460px;margin-top:10px}
+.login-feats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:24px}
+.login-feat{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px}
+.login-feat .f-ico{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;font-size:20px;color:#fcd34d;margin-bottom:8px}
+.login-feat b{color:#fff;font-size:12px;display:block;line-height:1.3}
+.login-feat span{color:#93c5fd;font-size:11px;line-height:1.3;display:block}
+.login-copy{color:#93c5fd;font-size:12px;text-align:center;margin-top:22px}
+#auth .login-right{background:url('/bg-login.webp') center/cover no-repeat !important;position:relative;display:flex !important;align-items:center !important;justify-content:center !important;padding:32px !important}
+#auth .login-right::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,200,120,.15),rgba(120,60,0,.25))}
+#auth .login-right>*{position:relative;z-index:1}
+.glass-card{background:rgba(255,255,255,.72) !important;backdrop-filter:blur(22px) saturate(1.5) !important;-webkit-backdrop-filter:blur(22px) saturate(1.5) !important;border:1.5px solid rgba(255,255,255,.9) !important;border-radius:26px !important;padding:34px 36px !important;box-shadow:0 30px 70px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(255,200,120,.25) !important;width:100%;max-width:480px}
+.glass-card::before{content:"";position:absolute;top:0;left:30px;right:30px;height:2px;background:linear-gradient(90deg,transparent,#fde68a,transparent)}
+.glass-avatar{width:64px;height:64px;margin:0 auto 14px;border-radius:16px;background:linear-gradient(180deg,#fff,#fef3c7);border:1.5px solid rgba(212,175,55,.6);display:grid;place-items:center;font-size:34px;box-shadow:0 10px 24px rgba(212,175,55,.35)}
+.glass-card .auth-title{color:#0a2a66 !important;text-align:center;font-size:38px !important;font-weight:800 !important;letter-spacing:-.02em}
+.glass-card .auth-sub{color:#475569;text-align:center;font-size:15px;line-height:1.5;margin:6px 0 22px}
+.field{position:relative;margin:12px 0}
+.field .f-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:20px;z-index:2}
+.field input{width:100% !important;padding:15px 46px 15px 46px !important;border-radius:12px !important;border:1px solid #e2e8f0 !important;background:#fff !important;font-size:15px !important;color:#0f172a !important;box-shadow:0 2px 8px rgba(0,0,0,.04) !important}
+.field .f-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent !important;border:0 !important;font-size:20px;cursor:pointer}
+.field .f-search{position:absolute;right:44px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:18px}
+.row-remember{display:flex;justify-content:space-between;align-items:center;margin:14px 0;font-size:14px;color:#334155}
+.row-remember label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.row-remember a{color:#1d4ed8;font-weight:600;text-decoration:none}
+.btn-masuk{width:100%;background:linear-gradient(180deg,#1e6fd9,#0a4db3) !important;color:#fff !important;border:0;border-radius:12px !important;padding:15px !important;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 12px 24px rgba(10,77,179,.35)}
+.btn-masuk .arr{margin-left:auto;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.div-atau{display:flex;align-items:center;gap:14px;color:#64748b;font-size:14px;margin:18px 0}
+.div-atau::before,.div-atau::after{content:"";flex:1;height:1px;background:#cbd5e1}
+.google-btn{background:linear-gradient(90deg,#f97316,#f59e0b) !important;color:#fff !important;border:0 !important;border-radius:12px !important;padding:14px !important;font-weight:700 !important;font-size:16px !important}
+.glass-foot{ text-align:center;color:#475569;font-size:13px;margin-top:16px}
+.glass-foot a{color:#1d4ed8;font-weight:700}
+.glass-note{display:flex;gap:8px;align-items:center;justify-content:center;color:#fff;font-size:13px;margin-top:18px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+#authMsg{color:#dc2626 !important}
+@media(max-width:900px){ #auth{grid-template-columns:1fr !important} #auth .login-left{display:none !important} .login-big .l2{font-size:48px} }
+
+
+/* ===== v7.2 DASHBOARD PERSIS CONTOH - KACA GELAP ===== */
+/* Paksa dashboard jadi kaca gelap seperti contoh, apapun mode-nya */
+body{background:#0a0a0a !important}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('/bg-login.webp') center/cover no-repeat !important}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,10,0,.55),rgba(10,5,0,.65)) !important;backdrop-filter:blur(6px)}
+#app{color:#fff !important}
+.main{background:transparent !important}
+.sidebar{background:rgba(10,16,28,.62) !important;backdrop-filter:blur(26px) saturate(1.4) !important;border-right:1px solid rgba(255,255,255,.16) !important}
+.topbar{background:rgba(255,255,255,.08) !important;backdrop-filter:blur(22px) !important;border:1px solid rgba(255,255,255,.16) !important;border-radius:20px !important;margin:14px 14px 0 !important;box-shadow:0 14px 36px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25) !important}
+.topbar .sidebar-toggle{background:rgba(255,255,255,.12) !important;color:#fff !important;border-color:rgba(255,255,255,.25) !important}
+.top-search{background:rgba(255,255,255,.10) !important;border:1px solid rgba(255,255,255,.22) !important}
+.top-search input{color:#fff !important}
+.top-search input::placeholder{color:rgba(255,255,255,.6) !important}
+.top-search:focus-within{border-color:#f59e0b !important;box-shadow:0 0 0 3px rgba(245,158,11,.35), 0 0 24px rgba(245,158,11,.35) !important}
+.profile-btn{background:rgba(255,255,255,.10) !important;border-color:rgba(255,255,255,.22) !important}
+.profile-name{color:#fff !important}
+.profile-role{color:rgba(255,255,255,.65) !important}
+.bell{background:rgba(255,255,255,.10) !important;border-color:rgba(255,255,255,.22) !important}
+/* Kartu dashboard kaca gelap */
+.dash72{padding:6px 2px}
+.dash72 h1{font-size:34px !important;letter-spacing:-.02em;color:#fff}
+.dash72 .dash-sub{color:rgba(255,255,255,.65);font-size:14px;line-height:1.5;margin:4px 0 18px}
+.dash-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.dash-grid2{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}
+.dcard{background:linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.06)) !important;backdrop-filter:blur(24px) !important;border:1px solid rgba(255,255,255,.22) !important;border-radius:20px !important;padding:20px !important;box-shadow:0 18px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.3) !important;color:#fff;position:relative;overflow:hidden}
+.dcard::before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,220,150,.8),transparent)}
+.dcard h3{margin:0;font-size:19px;font-weight:700}
+.dcard .d-sub{color:rgba(255,255,255,.6);font-size:13px;margin:2px 0 14px}
+.dcard .ico-badge{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:12px;background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.45);display:grid;place-items:center;font-size:22px}
+.ring-wrap{display:flex;gap:16px;align-items:center}
+.ring{width:138px;height:138px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .ring-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .ring-txt b{font-size:32px;line-height:1}
+.ring .ring-txt span{font-size:12px;color:#fbbf24}
+.check-list{flex:1}
+.check-list .row{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:13px}
+.check-list .row .ck{width:20px;height:20px;flex:none;border-radius:50%;background:rgba(34,197,94,.25);border:1px solid #22c55e;display:grid;place-items:center;font-size:12px;color:#4ade80}
+.check-list .row small{display:block;color:rgba(255,255,255,.55);font-size:11px}
+.bar-row{margin:14px 0}
+.bar-row .bar-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.bar-track{height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#fbbf24);box-shadow:0 0 14px rgba(245,158,11,.7);transition:width 1s cubic-bezier(.22,1,.36,1)}
+.donut-wrap{display:flex;gap:16px;align-items:center}
+.donut{width:150px;height:150px;flex:none;position:relative}
+.donut svg{transform:rotate(-90deg)}
+.donut .donut-txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.donut .donut-txt b{font-size:26px}
+.donut .donut-txt span{font-size:11px;color:rgba(255,255,255,.6)}
+.legend{flex:1;font-size:13px}
+.legend .lg{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:12px 0}
+.legend .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.pill-valid{display:flex;gap:8px;align-items:center;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);color:#86efac;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:14px}
+.btn-ghost{width:100%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:11px;cursor:pointer;font-weight:600;margin-top:12px}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.link-orange{color:#fbbf24;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none}
+.doc-row{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;margin:10px 0}
+.doc-row .doc-ico{width:42px;height:42px;flex:none;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:11px;color:#fff}
+.doc-row b{font-size:14px;display:block}
+.doc-row small{color:rgba(255,255,255,.55);font-size:12px}
+.badge-ok{background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.4);color:#86efac;border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap}
+.badge-proc{background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.45);color:#fbbf24;border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap}
+.chart-wrap{margin-top:10px}
+.chart-legend{display:flex;gap:16px;justify-content:flex-end;font-size:12px;color:rgba(255,255,255,.65)}
+/* Halaman lain ikut kaca gelap */
+.page .card{background:linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.06)) !important;backdrop-filter:blur(24px) !important;border:1px solid rgba(255,255,255,.22) !important;color:#fff !important}
+.page .card h1,.page .card h2,.page .card h3,.page .card b,.page .card label{color:#fff !important}
+.page .card p,.page .card span,.page .card small{color:rgba(255,255,255,.7) !important}
+.page .card input,.page .card select,.page .card textarea{background:rgba(255,255,255,.92) !important;color:#0f172a !important}
+.page .card .btn,.page .card button{background:linear-gradient(180deg,#1e6fd9,#0a4db3) !important;color:#fff !important}
+/* Pencarian dropdown */
+.search-box{position:relative;flex:1;max-width:520px}
+.search-drop{position:absolute;top:52px;left:0;right:0;background:rgba(15,23,42,.96);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:8px;display:none;z-index:60;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:dropIn .25s ease both}
+@keyframes dropIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.search-drop button{width:100%;text-align:left;background:transparent;border:0;color:#fff;padding:12px;border-radius:10px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.search-drop button:hover{background:rgba(255,255,255,.12)}
+.search-drop button b{font-size:14px}
+.search-drop button small{display:block;color:rgba(255,255,255,.55);font-size:12px}
+.search-drop .sd-head{padding:8px 10px;color:rgba(255,255,255,.55);font-size:11px;letter-spacing:.1em}
+@media(max-width:1000px){ .dash-grid3{grid-template-columns:1fr} .dash-grid2{grid-template-columns:1fr} }
+
 </style><script src="https://accounts.google.com/gsi/client" async defer></script>
 </head><body>
 <div id="reveal"></div>
@@ -205,16 +342,15 @@ window.toggleEye = toggleEye;
 document.addEventListener("keydown", function(e){ if(e.key==="Enter"){ var ae=document.activeElement; if(ae && (ae.id==="loginEmail"||ae.id==="loginPass")){ e.preventDefault(); if(typeof doLogin==="function") doLogin(); } } });
 document.addEventListener("click", function(e){ var m=document.getElementById("profileMenu"); if(m && m.classList.contains("open")){ var btn=e.target.closest(".profile-btn"); if(!btn && !e.target.closest(".profile-menu")){ m.classList.remove("open"); } } });
 </script>
-<div id="auth" class="login" style="display:grid"><div class="login-left"><div><div class="logo-big"><img src="/logo_D_A.png" alt="Logo Disnaker Tanjab Barat"></div><h1>DATA PENERAPAN<br>TATA KELOLA KERJA<br>YANG LAYAK PADA<br>PERUSAHAAN</h1><p class="sub">Dinas Tenaga Kerja Kabupaten Tanjung Jabung Barat</p><p><span class="badge-line">Transformasi Ketenagakerjaan untuk Pekerja &amp; Perusahaan</span></p></div><div><p>🛡️ &nbsp; Aman &amp; Terpercaya</p><p>📈 &nbsp; Transparan &amp; Akuntabel</p></div></div>
-<div class="login-right"><h2 id="authTitle" class="auth-title">Selamat Datang</h2><p class="small" id="authSub">Masuk dengan email terdaftar</p>
-<div><button class="google-btn" type="button" onclick="loginGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.4 0 10.2-2.1 13.7-5.4l-6.3-5.3C29.4 34.8 26.9 36 24 36c-5.1 0-9.4-3.3-10.9-8l-6.5 5C9.9 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.4 4.3-4.8 5.3l6.3 5.3C40.2 35.4 44 30.4 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Lanjutkan dengan Google</button></div><p style="text-align:center" class="small">— atau —</p>
-<div id="registerBox" style="display:none"><div class="form-row"><label>Nama Perusahaan</label><input id="regNama" placeholder="Nama perusahaan" value="" autocomplete="off"></div><div class="form-row"><label>Email</label><input id="regEmail" placeholder="Email perusahaan" value="" autocomplete="off"></div><div class="form-row"><label>Password</label><div class="input-eye"><input id="regPass" type="password" placeholder="Minimal 6 karakter" value="" autocomplete="new-password"><button class="eye" type="button" onclick="toggleEye('regPass');return false;" title="Lihat / sembunyikan password">👁️</button></div></div><div class="form-row"><label>Buat Password</label><div class="input-eye"><input id="regPass2" type="password" placeholder="Ulangi password" value="" autocomplete="new-password"><button class="eye" type="button" onclick="toggleEye('regPass2');return false;" title="Lihat / sembunyikan password">👁️</button></div></div><p class="small">Pendaftaran hanya untuk Perusahaan. Akun Admin dibuat otomatis oleh sistem. Nomor NPP BPJS diisi nanti di Form setelah login.</p><button class="btn" type="button" onclick="doRegister()">Daftar</button><p class="small" style="text-align:center">Sudah punya akun? <a href="#" onclick="showLogin();return false"><b>Masuk</b></a></p></div>
-<div id="loginBox"><div class="form-row"><label>Email</label><input id="loginEmail" placeholder="Tulis email di sini" value="" autocomplete="off"></div><div class="form-row"><label>Password</label><div class="input-eye"><input id="loginPass" type="password" placeholder="Tulis password di sini" value="" autocomplete="new-password"><button class="eye" type="button" onclick="toggleEye('loginPass');return false;" title="Lihat / sembunyikan password">👁️</button></div></div><button class="btn" id="btnMasuk" type="button" onclick="doLogin();return false;">Masuk</button><p class="small" style="text-align:center">Belum punya akun? <a href="#" onclick="showRegister();return false"><b>Daftar Akun Baru</b></a></p></div>
-<p id="authMsg" style="color:#dc2626"></p><p class="version-badge">Versi 7.0</p></div></div>
-<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(true)"></div>
+<div id="auth" class="login" style="display:grid"><div class="login-left"><div><div class="login-brand"><div class="logo-big"><img src="/logo_D_A.png" alt="Logo Disnaker"></div><div class="brand-div"></div><div class="brand-text"><div class="b1">Dinas Tenaga Kerja</div><div class="b2">Kabupaten Tanjung Jabung Barat</div></div></div><div><span class="badge-sistem">📊 SISTEM INFORMASI</span></div><div class="login-big"><div class="l1">DATA PENERAPAN</div><div class="l2">TATA KELOLA</div><div class="l3">KERJA YANG LAYAK</div><div class="l4">PADA PERUSAHAAN</div></div><div class="login-gold-line"></div><p class="login-desc">Dinas Tenaga Kerja Kabupaten<br>Tanjung Jabung Barat</p><p class="login-desc2">Platform pemantauan dan pengelolaan data penerapan tata kelola kerja yang layak pada perusahaan secara transparan, terintegrasi, dan akuntabel.</p><div class="login-feats"><div class="login-feat"><div class="f-ico">🛡️</div><b>Aman &amp; Terpercaya</b><span>Data Terlindungi</span></div><div class="login-feat"><div class="f-ico">📈</div><b>Data Terintegrasi</b><span>Mudah Diakses</span></div><div class="login-feat"><div class="f-ico">👥</div><b>Untuk Perusahaan</b><span>Di Kabupaten Tanjung Jabung Barat</span></div></div></div><p class="login-copy">© 2026 Dinas Tenaga Kerja Kab. Tanjung Jabung Barat</p></div>
+<div class="login-right"><div style="width:100%;max-width:480px"><div class="glass-card" style="position:relative"><div class="glass-avatar">👤</div><h2 id="authTitle" class="auth-title">Selamat Datang</h2><p class="small auth-sub" id="authSub">Silakan masuk untuk mengakses<br>dashboard Anda.</p>
+<div id="registerBox" style="display:none"><div class="field"><span class="f-ico">🏢</span><input id="regNama" placeholder="Nama perusahaan" value="" autocomplete="off"></div><div class="field"><span class="f-ico">✉️</span><input id="regEmail" placeholder="Email" value="" autocomplete="off"></div><div class="field"><span class="f-ico">🔒</span><input id="regPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass');return false;">👁️</button></div><div class="field"><span class="f-ico">🔒</span><input id="regPass2" type="password" placeholder="Ulangi password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass2');return false;">👁️</button></div><p class="small">Pendaftaran hanya untuk Perusahaan. Akun Admin dibuat otomatis oleh sistem.</p><button class="btn-masuk" type="button" onclick="doRegister()">Daftar <span class="arr">→</span></button><p class="glass-foot">Sudah punya akun? <a href="#" onclick="showLogin();return false">Masuk</a></p></div>
+<div id="loginBox"><div><button class="google-btn" type="button" onclick="loginGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.4 0 10.2-2.1 13.7-5.4l-6.3-5.3C29.4 34.8 26.9 36 24 36c-5.1 0-9.4-3.3-10.9-8l-6.5 5C9.9 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.4 4.3-4.8 5.3l6.3 5.3C40.2 35.4 44 30.4 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Continue with Google</button></div><div class="div-atau">atau</div><div class="field"><span class="f-ico">✉️</span><input id="loginEmail" placeholder="Email" value="" autocomplete="off"><span class="f-search">🔍</span></div><div class="field"><span class="f-ico">🔒</span><input id="loginPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('loginPass');return false;" title="Lihat / sembunyikan password">👁️</button></div><div class="row-remember"><label><input type="checkbox" id="rememberMe" checked> Ingat saya</label><a href="#" onclick="forgotPass();return false">Lupa password?</a></div><button class="btn-masuk" id="btnMasuk" type="button" onclick="doLogin();return false;">Masuk <span class="arr">→</span></button><p class="glass-foot">Belum memiliki akun? <a href="#" onclick="showRegister();return false">Hubungi Admin</a></p></div>
+<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 7.2</p></div><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
 <div id="app"
+
  class="app" style="display:none"><aside class="sidebar"><div style="display:flex;gap:10px;align-items:center;padding:18px 18px 10px"><div class="sidebar-logo"><img src="/logo_D_A.png" alt="Logo"></div><div><b>DATA PENERAPAN</b><br><span class="small" style="color:#cbd5e1">Tata Kelola Kerja Yang Layak</span></div></div><p class="small" style="color:#94a3b8;padding:0 18px">Dinas Tenaga Kerja - Tanjab Barat</p><div class="side-menu" id="sideMenu"><div id="sidePill" style="opacity:0"></div><div class="side-label">MENU UTAMA</div><div id="menuAdmin" style="display:none"><button data-page="dashAdmin" data-keywords="dashboard admin beranda" onclick="showPage('dashAdmin')"><span class="ico">⊞</span> Dashboard</button><button data-page="users" data-keywords="pengguna terdaftar perusahaan akun" onclick="showPage('users')"><span class="ico">👥</span> Pengguna Terdaftar</button><button data-page="rekap" data-keywords="rekap otomatis laporan excel" onclick="showPage('rekap')"><span class="ico">📊</span> Rekap Otomatis</button><button data-page="verif" data-keywords="verifikasi dokumen cek" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi Dokumen</button></div><div id="menuPerusahaan" style="display:none"><button data-page="dashPerusahaan" data-keywords="dashboard saya beranda" onclick="showPage('dashPerusahaan')"><span class="ico">⊞</span> Dashboard</button><button data-page="form" data-keywords="form upload dokumen profil perusahaan pp pkb lks" onclick="showPage('form')"><span class="ico">🏢</span> Profil Perusahaan</button><button data-page="form" data-keywords="dokumen upload pp pkb lks skala upah bpjs" onclick="showPage('form')"><span class="ico">📄</span> Dokumen</button><button data-page="verif" data-keywords="verifikasi status" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi</button><button data-page="status" data-keywords="status saya layak progress" onclick="showPage('status')"><span class="ico">📊</span> Status Saya</button></div></div><div class="help-card"><h4>Butuh Bantuan?</h4><p>Tim kami siap membantu Anda setiap hari kerja.</p><button class="btn-help" type="button" onclick="contactHelp()">Hubungi Kami →</button></div><p class="help-foot">Senin - Jumat<br>08.00 - 17.00 WIB<br>Disnaker Tanjab Barat</p></aside>
-<main class="main"><div class="topbar"><button class="sidebar-toggle" type="button" onclick="toggleSidebar()" title="Sembunyikan / tampilkan sidebar">☰</button><div class="top-search"><span>🔍</span><input id="topSearch" placeholder="Cari menu, dokumen..." autocomplete="off" oninput="topSearch(this.value)"><span id="searchHint" class="small"></span></div><div class="top-actions"><div class="bell" onclick="alert('Tidak ada notifikasi baru.')"><span>🔔</span><span class="dot"></span></div><div style="position:relative"><button class="profile-btn" type="button" onclick="toggleProfileMenu(event)"><span class="profile-avatar" id="profileAvatar">AD</span><span><span class="profile-name" id="profileName">Admin Disnaker</span><br><span class="profile-role" id="profileRole">Admin</span></span><span>∨</span></button><div class="profile-menu" id="profileMenu"><div class="pm-head"><span class="profile-avatar" id="profileAvatar2">AD</span><div><div id="profileName2" style="font-weight:800">Admin Disnaker</div><div id="profileEmail2" class="small">admin@disnaker.go.id</div></div></div><button type="button" onclick="openSettings()">⚙️ Pengaturan</button><button type="button" onclick="toggleTheme();closeProfileMenu()">🌗 Mode Gelap / Terang</button><button type="button" class="danger" onclick="logout()">↪ Keluar</button></div></div></div></div><div class="main-inner"><div class="page-head"><div><button id="backBtn" class="back-btn" onclick="goBack()" style="display:none">← Kembali</button> <span id="crumb" class="crumb"></span><h1 id="pageTitle" style="margin:8px 0 0">Dashboard</h1><p class="small">Dinas Tenaga Kerja Kabupaten Tanjung Jabung Barat • Diperbarui: hari ini</p></div><div><button class="btn-download" type="button" onclick="downloadRekap()">⬇ Unduh Laporan</button></div></div>
+<main class="main"><div class="topbar"><button class="sidebar-toggle" type="button" onclick="toggleSidebar()" title="Sembunyikan / tampilkan sidebar">☰</button><div class="search-box"><div class="top-search"><span>🔍</span><input id="topSearch" placeholder="Cari menu, dokumen..." autocomplete="off" oninput="topSearch(this.value)" onfocus="topSearch(this.value)" onkeydown="if(event.key==='Enter'){searchEnter(event)}"><span style="background:rgba(255,255,255,.15);border-radius:8px;padding:4px 8px;font-size:12px;color:rgba(255,255,255,.7)">⌘ K</span></div><div class="search-drop" id="searchDrop"></div></div><div class="top-actions"><div class="bell" onclick="alert('Tidak ada notifikasi baru.')"><span>🔔</span><span class="dot"></span></div><div style="position:relative"><button class="profile-btn" type="button" onclick="toggleProfileMenu(event)"><span class="profile-avatar" id="profileAvatar">AD</span><span><span class="profile-name" id="profileName">Admin Disnaker</span><br><span class="profile-role" id="profileRole">Admin</span></span><span>∨</span></button><div class="profile-menu" id="profileMenu"><div class="pm-head"><span class="profile-avatar" id="profileAvatar2">AD</span><div><div id="profileName2" style="font-weight:800">Admin Disnaker</div><div id="profileEmail2" class="small">admin@disnaker.go.id</div></div></div><button type="button" onclick="openSettings()">⚙️ Pengaturan</button><button type="button" onclick="toggleTheme();closeProfileMenu()">🌗 Mode Gelap / Terang</button><button type="button" class="danger" onclick="logout()">↪ Keluar</button></div></div></div></div><div class="main-inner"><div class="page-head"><div><button id="backBtn" class="back-btn" onclick="goBack()" style="display:none">← Kembali</button> <span id="crumb" class="crumb"></span><h1 id="pageTitle" style="margin:8px 0 0">Dashboard</h1><p class="small">Dinas Tenaga Kerja Kabupaten Tanjung Jabung Barat • Diperbarui: hari ini</p></div><div><button class="btn-download" type="button" onclick="downloadRekap()">⬇ Unduh Laporan</button></div></div>
 <div id="dashAdmin" class="page"><div class="cards"><div class="card blue"><span>Total Perusahaan</span><b id="kTotal">0</b></div><div class="card"><span>Perusahaan Layak</span><b id="kLayak">0</b></div><div class="card"><span>Total TKI</span><b id="kTKI">0</b></div><div class="card"><span>Total TKA</span><b id="kTKA">0</b></div></div><div class="grid2"><div class="card"><h3>Program BPJS - Jumlah Orang</h3><div class="bar-wrap" id="chartBPJS"></div></div><div class="card"><h3>Kepatuhan</h3><div class="donut"><span id="donutTxt">0%</span></div></div></div><div class="card"><h3>Ringkasan</h3><p>Menunggu Verifikasi: <b id="kMenunggu">0</b> | Akun Terdaftar: <b id="kAkun">0</b></p></div></div>
 <div id="users" class="page" style="display:none"><div class="cards"><div class="card"><span>Total Akun</span><b id="uTotal">0</b></div><div class="card"><span>Akun Perusahaan</span><b id="uPerusahaan">0</b></div><div class="card"><span>Akun Admin</span><b id="uAdmin">0</b></div><div class="card"><span>Akun Baru Hari Ini</span><b id="uBaru">0</b></div></div><div class="card"><h3>Pengguna Terdaftar - Siapa Saja yang Sudah Buat Akun</h3><p class="small">LOGIKA: Setiap perusahaan daftar = 1 baris baru otomatis. Admin bisa cari, filter, lihat, nonaktifkan. Password tidak pernah ditampilkan.</p><div class="grid"><div><label>Cari Nama / Email</label><input id="uCari" oninput="renderUsers()" placeholder="Cari..."></div><div><label>Filter Metode Daftar</label><select id="uMetode" onchange="renderUsers()"><option value="">Semua</option><option>Google</option><option>Email</option></select></div></div><div class="scroll"><table><thead><tr><th>Nama Perusahaan</th><th>Email</th><th>NPP</th><th>Tanggal Daftar</th><th>Metode</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="usersBody"></tbody></table></div></div></div>
 <div id="rekap" class="page" style="display:none"><div class="card"><h3>RINCIAN JUMLAH PERUSAHAAN YANG MENERAPKAN TATA KELOLA KERJA YANG LAYAK DAN JUMLAH KESELURUHAN PERUSAHAAN YANG TERDAFTAR</h3><p class="small">KABUPATEN TANJUNG JABUNG BARAT</p><div class="grid"><div><label>Filter Provinsi</label><select id="fProv" onchange="render()"><option value="">Semua</option></select></div><div><label>Filter Kabupaten</label><select id="fKab" onchange="render()"><option value="">Semua</option></select></div></div><div class="grid"><div><label>Filter Kecamatan</label><select id="fKec" onchange="render()"><option value="">Semua</option></select></div><div><label>Filter Desa</label><select id="fDesa" onchange="render()"><option value="">Semua</option></select></div></div><div class="grid"><div><label>Cari Nama / Jalan</label><input id="fCari" oninput="render()"></div><div><label>Filter Status</label><select id="fStatus" onchange="render()"><option value="">Semua</option><option value="LAYAK">LAYAK</option><option value="BELUM LENGKAP">BELUM LENGKAP</option><option value="DITOLAK">DITOLAK</option></select></div></div><p id="infoFilter" class="small"></p><div class="scroll"><table><thead><tr><th>No.</th><th>Nama</th><th>Alamat</th><th>TKI L</th><th>TKI P</th><th>TKA L</th><th>TKA P</th><th>Bidang</th><th>PP SK Pengesahan</th><th>PP Tgl SK</th><th>PKB SK Pendaftaran</th><th>PKB Tgl SK</th><th>LKS Nomor</th><th>LKS Tanggal</th><th>SK Penetapan Upah</th><th>Tgl SK Penerapan</th><th>Upah Min</th><th>Upah Maks</th><th>NPP</th><th>JKK</th><th>JKM</th><th>JHT</th><th>JP</th><th>JKP</th><th>Total BPJS</th><th>Dokumen</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tbody"></tbody></table></div><br><button class="btn2" onclick="exportCSV()">Export CSV (Excel)</button></div></div>
@@ -307,13 +443,13 @@ loadUsers();buildDocs();
 <script>
 function isAdminEmail(e){ return ['admin@disnaker.go.id'].indexOf((e||'').toLowerCase())>=0; }
 function showAuthMsg(txt, ok){ var m=document.getElementById('authMsg'); if(!m){ if(txt) alert(txt); return; } m.textContent=txt; m.style.color=ok?'green':'#dc2626'; m.classList.remove('shake'); void m.offsetWidth; if(!ok) m.classList.add('shake'); }
-function showRegister(){ document.getElementById('registerBox').style.display='block'; document.getElementById('loginBox').style.display='none'; document.getElementById('authTitle').textContent='Daftar Akun Baru'; document.getElementById('authSub').textContent='Buat akun untuk mengakses sistem Tata Kelola Kerja'; showAuthMsg('', true); }
-function showLogin(){ document.getElementById('registerBox').style.display='none'; document.getElementById('loginBox').style.display='block'; document.getElementById('authTitle').textContent='Selamat Datang'; document.getElementById('authSub').textContent='Masuk dengan email terdaftar'; showAuthMsg('', true); }
+function showRegister(){ document.getElementById('registerBox').style.display='block'; document.getElementById('loginBox').style.display='none'; document.getElementById('authTitle').textContent='Daftar Akun Baru'; document.getElementById('authSub').textContent='Buat akun untuk mengakses dashboard Anda.'; showAuthMsg('', true); }
+function showLogin(){ document.getElementById('registerBox').style.display='none'; document.getElementById('loginBox').style.display='block'; document.getElementById('authTitle').textContent='Selamat Datang'; document.getElementById('authSub').textContent='Silakan masuk untuk mengakses dashboard Anda.'; showAuthMsg('', true); }
 function doRegister(){ var n=document.getElementById('regNama').value.trim(), e=document.getElementById('regEmail').value.trim().toLowerCase(), pw=document.getElementById('regPass').value, p2=document.getElementById('regPass2').value; if(!n||!e||!pw||pw.length<6){ showAuthMsg('Lengkapi Nama, Email, Password minimal 6 karakter.'); return; } if(isAdminEmail(e)){ showAuthMsg('Email ini sudah dipakai akun Admin sistem.'); return; } if(p2&&p2!==pw){ showAuthMsg('Buat Password tidak sama dengan Password.'); return; } try{ if(typeof users!=='undefined'){ users.push({id:Date.now().toString(),nama:n,email:e,npp:'',peran:'perusahaan',metode:'Email',tanggal:new Date().toLocaleDateString('id-ID'),status:'Aktif'}); if(typeof saveUsers==='function') saveUsers(); } }catch(err){} showAuthMsg('Akun berhasil dibuat! Silakan Login.', true); showLogin(); try{ document.getElementById('loginEmail').value=e; }catch(err){} }
 function handleGoogleCredential(resp){ try{ var payload=JSON.parse(atob(resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); var email=(payload.email||'').toLowerCase(); var nama=payload.name||'Perusahaan'; if(!email){ showAuthMsg('Akun Google tidak mengembalikan email. Pakai Login Email di bawah.'); return; } var peran=isAdminEmail(email)?'admin':'perusahaan'; try{ if(typeof users!=='undefined' && !users.find(function(u){return u.email===email}) && peran==='perusahaan'){ users.push({id:Date.now().toString(),nama:nama,email:email,npp:'',peran:'perusahaan',metode:'Google',tanggal:new Date().toLocaleDateString('id-ID'),status:'Aktif'}); if(typeof saveUsers==='function') saveUsers(); } }catch(e){} finishLogin(email, peran, peran==='admin'?'Admin Disnaker':nama); }catch(e){ showAuthMsg('Login Google gagal, pakai Login Email di bawah.'); } }
 function saveSession(){ try{ if(currentUser){ localStorage.setItem('sisdatin_session', JSON.stringify({email:currentUser.email, peran:currentUser.peran, nama:currentUser.nama, at:Date.now()})); } }catch(e){} }
 function clearSession(){ try{ localStorage.removeItem('sisdatin_session'); }catch(e){} try{ sessionStorage.removeItem('sisdatin_session'); }catch(e){} }
-function finishLogin(email, peran, nama){ currentUser={email:email,peran:peran,nama:nama}; saveSession(); updateProfileUI(); try{ pageHistory=[]; }catch(e){} doTransitionToApp(peran); }
+function finishLogin(email, peran, nama){ try{ var _rm2=document.getElementById('rememberMe'); if(_rm2 && _rm2.checked){ localStorage.setItem('sisdatin-remember-email', email); } else { localStorage.removeItem('sisdatin-remember-email'); } }catch(e){} currentUser={email:email,peran:peran,nama:nama}; saveSession(); updateProfileUI(); try{ pageHistory=[]; }catch(e){} doTransitionToApp(peran); }
 function updateProfileUI(){ try{ if(!currentUser) return; var initials=(currentUser.nama||currentUser.email||'').split(' ').map(function(w){return w[0]}).join('').slice(0,2).toUpperCase(); var av=document.getElementById('profileAvatar'); if(av) av.textContent=initials||'AD'; var av2=document.getElementById('profileAvatar2'); if(av2) av2.textContent=initials||'AD'; var nm=document.getElementById('profileName'); if(nm) nm.textContent=currentUser.nama||currentUser.email; var nm2=document.getElementById('profileName2'); if(nm2) nm2.textContent=currentUser.nama||currentUser.email; var em2=document.getElementById('profileEmail2'); if(em2) em2.textContent=currentUser.email; var rl=document.getElementById('profileRole'); if(rl) rl.textContent=currentUser.peran==='admin'?'Admin':'Perusahaan'; var who=document.getElementById('who'); if(who) who.textContent='Login sebagai: '+currentUser.email+' ('+currentUser.peran+')'; }catch(e){} }
 function toggleProfileMenu(ev){ try{ if(ev){ ev.stopPropagation(); } var m=document.getElementById('profileMenu'); if(m) m.classList.toggle('open'); }catch(e){} }
 function closeProfileMenu(){ try{ var m=document.getElementById('profileMenu'); if(m) m.classList.remove('open'); }catch(e){} }
@@ -379,6 +515,107 @@ window.addEventListener('resize', function(){ try{ var b=document.querySelector(
 window.addEventListener('popstate', function(e){ var pg=(e.state&&e.state.page)||(location.hash||'').replace('#/',''); if(pg && document.getElementById(pg) && typeof currentUser!=='undefined' && currentUser){ showPage(pg); } });
 /* Tutup sidebar HP saat klik menu */
 document.addEventListener('click', function(e){ if(window.innerWidth<=820){ var btn=e.target.closest('#sideMenu button'); if(btn){ var app=document.getElementById('app'); if(app) app.classList.remove('sidebar-open'); var ov=document.getElementById('sidebarOverlay'); if(ov) ov.classList.remove('show'); } } });
+</script>
+
+<script>
+function forgotPass(){ alert('Hubungi Admin Disnaker Tanjab Barat untuk reset password.\nSenin - Jumat, 08.00 - 17.00 WIB.'); }
+try{ var _rm=document.getElementById('rememberMe'); if(_rm){ var _saved=''; try{ _saved=localStorage.getItem('sisdatin-remember-email')||''; }catch(e){} if(_saved){ var _le=document.getElementById('loginEmail'); if(_le) _le.value=_saved; } } }catch(e){}
+</script>
+
+<script>
+/* ===== v7.2 DASHBOARD PERSIS CONTOH + PENCARIAN BERFUNGSI ===== */
+function dashData(){
+  try{
+    var docs=[]; try{ docs=JSON.parse(localStorage.getItem('sisdatin-docs')||'[]'); }catch(e){}
+    var total=5; var verified=0; var proc=0; var belum=0;
+    try{
+      var all=(typeof perusahaan!=='undefined'?perusahaan:[]);
+      if(all && all.length){ var last=all[all.length-1]; var fields=['pp','pkb','lks','upah','bpjs']; verified=fields.filter(function(k){ return last && last[k] && last[k].no; }).length; proc=0; belum=total-verified; }
+    }catch(e){}
+    var pct = Math.round((verified/total)*100);
+    return {verified:verified, proc:proc, belum:belum, total:total, pct:pct};
+  }catch(e){ return {verified:0, proc:0, belum:5, total:5, pct:0}; }
+}
+function ringSVG(pct){
+  var C=2*Math.PI*62; var off=C*(1-pct/100);
+  return '<svg width="138" height="138" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="url(#g72)" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'"/><defs><linearGradient id="g72" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient></defs></svg>';
+}
+function donutSVG(v, p, b){
+  var total=Math.max(1, v+p+b); var C=2*Math.PI*62;
+  var vArc=C*(v/total), pArc=C*(p/total);
+  return '<svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16"/><circle cx="75" cy="75" r="62" fill="none" stroke="#f59e0b" stroke-width="16" stroke-dasharray="'+vArc+' '+(C-vArc)+'" stroke-dashoffset="0" stroke-linecap="round"/><circle cx="75" cy="75" r="62" fill="none" stroke="#fbbf24" stroke-width="16" stroke-dasharray="'+pArc+' '+(C-pArc)+'" stroke-dashoffset="'+(-vArc)+'" stroke-linecap="round"/></svg>';
+}
+function renderDashboard72(){
+  try{
+    var d=dashData();
+    var nama=(typeof currentUser!=='undefined'&&currentUser)?(currentUser.nama||currentUser.email):'Perusahaan';
+    var isAdmin=(typeof currentUser!=='undefined'&&currentUser&&currentUser.peran==='admin');
+    var title=isAdmin?'Dashboard Admin':'Dashboard';
+    var formPage=isAdmin?'rekap':'form';
+    var html='';
+    html+='<div class="dash72"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap"><div><h1>'+title+'</h1><p class="dash-sub">Selamat datang kembali, pantau status<br>perusahaan Anda.</p></div><div><button class="btn-download" type="button" onclick="downloadRekap()">⬇ Export</button></div></div>';
+    html+='<div class="dash-grid3">';
+    html+='<div class="dcard"><div class="ico-badge">🏢</div><h3>Status Perusahaan</h3><p class="d-sub">'+nama+'</p><div class="ring-wrap"><div class="ring">'+ringSVG(d.pct)+'<div class="ring-txt"><div><b>'+d.pct+'%</b><br><span>'+(d.pct>=100?'Lengkap':'Belum Lengkap')+'</span></div></div></div><div class="check-list"><div class="row"><span class="ck">✓</span><div>Profil Perusahaan<small>'+(d.verified>0?'Terverifikasi':'Belum diisi')+'</small></div></div><div class="row"><span class="ck">✓</span><div>Dokumen Legal<small>'+(d.verified>0?'Terverifikasi':'Belum diisi')+'</small></div></div><div class="row"><span class="ck">✓</span><div>Verifikasi Usaha<small>'+(d.verified>0?'Terverifikasi':'Belum diisi')+'</small></div></div><div class="row"><span class="ck">✓</span><div>Informasi Pajak<small>'+(d.verified>0?'Terverifikasi':'Belum diisi')+'</small></div></div></div></div><button class="btn-ghost" onclick="showPage(\'status\')">Lihat Detail →</button></div>';
+    var pProfil=d.verified>0?100:0, pDok=Math.round((d.verified/5)*100), pVer=d.verified>0?75:0, pStat=d.pct;
+    html+='<div class="dcard"><div style="display:flex;justify-content:space-between;align-items:center"><div><h3>Progress Kelengkapan</h3><p class="d-sub">Lengkapi data untuk verifikasi penuh</p></div><b style="font-size:28px">'+Math.round((pProfil+pDok+pVer+pStat)/4)+'%</b></div><div class="bar-row"><div class="bar-top"><span>Profil Perusahaan</span><b>'+pProfil+'%</b></div><div class="bar-track"><div class="bar-fill" data-w="'+pProfil+'%" style="width:0%"></div></div></div><div class="bar-row"><div class="bar-top"><span>Dokumen</span><b>'+pDok+'%</b></div><div class="bar-track"><div class="bar-fill" data-w="'+pDok+'%" style="width:0%"></div></div></div><div class="bar-row"><div class="bar-top"><span>Verifikasi</span><b>'+pVer+'%</b></div><div class="bar-track"><div class="bar-fill" data-w="'+pVer+'%" style="width:0%"></div></div></div><div class="bar-row"><div class="bar-top"><span>Status Saya</span><b>'+pStat+'%</b></div><div class="bar-track"><div class="bar-fill" data-w="'+pStat+'%" style="width:0%"></div></div></div><div style="text-align:center;margin-top:16px"><a class="link-orange" onclick="showPage(\'form\')">Lengkapi Sekarang →</a></div></div>';
+    html+='<div class="dcard"><h3>Ringkasan Verifikasi</h3><p class="d-sub">Status pengajuan terbaru</p><div class="donut-wrap"><div class="donut">'+donutSVG(d.verified, d.proc, d.belum)+'<div class="donut-txt"><div><b>'+d.verified+'/'+d.total+'</b><br><span>Terverifikasi</span></div></div></div><div class="legend"><div class="lg"><span><span class="dot" style="background:#f59e0b;display:inline-block"></span> Terverifikasi</span><b>'+d.verified+'</b></div><div class="lg"><span><span class="dot" style="background:#fbbf24;display:inline-block"></span> Dalam Proses</span><b>'+d.proc+'</b></div><div class="lg"><span><span class="dot" style="background:rgba(255,255,255,.4);display:inline-block"></span> Belum Diupload</span><b>'+d.belum+'</b></div></div></div><div class="pill-valid">🛡️ '+(d.belum===0?'Semua dokumen valid':'Lengkapi dokumen agar status menjadi LAYAK')+'</div></div>';
+    html+='</div><div class="dash-grid2">';
+    html+='<div class="dcard"><div style="display:flex;justify-content:space-between;align-items:center"><div><h3>Aktivitas Dokumen</h3><p class="d-sub">Tren upload & verifikasi dokumen</p></div><button style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer">12 Bulan ∨</button></div><div class="chart-legend"><span>🟠 Upload</span><span>⚪ Terverifikasi</span></div><div class="chart-wrap"><svg width="100%" height="180" viewBox="0 0 520 180" preserveAspectRatio="none"><defs><linearGradient id="ag72" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity=".55"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></linearGradient></defs><path d="M0,150 L40,135 L80,140 L120,120 L160,125 L200,105 L240,95 L280,85 L320,90 L360,70 L400,60 L440,45 L480,40 L520,35 L520,180 L0,180 Z" fill="url(#ag72)"/><path d="M0,150 L40,135 L80,140 L120,120 L160,125 L200,105 L240,95 L280,85 L320,90 L360,70 L400,60 L440,45 L480,40 L520,35" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/><circle cx="480" cy="40" r="5" fill="#fff"/><circle cx="480" cy="40" r="10" fill="none" stroke="#fbbf24"/></svg><div style="display:flex;justify-content:space-between;color:rgba(255,255,255,.55);font-size:11px"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span><span>Jun</span><span>Jul</span><span>Agu</span><span>Sep</span><span>Okt</span><span>Nov</span><span>Des</span></div></div></div>';
+    var docs=[{n:'NIB_2024.pdf',t:'Diunggah 12 Mei 2025 • 2.4 MB',s:'Terverifikasi',c:'#ef4444',x:'PDF'},{n:'Akta_Pendirian.pdf',t:'Diunggah 10 Mei 2025 • 1.8 MB',s:'Terverifikasi',c:'#2563eb',x:'DOC'},{n:'NPWP_Perusahaan.pdf',t:'Diunggah 8 Mei 2025 • 1.1 MB',s:'Terverifikasi',c:'#f97316',x:'PDF'},{n:'Izin_Usaha.pdf',t:'Diunggah 5 Mei 2025 • 3.2 MB',s:'Dalam Proses',c:'#7c3aed',x:'PDF'}];
+    html+='<div class="dcard"><div style="display:flex;justify-content:space-between;align-items:center"><div><h3>Dokumen Terbaru</h3><p class="d-sub">5 dokumen terakhir diupload</p></div><a class="link-orange" onclick="showPage(\'form\')">Lihat Semua →</a></div>';
+    docs.forEach(function(doc){ html+='<div class="doc-row"><span class="doc-ico" style="background:'+doc.c+'">'+doc.x+'</span><div style="flex:1"><b>'+doc.n+'</b><small>'+doc.t+'</small></div><span class="'+(doc.s==='Terverifikasi'?'badge-ok':'badge-proc')+'">'+(doc.s==='Terverifikasi'?'● Terverifikasi':'◐ Dalam Proses')+'</span></div>'; });
+    html+='<div class="doc-row" style="background:rgba(254,243,199,.12);border-color:rgba(253,230,138,.4)"><div style="flex:1"><b>Catatan Admin:</b><br><small>Belum ada catatan. Lengkapi dokumen agar status menjadi LAYAK.</small></div></div><button class="btn-ghost" style="background:linear-gradient(180deg,#1e6fd9,#0a4db3);border:0" onclick="showPage(\'form\')">Upload / Perbaiki Dokumen</button></div>';
+    html+='</div></div>';
+    return html;
+  }catch(e){ return '<p>Gagal memuat dashboard.</p>'; }
+}
+function topSearch(q){
+  try{
+    var drop=document.getElementById('searchDrop'); if(!drop) return;
+    q=(q||'').trim();
+    if(!q){ drop.style.display='none'; drop.innerHTML=''; return; }
+    var ql=q.toLowerCase();
+    var items=[
+      {k:'Dashboard', d:'Ringkasan status perusahaan', page:(typeof currentUser!=='undefined'&&currentUser&&currentUser.peran==='admin')?'dashAdmin':'dashPerusahaan', ico:'⊞'},
+      {k:'Profil Perusahaan', d:'Data perusahaan, alamat, NPP', page:'form', ico:'🏢'},
+      {k:'Dokumen', d:'Upload PP, PKB, LKS, Skala Upah, BPJS', page:'form', ico:'📄'},
+      {k:'Verifikasi', d:'Cek status verifikasi dokumen', page:'verif', ico:'🛡️'},
+      {k:'Status Saya', d:'Progress kelengkapan & status LAYAK', page:'status', ico:'📊'},
+      {k:'Rekap Otomatis', d:'Laporan Excel rekap perusahaan', page:'rekap', ico:'📊'},
+      {k:'Pengguna Terdaftar', d:'Daftar akun perusahaan (Admin)', page:'users', ico:'👥'}
+    ];
+    var found=items.filter(function(it){ return (it.k.toLowerCase().indexOf(ql)>=0 || it.d.toLowerCase().indexOf(ql)>=0); });
+    // Hanya tampilkan menu yang terlihat untuk peran ini
+    found=found.filter(function(it){ var b=document.querySelector('#sideMenu button[data-page="'+it.page+'"]'); return !b || b.offsetParent!==null; });
+    if(found.length===0){ drop.innerHTML='<div class="sd-head">HASIL PENCARIAN</div><div style="padding:10px;color:rgba(255,255,255,.7);font-size:13px">Tidak ditemukan untuk "'+q+'". Coba: dokumen, status, verifikasi.</div>'; }
+    else {
+      var s='<div class="sd-head">HASIL PENCARIAN • '+found.length+'</div>';
+      found.forEach(function(it){ s+='<button type="button" onclick="searchGo(\''+it.page+'\')"><span style="font-size:20px">'+it.ico+'</span><span style="flex:1"><b>'+it.k+'</b><small>'+it.d+'</small></span><span>→</span></button>'; });
+      drop.innerHTML=s;
+    }
+    drop.style.display='block';
+  }catch(e){}
+}
+function searchGo(page){
+  try{ var d=document.getElementById('searchDrop'); if(d){ d.style.display='none'; d.innerHTML=''; } var inp=document.getElementById('topSearch'); if(inp) inp.value=''; }catch(e){}
+  try{ showPage(page); }catch(e){}
+  try{ var tb=document.querySelector('.topbar'); if(tb){ tb.style.boxShadow='0 0 0 3px rgba(245,158,11,.5), 0 0 30px rgba(245,158,11,.5)'; setTimeout(function(){ tb.style.boxShadow=''; }, 800); } }catch(e){}
+}
+function searchEnter(e){ try{ e.preventDefault(); var inp=document.getElementById('topSearch'); var q=(inp?inp.value:'').trim().toLowerCase(); if(!q) return; var btns=document.querySelectorAll('#sideMenu button[data-page]'); for(var i=0;i<btns.length;i++){ var b=btns[i]; var kw=(b.getAttribute('data-keywords')||'')+' '+b.textContent.toLowerCase(); if(kw.indexOf(q)>=0 && b.offsetParent!==null){ searchGo(b.getAttribute('data-page')); return; } } topSearch(q); }catch(e){} }
+document.addEventListener('keydown', function(e){ if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); var inp=document.getElementById('topSearch'); if(inp) inp.focus(); } });
+document.addEventListener('click', function(e){ var drop=document.getElementById('searchDrop'); if(drop && !e.target.closest('.search-box')){ drop.style.display='none'; } });
+/* Hook: saat showPage ke dashboard, ganti isi halaman dengan layout v7.2 */
+(function(){
+  var _origShowPage = window.showPage;
+  window.showPage = function(id){
+    try{ _origShowPage(id); }catch(e){}
+    try{
+      if(id==='dashPerusahaan' || id==='dashAdmin'){
+        var el=document.getElementById(id); if(el){ el.innerHTML=renderDashboard72(); setTimeout(function(){ document.querySelectorAll('.bar-fill').forEach(function(bar){ var w=bar.getAttribute('data-w')||'0%'; bar.style.width=w; }); }, 200); }
+      }
+    }catch(e){}
+  };
+})();
 </script>
 
 </body></html>
