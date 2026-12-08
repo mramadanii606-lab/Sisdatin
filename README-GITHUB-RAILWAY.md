@@ -1,6 +1,6 @@
-v3.3 - Samakan dengan contoh UI + Hapus Akun Demo
-- HAPUS total kotak Akun Demo dari halaman Login (karena web mau disebar ke perusahaan). Tidak ada lagi email/password demo tampil di web.
-- Ikon berwarna di semua kartu & sidebar: biru, hijau, ungu, oranye, pink, teal - seperti contoh UI.
-- Efek video: kartu muncul satu per satu (staggered), hover kartu naik + bayangan biru, grafik tumbuh, font Plus Jakarta Sans.
-- Login Google tetap via GOOGLE_CLIENT_ID di Railway Variables. Email tetap jalan.
-- Upload: GitHub Sisdatin > Upload semua file > Commit Replace > tunggu ACTIVE. Akun demo tetap ada di server untuk testing internal saja, TIDAK tampil di web.
+v3.8 - Transisi Login->Dashboard seperti video + semua perbaikan menempel.
+- TRANSISI BARU: klik Masuk -> layar Login geser ke kiri + memudar (0.45s) -> layar biru 'Memuat Dashboard...' -> Dashboard masuk dari bawah + kartu muncul satu per satu. Ini efek yang di video TikTok.
+- Daftar: NPP DIHAPUS TOTAL, pilihan Admin DIHAPUS (hanya di Login), Peran terkunci Perusahaan, ada ikon mata, tombol Google G warna-warni, logo D lingkaran putih.
+- Demo: kotak Akun Demo dihapus dari tampilan (akun demo internal tetap ada untuk tes, tidak tampil).
+- NPP tetap ada di Form setelah login untuk BPJS.
+- Upload: GitHub Sisdatin > Upload semua file > Commit Replace > tunggu ACTIVE > buka Incognito / Ctrl+Shift+R (wajib, kalau tidak cache v3.2 lama yang tampil).
