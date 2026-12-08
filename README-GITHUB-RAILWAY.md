@@ -1,6 +1,5 @@
-v4.3 - FIX WEB TIDAK BISA DIKLIK + MATA PASSWORD BERFUNGSI
-PENYEBAB: #loginOverlay (layar 'Memuat Dashboard...') menutupi seluruh layar dan tidak hilang kalau script Google lambat/gagal. Semua klik tertahan di bawahnya.
-FIX: Overlay DIHAPUS TOTAL + pengaman otomatis buang overlay dalam 1 detik + CSS pointer-events:auto untuk semua tombol.
-MATA PASSWORD: toggleEye dipindah ke PALING ATAS <body> jadi selalu ada walau script lain gagal. Klik mata: password jadi teks biasa (mata jadi 🙈), klik lagi: balik jadi titik-titik (mata jadi 👁️). Berlaku di Login (Password) + Daftar (Password & Buat Password).
-Tetap ada: History API tombol <- -> Chrome, tombol Kembali di dalam web, 1 login tanpa peran, Admin otomatis, NPP hapus dari Daftar, Google tanpa popup.
+v4.4 - FIX TOMBOL MASUK TIDAK JALAN
+PENYEBAB DI VERSI LAMA: Ada pilih peran Admin/Perusahaan. Bawaan = Perusahaan. Isi admin@disnaker.go.id + admin123 lalu klik Masuk saat peran masih Perusahaan = ditolak DIAM-DIAM tanpa pesan. Jadi terasa tombol Masuk mati.
+FIX v4.4: Pilih peran DIHAPUS. doLogin baru kenali peran dari email (admin@disnaker.go.id = Admin, sisanya Perusahaan). Kalau salah, muncul tulisan merah jelas + goyang, tidak diam. Tombol Masuk berubah jadi 'Memproses...' sesaat supaya ketahuan diklik. Enter di kolom Password juga bisa login. State awal dipaksa: Login tampil, Dashboard sembunyi (tidak ditumpuk lagi).
+Login Admin: admin@disnaker.go.id / admin123
 Upload: GitHub Replace, tunggu ACTIVE, Incognito / Ctrl+Shift+R.
