@@ -11,8 +11,11 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 const DB = path.join(__dirname, 'data', 'perusahaan.json');
+const USERS_DB = path.join(__dirname, 'data', 'users.json');
 function readDB() { try { return JSON.parse(fs.readFileSync(DB, 'utf8')); } catch (e) { return []; } }
 function writeDB(d) { fs.mkdirSync(path.dirname(DB), { recursive: true }); fs.writeFileSync(DB, JSON.stringify(d, null, 2)); }
+function readUsers() { try { return JSON.parse(fs.readFileSync(USERS_DB, 'utf8')); } catch (e) { return []; } }
+function writeUsers(d) { fs.mkdirSync(path.dirname(USERS_DB), { recursive: true }); fs.writeFileSync(USERS_DB, JSON.stringify(d, null, 2)); }
 const storage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, path.join(__dirname, 'uploads')),
   filename: (req, file, cb) => cb(null, Date.now() + '-' + file.originalname.replace(/[^a-zA-Z0-9.\-_]/g, '_'))
@@ -33,7 +36,7 @@ app.get('/api/perusahaan', (req, res) => res.json(readDB()));
 app.post('/api/perusahaan', (req, res) => { const d = readDB(); const item = { id: Date.now().toString(), createdAt: new Date().toISOString(), ...req.body }; d.push(item); writeDB(d); res.json({ ok: true, item }); });
 app.put('/api/perusahaan/:id', (req, res) => { let d = readDB(); d = d.map(x => x.id === req.params.id ? { ...x, ...req.body, updatedAt: new Date().toISOString() } : x); writeDB(d); res.json({ ok: true }); });
 app.delete('/api/perusahaan/:id', (req, res) => { writeDB(readDB().filter(x => x.id !== req.params.id)); res.json({ ok: true }); });
-app.get('/api/users', (req, res) => { try { res.json(JSON.parse(require('fs').readFileSync(require('path').join(__dirname,'data','users.json'),'utf8')) } catch(e){ res.json([]) } });
-app.post('/api/users', (req,res)=>{ const f=require('path').join(__dirname,'data','users.json'); let d=[]; try{ d=JSON.parse(require('fs').readFileSync(f,'utf8')) }catch(e){} const u={id:Date.now().toString(),createdAt:new Date().toISOString(),...req.body}; d.push(u); require('fs').mkdirSync(require('path').dirname(f),{recursive:true}); require('fs').writeFileSync(f, JSON.stringify(d,null,2)); res.json({ok:true,item:u}) });
-app.get('/api/health', (req, res) => res.json({ ok: true, app: 'SISDATIN', upload: 'aktif 100% - Railway' }));
+app.get('/api/users', (req, res) => res.json(readUsers()));
+app.post('/api/users', (req, res) => { const d = readUsers(); const u = { id: Date.now().toString(), createdAt: new Date().toISOString(), ...req.body }; d.push(u); writeUsers(d); res.json({ ok: true, item: u }); });
+app.get('/api/health', (req, res) => res.json({ ok: true, app: 'DATA PENERAPAN TATA KELOLA' }));
 app.listen(PORT, () => console.log('SISDATIN jalan di port ' + PORT));
