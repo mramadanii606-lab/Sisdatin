@@ -1,5 +1,6 @@
-v6.3 - SIDEBAR ALA TIKTOK CRM V10 + ANIMASI LOGIN TIKTOK + GOOGLE FIX
-BARU v6.3: Sidebar muncul dari kiri, menu muncul satu per satu. Pil kapsul biru muda MELUNCUR mengikuti menu aktif (seperti video CRM: Dashboard -> Reports -> Tasks), dengan garis biru kiri + titik kuning kanan. Hover: menu geser kanan + ikon membesar + miring. Klik: menu mengecil sedikit. Isi halaman bergeser dari kanan + fade saat ganti menu, kartu naik berurutan. Sidebar ada glow biru + emas.
-PENTING: showPage yang lama (minified) sudah diganti total, jadi efek pil benar-benar jalan - bukan hanya ganti warna.
-Warna tetap navy + biru muda + kuning SISDATIN. Lainnya sama v6.2: animasi login tombol->lingkaran->gelembung, Google via /api/config, login tanpa hapus cache.
-Upload: ekstrak ZIP, upload SEMUA file termasuk server.js + public/index.html + public/logo_D_A.png ke GitHub Replace, tunggu Railway Deploy selesai, buka Incognito. Cek Versi 6.3. Klik pindah menu dan perhatikan pil-nya meluncur.
+v7.0 GLASSY - SAMA PERSIS VIDEO Glassy Dashboard V7 + CRM
+BARU: Semua jadi KACA (glassmorphism): sidebar kaca gelap, kartu kaca, pencarian kaca, tombol kaca. Latar hangat blur (gradasi + blob blur, tanpa foto eksternal agar selalu jalan). Aksen oranye/amber/emas.
+EFEK SAMA PERSIS VIDEO: sidebar meluncur dari kiri + menu stagger, pil kaca meluncur mengikuti menu aktif, halaman bergeser dari kanan + fade, kartu naik + scale, progress terisi pelan-pelan, hover menu/kartu menyala + naik, tombol Masuk -> lingkaran loading -> gelembung oranye membesar -> dashboard muncul.
+SIDEBAR BISA DI-SLIDE: tombol hamburger di kiri atas topbar. Klik -> sidebar meluncur sembunyi, halaman melebar penuh. Klik lagi -> sidebar meluncur balik. Di HP: sidebar melayang + latar gelap, klik di luar menutup. Posisi sidebar diingat (localStorage).
+Lainnya tetap: pencarian, profil + Pengaturan/Keluar, Butuh Bantuan, Catatan Admin terbaca, Google via /api/config, login tanpa hapus cache, silang tab langsung masuk.
+Upload: ekstrak ZIP, upload SEMUA file termasuk server.js + public/index.html + public/logo_D_A.png ke GitHub Replace, tunggu Railway Deploy selesai, buka Incognito. Cek Versi 7.0.
