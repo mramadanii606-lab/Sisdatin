@@ -1,3 +1,11 @@
+# SISDATIN v2 - GitHub + Railway
+
+PERUBAHAN v2:
+- Hapus kolom No BPJS di Form Perusahaan (BPJS hanya di Syarat Kelayakan)
+- Struktur Skala Upah: Nomor Dokumen -> Nomor SK Penetapan, Tanggal Dokumen -> Tanggal SK Penerapan
+- BPJS: Input NPP (Nomor Pendaftaran Perusahaan) -> otomatis tampil program JKK/JKM/JHT/JP/JKP + jumlah orang per program + validasi total pekerja
+- Rekap Excel: kolom baru NPP, JKK, JKM, JHT, JP, JKP, Total BPJS + total per program di bawah tabel
+
 # SISDATIN - GitHub + Railway
 
 ## 1. Upload ke GitHub
