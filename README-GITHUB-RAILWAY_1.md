@@ -1,40 +1,15 @@
-# SISDATIN - GitHub + Railway
+DATA PENERAPAN - v3.2 Google Login Benar-benar Jalan
+FIX: Tombol Google tidak lagi alert. Kalau GOOGLE_CLIENT_ID belum diisi, tampil tulisan kecil di bawah tombol Google, bukan popup. Kalau sudah diisi, tombol Google asli dari Google muncul dan bisa klik pilih akun Gmail.
 
-## 1. Upload ke GitHub
-1. Buka github.com > New repository > Nama: sisdatin > Public > Create
-2. Di komputer: download ZIP ini, ekstrak
-3. Terminal di folder sisdatin:
-   git init
-   git add .
-   git commit -m "SISDATIN v1 - upload aktif"
-   git branch -M main
-   git remote add origin https://github.com/USERNAME-KAMU/sisdatin.git
-   git push -u origin main
-   (Ganti USERNAME-KAMU dengan username GitHub kamu)
+CARA AKTIFKAN GOOGLE (5 menit, sekali saja):
+1. Buka console.cloud.google.com (login Gmail kamu) > Create Project > Nama: SISDATIN > Create
+2. Menu kiri: APIs & Services > OAuth consent screen > User Type: External > Create > isi App name: DATA PENERAPAN TATA KELOLA, User support email: email kamu, Developer email: email kamu > Save and Continue sampai selesai (tidak perlu isi scope/test user)
+3. Menu: APIs & Services > Credentials > Create Credentials > OAuth client ID > Application type: Web application > Name: SISDATIN Web
+4. Authorized JavaScript origins > ADD URI: https://web-production-66c048b3.up.railway.app
+5. Authorized redirect URIs > ADD URI: https://web-production-66c048b3.up.railway.app/auth/google/callback
+6. Create > Copy Client ID (yang panjang, berakhir .apps.googleusercontent.com)
+7. Buka Railway > project > service web > Variables > New Variable > Name: GOOGLE_CLIENT_ID, Value: paste Client ID > Deploy / Redeploy
+8. Buka web lagi > Refresh > tombol Google asli muncul > klik > pilih akun Gmail > langsung masuk.
 
-Cara tanpa terminal: di halaman repo GitHub > Add file > Upload files > drag semua file di ZIP ini > Commit.
-
-## 2. Deploy ke Railway (VPS-nya Railway)
-1. Buka railway.app > Login dengan GitHub
-2. New Project > Deploy from GitHub repo > Pilih repo sisdatin
-3. Railway otomatis deteksi Node.js (dari package.json + railway.json), jalankan npm start
-4. Tunggu status Active. Klik project > Settings > Generate Domain (atau Add Custom Domain)
-5. Buka domain itu -> SISDATIN jalan. Cek /api/health harus tampil {ok:true}
-
-## 3. Cek Upload 100%
-1. Form > Klik Upload Dokumen di kartu PP/PKB > Pilih PDF dari HP/laptop
-2. Harus muncul Terupload + Lihat File
-3. Kirim > Rekap > Lihat Dokumen > Lihat File Asli -> PDF kebuka
-4. File tersimpan di folder /uploads di Railway (lihat di Deploy Logs / Volume)
-
-## Penting - Railway + File Upload
-Railway tanpa Volume: file di /uploads bisa hilang saat redeploy. Agar file awet:
-- Railway project > + New > Volume > Mount Path: /app/uploads (atau /app/data sesuai Dockerfile) > Attach ke service sisdatin
-- Atau untuk jangka panjang pakai S3 / Cloudflare R2 untuk file, dan Railway hanya untuk app + database.
-- Untuk tahap awal / demo dinas, Volume sudah cukup.
-
-## File penting
-- server.js = backend Express + Multer (max 5MB, PDF/JPG/PNG/DOC/DOCX)
-- public/index.html = frontend SISDATIN (form, alamat berjenjang, 4 upload/kolom, rekap, filter, verifikasi)
-- railway.json = config deploy Railway
-- data/perusahaan.json = database JSON awal (kosong)
+Sambil menunggu itu, Daftar / Login Email langsung jalan. Akun demo: Admin admin@disnaker.go.id / admin123, Perusahaan perusahaan@contoh.com / perusahaan123.
+Upload: GitHub mramadanii606-lab/Sisdatin > Upload semua file di ZIP ini > Commit Replace > tunggu ACTIVE.
