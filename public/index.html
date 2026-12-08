@@ -411,6 +411,56 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .btn-upload2{background:linear-gradient(180deg,#2563eb,#1d4ed8) !important;color:#fff !important;border:0 !important;border-radius:10px !important;padding:12px 18px !important;font-weight:700 !important;cursor:pointer;box-shadow:0 10px 24px rgba(37,99,235,.4)}
 @media(max-width:1000px){ .dash73 .dash-grid3,.dash73 .dash-grid2{grid-template-columns:1fr} .prog-body{flex-direction:column;align-items:flex-start} }
 
+
+/* ===== v7.4 LOGIN EFEK VIDEO REFERENSI - KACA EMAS + FLIP 3D + SUARA ===== */
+#auth{background:#0a0a0a !important;grid-template-columns:1fr !important;min-height:100vh !important;position:relative;overflow:hidden}
+#auth::before{content:"";position:absolute;inset:-50%;background:
+  radial-gradient(ellipse 40% 30% at 20% 20%, rgba(245,158,11,.35), transparent 70%),
+  radial-gradient(ellipse 50% 35% at 80% 80%, rgba(217,119,6,.35), transparent 70%),
+  radial-gradient(ellipse 30% 20% at 70% 10%, rgba(253,224,71,.25), transparent 70%);
+  animation:goldDrift 12s ease-in-out infinite alternate}
+@keyframes goldDrift{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(30px,-20px) rotate(4deg)}}
+#auth::after{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(115deg, transparent 0 90px, rgba(245,158,11,.06) 90px 92px),
+  repeating-linear-gradient(115deg, transparent 0 200px, rgba(255,255,255,.03) 200px 202px)}
+#auth .login-left{display:none !important}
+#auth .login-right{background:transparent !important;display:flex !important;align-items:center !important;justify-content:center !important;padding:24px !important}
+#auth .login-right::before{display:none !important}
+#auth .login-right>*{position:relative;z-index:2}
+.login-stage{perspective:1400px;width:100%;max-width:480px}
+.glass-card{transform-style:preserve-3d;transition:transform .7s cubic-bezier(.22,1,.36,1), box-shadow .4s !important;background:rgba(20,16,8,.55) !important;backdrop-filter:blur(26px) saturate(1.4) !important;border:1px solid rgba(245,158,11,.55) !important;border-radius:24px !important;box-shadow:0 0 0 1px rgba(255,220,150,.25), 0 30px 80px rgba(0,0,0,.7), 0 0 60px rgba(245,158,11,.25) !important;animation:cardFloat 5s ease-in-out infinite, cardIn74 .8s cubic-bezier(.22,1,.36,1) both !important;padding:30px 32px !important;color:#fff !important}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes cardIn74{from{opacity:0;transform:translateY(30px) scale(.94) rotateX(8deg)}to{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}
+.glass-card.flipping{animation:cardFlip .7s cubic-bezier(.22,1,.36,1) both !important}
+@keyframes cardFlip{0%{transform:rotateY(0) scale(1)}50%{transform:rotateY(90deg) scale(.96)}100%{transform:rotateY(0) scale(1)}}
+.glass-card .auth-title{color:#fde68a !important;font-size:34px !important;text-shadow:0 0 24px rgba(245,158,11,.5)}
+.glass-card .auth-sub{color:rgba(255,255,255,.7) !important}
+.glass-card .field input{background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.2) !important;color:#fff !important;transition:.3s}
+.glass-card .field input::placeholder{color:rgba(255,255,255,.45)}
+.glass-card .field input:focus{border-color:#f59e0b !important;box-shadow:0 0 0 3px rgba(245,158,11,.35), 0 0 24px rgba(245,158,11,.35) !important;transform:scale(1.01)}
+.glass-card .row-remember{color:rgba(255,255,255,.8)}
+.glass-card .row-remember a{color:#fbbf24}
+.glass-card .glass-foot{color:rgba(255,255,255,.7)}
+.glass-card .glass-foot a{color:#fbbf24}
+.glass-card .div-atau{color:rgba(255,255,255,.5)}
+.glass-card .div-atau::before,.glass-card .div-atau::after{background:rgba(255,255,255,.2)}
+.btn-masuk{background:linear-gradient(180deg,#fde68a,#f59e0b,#d97706) !important;color:#3a2100 !important;box-shadow:0 0 0 1px rgba(255,220,150,.6), 0 14px 30px rgba(245,158,11,.45) !important;transition:.2s !important;position:relative;overflow:hidden}
+.btn-masuk:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(255,220,150,.8), 0 18px 36px rgba(245,158,11,.55), 0 0 40px rgba(245,158,11,.5) !important}
+.btn-masuk:active{transform:scale(.97)}
+.btn-masuk::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 2.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-80%}100%{left:130%}}
+.google-btn{background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.25) !important;color:#fff !important}
+.google-btn:hover{background:rgba(255,255,255,.16) !important;transform:translateY(-1px)}
+.glass-avatar{background:linear-gradient(180deg,#fde68a,#d97706) !important;border-color:#fde68a !important;box-shadow:0 0 30px rgba(245,158,11,.6) !important;animation:avatarPulse 3s ease-in-out infinite}
+@keyframes avatarPulse{0%,100%{box-shadow:0 0 20px rgba(245,158,11,.4)}50%{box-shadow:0 0 40px rgba(245,158,11,.7)}}
+.glass-card.shake{animation:shake74 .4s ease both !important}
+@keyframes shake74{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.glass-note{color:#fde68a !important}
+.sound-toggle{position:absolute;top:18px;right:18px;z-index:5;background:rgba(255,255,255,.1);border:1px solid rgba(245,158,11,.5);color:#fde68a;border-radius:999px;padding:8px 12px;cursor:pointer;font-size:14px;backdrop-filter:blur(10px)}
+.sound-toggle:hover{background:rgba(255,255,255,.2)}
+.login-brand-mini{display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:14px;color:#fde68a;font-size:13px;letter-spacing:.12em}
+.login-brand-mini img{width:36px;height:36px}
+
 </style><script src="https://accounts.google.com/gsi/client" async defer></script>
 </head><body>
 <div id="reveal"></div>
@@ -423,10 +473,10 @@ document.addEventListener("keydown", function(e){ if(e.key==="Enter"){ var ae=do
 document.addEventListener("click", function(e){ var m=document.getElementById("profileMenu"); if(m && m.classList.contains("open")){ var btn=e.target.closest(".profile-btn"); if(!btn && !e.target.closest(".profile-menu")){ m.classList.remove("open"); } } });
 </script>
 <div id="auth" class="login" style="display:grid"><div class="login-left"><div><div class="login-brand"><div class="logo-big"><img src="/logo_D_A.png" alt="Logo Disnaker"></div><div class="brand-div"></div><div class="brand-text"><div class="b1">Dinas Tenaga Kerja</div><div class="b2">Kabupaten Tanjung Jabung Barat</div></div></div><div><span class="badge-sistem">📊 SISTEM INFORMASI</span></div><div class="login-big"><div class="l1">DATA PENERAPAN</div><div class="l2">TATA KELOLA</div><div class="l3">KERJA YANG LAYAK</div><div class="l4">PADA PERUSAHAAN</div></div><div class="login-gold-line"></div><p class="login-desc">Dinas Tenaga Kerja Kabupaten<br>Tanjung Jabung Barat</p><p class="login-desc2">Platform pemantauan dan pengelolaan data penerapan tata kelola kerja yang layak pada perusahaan secara transparan, terintegrasi, dan akuntabel.</p><div class="login-feats"><div class="login-feat"><div class="f-ico">🛡️</div><b>Aman &amp; Terpercaya</b><span>Data Terlindungi</span></div><div class="login-feat"><div class="f-ico">📈</div><b>Data Terintegrasi</b><span>Mudah Diakses</span></div><div class="login-feat"><div class="f-ico">👥</div><b>Untuk Perusahaan</b><span>Di Kabupaten Tanjung Jabung Barat</span></div></div></div><p class="login-copy">© 2026 Dinas Tenaga Kerja Kab. Tanjung Jabung Barat</p></div>
-<div class="login-right"><div style="width:100%;max-width:480px"><div class="glass-card" style="position:relative"><div class="glass-avatar">👤</div><h2 id="authTitle" class="auth-title">Selamat Datang</h2><p class="small auth-sub" id="authSub">Silakan masuk untuk mengakses<br>dashboard Anda.</p>
+<button class="sound-toggle" type="button" id="soundToggle" onclick="toggleSound();return false;" title="Suara klik">🔊 Suara: Hidup</button><div class="login-right"><div style="width:100%;max-width:480px"><div class="glass-card" style="position:relative"><div class="login-brand-mini"><img src="/logo_D_A.png" alt="Logo"> DINAS TENAGA KERJA • TANJAB BARAT</div><div class="glass-avatar">👤</div><h2 id="authTitle" class="auth-title">Selamat Datang</h2><p class="small auth-sub" id="authSub">Silakan masuk untuk mengakses<br>dashboard Anda.</p>
 <div id="registerBox" style="display:none"><div class="field"><span class="f-ico">🏢</span><input id="regNama" placeholder="Nama perusahaan" value="" autocomplete="off"></div><div class="field"><span class="f-ico">✉️</span><input id="regEmail" placeholder="Email" value="" autocomplete="off"></div><div class="field"><span class="f-ico">🔒</span><input id="regPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass');return false;">👁️</button></div><div class="field"><span class="f-ico">🔒</span><input id="regPass2" type="password" placeholder="Ulangi password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass2');return false;">👁️</button></div><p class="small">Pendaftaran hanya untuk Perusahaan. Akun Admin dibuat otomatis oleh sistem.</p><button class="btn-masuk" type="button" onclick="doRegister()">Daftar <span class="arr">→</span></button><p class="glass-foot">Sudah punya akun? <a href="#" onclick="showLogin();return false">Masuk</a></p></div>
 <div id="loginBox"><div><button class="google-btn" type="button" onclick="loginGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.4 0 10.2-2.1 13.7-5.4l-6.3-5.3C29.4 34.8 26.9 36 24 36c-5.1 0-9.4-3.3-10.9-8l-6.5 5C9.9 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.4 4.3-4.8 5.3l6.3 5.3C40.2 35.4 44 30.4 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Continue with Google</button></div><div class="div-atau">atau</div><div class="field"><span class="f-ico">✉️</span><input id="loginEmail" placeholder="Email" value="" autocomplete="off"><span class="f-search">🔍</span></div><div class="field"><span class="f-ico">🔒</span><input id="loginPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('loginPass');return false;" title="Lihat / sembunyikan password">👁️</button></div><div class="row-remember"><label><input type="checkbox" id="rememberMe" checked> Ingat saya</label><a href="#" onclick="forgotPass();return false">Lupa password?</a></div><button class="btn-masuk" id="btnMasuk" type="button" onclick="doLogin();return false;">Masuk <span class="arr">→</span></button><p class="glass-foot">Belum memiliki akun? <a href="#" onclick="showRegister();return false">Hubungi Admin</a></p></div>
-<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 7.3</p></div><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
+<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 7.4</p></div><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
 <div id="app"
 
  class="app" style="display:none"><aside class="sidebar"><div style="display:flex;gap:10px;align-items:center;padding:18px 18px 10px"><div class="sidebar-logo"><img src="/logo_D_A.png" alt="Logo"></div><div><b>DATA PENERAPAN</b><br><span class="small" style="color:#cbd5e1">Tata Kelola Kerja Yang Layak</span></div></div><p class="small" style="color:#94a3b8;padding:0 18px">Dinas Tenaga Kerja - Tanjab Barat</p><div class="side-menu" id="sideMenu"><div id="sidePill" style="opacity:0"></div><div class="side-label">MENU UTAMA</div><div id="menuAdmin" style="display:none"><button data-page="dashAdmin" data-keywords="dashboard admin beranda" onclick="showPage('dashAdmin')"><span class="ico">⊞</span> Dashboard</button><button data-page="users" data-keywords="pengguna terdaftar perusahaan akun" onclick="showPage('users')"><span class="ico">👥</span> Pengguna Terdaftar</button><button data-page="rekap" data-keywords="rekap otomatis laporan excel" onclick="showPage('rekap')"><span class="ico">📊</span> Rekap Otomatis</button><button data-page="verif" data-keywords="verifikasi dokumen cek" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi Dokumen</button></div><div id="menuPerusahaan" style="display:none"><button data-page="dashPerusahaan" data-keywords="dashboard saya beranda" onclick="showPage('dashPerusahaan')"><span class="ico">⊞</span> Dashboard</button><button data-page="form" data-keywords="form upload dokumen profil perusahaan pp pkb lks" onclick="showPage('form')"><span class="ico">🏢</span> Profil Perusahaan</button><button data-page="form" data-keywords="dokumen upload pp pkb lks skala upah bpjs" onclick="showPage('form')"><span class="ico">📄</span> Dokumen</button><button data-page="verif" data-keywords="verifikasi status" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi</button><button data-page="status" data-keywords="status saya layak progress" onclick="showPage('status')"><span class="ico">📊</span> Status Saya</button></div></div><div class="help-card"><h4>Butuh Bantuan?</h4><p>Tim kami siap membantu Anda setiap hari kerja.</p><button class="btn-help" type="button" onclick="contactHelp()">Hubungi Kami →</button></div><p class="help-foot">Senin - Jumat<br>08.00 - 17.00 WIB<br>Disnaker Tanjab Barat</p></aside>
@@ -807,6 +857,57 @@ function renderDashboard73(){
   };
   var _origFinish = window.finishLogin;
   window.finishLogin = function(email, peran, nama){ try{ logActivity('Login berhasil — '+email, '✓'); }catch(e){} try{ if(_origFinish) _origFinish(email, peran, nama); }catch(e){} };
+})();
+</script>
+
+
+<script>
+/* ===== v7.4 SUARA KLIK & PERPINDAHAN (Web Audio - tanpa file eksternal) ===== */
+var soundOn = true;
+function tone(freq, dur, type, vol, slideTo){
+  try{
+    if(!soundOn) return;
+    var ctx = window._audioCtx || (window._audioCtx = new (window.AudioContext||window.webkitAudioContext)());
+    if(ctx.state==='suspended') ctx.resume();
+    var o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type||'sine'; o.frequency.setValueAtTime(freq, ctx.currentTime);
+    if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime+dur);
+    g.gain.setValueAtTime(0.0001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(vol||0.08, ctx.currentTime+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+dur);
+    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+dur+0.02);
+  }catch(e){}
+}
+function playClick(){ tone(1200, 0.06, 'sine', 0.06); tone(600, 0.04, 'triangle', 0.03); }
+function playFocus(){ tone(900, 0.08, 'sine', 0.04, 1400); }
+function playFlip(){ tone(300, 0.35, 'sine', 0.05, 900); setTimeout(function(){ tone(900, 0.25, 'sine', 0.04, 300); }, 120); }
+function playSuccess(){ tone(523, 0.15, 'sine', 0.07); setTimeout(function(){ tone(784, 0.2, 'sine', 0.07); }, 130); setTimeout(function(){ tone(1047, 0.3, 'sine', 0.06); }, 280); }
+function playError(){ tone(220, 0.2, 'sawtooth', 0.04, 150); }
+function toggleSound(){ soundOn=!soundOn; var b=document.getElementById('soundToggle'); if(b) b.textContent = soundOn ? '🔊 Suara: Hidup' : '🔇 Suara: Mati'; if(soundOn) playClick(); }
+document.addEventListener('click', function(e){
+  var t=e.target.closest('button, a, input[type="checkbox"], label');
+  if(t && !t.closest('#soundToggle')) playClick();
+}, true);
+document.addEventListener('focusin', function(e){ if(e.target && (e.target.tagName==='INPUT')) playFocus(); });
+/* Flip Login <-> Daftar seperti video */
+(function(){
+  var _showLogin = window.showLogin, _showRegister = window.showRegister;
+  function flipThen(fn){
+    try{
+      var card=document.querySelector('.glass-card'); if(card){ card.classList.remove('flipping'); void card.offsetWidth; card.classList.add('flipping'); }
+      playFlip();
+      setTimeout(function(){ try{ fn(); }catch(e){} }, 350);
+    }catch(e){ try{ fn(); }catch(e2){} }
+  }
+  window.showLogin = function(){ flipThen(function(){ if(_showLogin) _showLogin(); }); };
+  window.showRegister = function(){ flipThen(function(){ if(_showRegister) _showRegister(); }); };
+})();
+/* Bunyi sukses saat login berhasil, bunyi error + goyang saat gagal */
+(function(){
+  var _finish = window.finishLogin;
+  window.finishLogin = function(email, peran, nama){ playSuccess(); try{ if(_finish) _finish(email, peran, nama); }catch(e){} };
+  var _origDoLogin = window.doLogin;
+  window.doLogin = function(){ try{ var r=_origDoLogin ? _origDoLogin() : null; setTimeout(function(){ var m=document.getElementById('authMsg'); if(m && m.textContent.trim()){ playError(); var card=document.querySelector('.glass-card'); if(card){ card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); } } }, 300); return r; }catch(e){ playError(); } };
 })();
 </script>
 
