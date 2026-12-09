@@ -529,7 +529,7 @@ body.show-landing #auth, body.show-landing #app{display:none !important}
 .lp-modal .box h3{margin:0 0 10px;font-size:20px;color:#fde68a}
 .lp-modal .box p{color:#e2e8f0;line-height:1.65;font-size:14px}
 .lp-modal .box button{background:linear-gradient(180deg,#fde68a,#f59e0b);border:0;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;color:#3a2100;margin-top:10px}
-.lp-back{color:#fbbf24 !important;font-size:13px !important;cursor:pointer;text-align:center;display:block;margin-top:14px}
+.lp-back{color:#fbbf24 !important;font-size:13px !important;cursor:pointer;text-align:center;display:block;margin-top:14px;background:transparent !important;border:0 !important;width:100%;padding:10px 0;font-weight:700}
 @media(max-width:900px){ .lp-hero{grid-template-columns:1fr} .lp-hero h1{font-size:40px} .lp-feats{grid-template-columns:1fr} .lp-steps{grid-template-columns:1fr 1fr} .lp-menu{display:none} }
 
 
@@ -603,7 +603,7 @@ document.addEventListener("click", function(e){ var m=document.getElementById("p
 <button class="sound-toggle" type="button" id="soundToggle" onclick="toggleSound();return false;" title="Suara klik">🔊 Suara: Hidup</button><div class="login-right"><div style="width:100%;max-width:480px"><div class="glass-card" style="position:relative"><div class="login-brand-mini"><img src="/logo_D_A.png" alt="Logo"> DINAS TENAGA KERJA • TANJAB BARAT</div><div class="glass-avatar">👤</div><h2 id="authTitle" class="auth-title">Selamat Datang</h2><p class="small auth-sub" id="authSub">Silakan masuk untuk mengakses<br>dashboard Anda.</p>
 <div id="registerBox" style="display:none"><div class="field"><span class="f-ico">🏢</span><input id="regNama" placeholder="Nama perusahaan" value="" autocomplete="off"></div><div class="field"><span class="f-ico">✉️</span><input id="regEmail" placeholder="Email" value="" autocomplete="off"></div><div class="field"><span class="f-ico">🔒</span><input id="regPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass');return false;">👁️</button></div><div class="field"><span class="f-ico">🔒</span><input id="regPass2" type="password" placeholder="Ulangi password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass2');return false;">👁️</button></div><p class="small">Pendaftaran hanya untuk Perusahaan. Akun Admin dibuat otomatis oleh sistem.</p><button class="btn-masuk" type="button" onclick="doRegister()">Daftar <span class="arr">→</span></button><p class="glass-foot">Sudah punya akun? <a href="#" onclick="showLogin();return false">Masuk</a></p></div>
 <div id="loginBox"><div><button class="google-btn" type="button" onclick="loginGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.4 0 10.2-2.1 13.7-5.4l-6.3-5.3C29.4 34.8 26.9 36 24 36c-5.1 0-9.4-3.3-10.9-8l-6.5 5C9.9 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.4 4.3-4.8 5.3l6.3 5.3C40.2 35.4 44 30.4 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Continue with Google</button></div><div class="div-atau">atau</div><div class="field"><span class="f-ico">✉️</span><input id="loginEmail" placeholder="Email" value="" autocomplete="off"><span class="f-search">🔍</span></div><div class="field"><span class="f-ico">🔒</span><input id="loginPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('loginPass');return false;" title="Lihat / sembunyikan password">👁️</button></div><div class="row-remember"><label><input type="checkbox" id="rememberMe" checked> Ingat saya</label><a href="#" onclick="forgotPass();return false">Lupa password?</a></div><button class="btn-masuk" id="btnMasuk" type="button" onclick="doLogin();return false;">Masuk <span class="arr">→</span></button><p class="glass-foot">Belum memiliki akun? <a href="#" onclick="showRegister();return false">Hubungi Admin</a></p></div>
-<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 7.7</p></div><a class="lp-back" onclick="goLanding();return false;">← Kembali ke Beranda</a><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
+<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 7.8</p></div><button class="lp-back" type="button" id="btnBackLanding" onclick="goLanding();return false;">← Kembali ke Beranda</button><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
 <div id="sidebarOverlay" onclick="closeSidebarMobile();return false;"></div><div id="app"
 
  class="app" style="display:none"><aside class="sidebar"><div style="display:flex;gap:10px;align-items:center;padding:18px 18px 10px"><div class="sidebar-logo"><img src="/logo_D_A.png" alt="Logo"></div><div><b>DATA PENERAPAN</b><br><span class="small" style="color:#cbd5e1">Tata Kelola Kerja Yang Layak</span></div></div><p class="small" style="color:#94a3b8;padding:0 18px">Dinas Tenaga Kerja - Kabupaten Tanjung Jabung Barat</p><div class="side-menu" id="sideMenu"><div id="sidePill" style="opacity:0"></div><div class="side-label">MENU UTAMA</div><div id="menuAdmin" style="display:none"><button data-page="dashAdmin" data-keywords="dashboard admin beranda" onclick="showPage('dashAdmin')"><span class="ico">⊞</span> Dashboard</button><button data-page="users" data-keywords="pengguna terdaftar perusahaan akun" onclick="showPage('users')"><span class="ico">👥</span> Pengguna Terdaftar</button><button data-page="rekap" data-keywords="rekap otomatis laporan excel" onclick="showPage('rekap')"><span class="ico">📊</span> Rekap Otomatis</button><button data-page="verif" data-keywords="verifikasi dokumen cek" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi Dokumen</button></div><div id="menuPerusahaan" style="display:none"><button data-page="dashPerusahaan" data-keywords="dashboard saya beranda" onclick="showPage('dashPerusahaan')"><span class="ico">⊞</span> Dashboard</button><button data-page="form" data-keywords="form upload dokumen profil perusahaan pp pkb lks" onclick="showPage('form')"><span class="ico">🏢</span> Profil Perusahaan</button><button data-page="form" data-keywords="dokumen upload pp pkb lks skala upah bpjs" onclick="showPage('form')"><span class="ico">📄</span> Dokumen</button><button data-page="verif" data-keywords="verifikasi status" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi</button><button data-page="status" data-keywords="status saya layak progress" onclick="showPage('status')"><span class="ico">📊</span> Status Saya</button></div></div><div class="help-card"><h4>Butuh Bantuan?</h4><p>Tim kami siap membantu Anda setiap hari kerja.</p><button class="btn-help" type="button" onclick="contactHelp()">Hubungi Kami →</button></div><p class="help-foot">Senin - Jumat<br>08.00 - 17.00 WIB<br>Disnaker Kabupaten Tanjung Jabung Barat</p></aside>
@@ -1044,19 +1044,31 @@ document.addEventListener('focusin', function(e){ if(e.target && (e.target.tagNa
 function isLoggedIn75(){ try{ return !!localStorage.getItem('sisdatin_session'); }catch(e){ return false; } }
 function goLogin(){
   try{ if(typeof playFlip==='function') playFlip(); }catch(e){}
-  try{ document.body.classList.remove('show-landing'); }catch(e){}
-  var L=document.getElementById('landing'); if(L) L.style.display='none';
-  var A=document.getElementById('auth'); if(A){ A.style.display='grid'; }
+  try{
+    var L=document.getElementById('landing'); if(L) L.style.setProperty('display','none','important');
+    var A=document.getElementById('auth'); if(A) A.style.setProperty('display','grid','important');
+    var App=document.getElementById('app'); if(App) App.style.setProperty('display','none','important');
+    document.body.classList.remove('show-landing');
+    try{ history.pushState({page:'login'}, '', '/login'); }catch(e){}
+  }catch(e){}
   try{ window.scrollTo({top:0, behavior:'smooth'}); }catch(e){}
   try{ var card=document.querySelector('.glass-card'); if(card){ card.classList.remove('flipping'); void card.offsetWidth; card.classList.add('flipping'); } }catch(e){}
 }
 function goLanding(){
   try{ if(typeof playClick==='function') playClick(); }catch(e){}
-  var A=document.getElementById('auth'); if(A) A.style.display='none';
-  var App=document.getElementById('app'); if(App) App.style.display='none';
-  var L=document.getElementById('landing'); if(L){ L.style.display='block'; document.body.classList.add('show-landing'); }
+  try{
+    var A=document.getElementById('auth'); if(A) A.style.setProperty('display','none','important');
+    var App=document.getElementById('app'); if(App) App.style.setProperty('display','none','important');
+    var L=document.getElementById('landing'); if(L) L.style.setProperty('display','block','important');
+    document.body.classList.add('show-landing');
+    try{ history.pushState({page:'landing'}, '', '/'); }catch(e){}
+  }catch(e){}
   try{ window.scrollTo({top:0, behavior:'smooth'}); }catch(e){}
 }
+document.addEventListener('click', function(e){
+  var b=e.target.closest('#btnBackLanding');
+  if(b){ e.preventDefault(); e.stopPropagation(); goLanding(); }
+}, true);
 function lpScroll(target){
   try{ if(typeof playClick==='function') playClick(); }catch(e){}
   var map={top:'lpTop', fitur:'lpFitur', panduan:'lpPanduan', statistik:'lpStatistik'};
@@ -1190,25 +1202,74 @@ async function ensureLibs77(){
 }
 function normText77(t){ return (t||'').replace(/\s+/g,' ').trim(); }
 function detectType77(text, fileName){
-  var t=(' '+text+' '+fileName).toLowerCase();
-  var score={pp:0,pkb:0,lks:0,upah:0,bpjs:0,wlkp:0};
-  if(/peraturan perusahaan|\bpp\b/.test(t)) score.pp+=3;
-  if(/perjanjian kerja bersama|\bpkb\b/.test(t)) score.pkb+=3;
-  if(/lks bipartit|lembaga kerja sama/.test(t)) score.lks+=3;
-  if(/struktur.*skala.*upah|skala upah/.test(t)) score.upah+=3;
-  if(/bpjs|ketenagakerjaan.*npp|\bnpp\b/.test(t)) score.bpjs+=3;
-  if(/wajib lapor|wlkp|wajib.*lapor.*ketenagakerjaan/.test(t)) score.wlkp+=4;
-  var best=''; var bestV=0; Object.keys(score).forEach(function(k){ if(score[k]>bestV){ bestV=score[k]; best=k; } });
-  return bestV>0 ? best : '';
+  // v7.8 TELITI: (1) buang zona Mengingat/Menimbang/Memperhatikan (dasar hukum menyebut PP+PKB sekaligus, bukan judul)
+  // (2) yang dinilai berat = JUDUL (TENTANG) + Hal surat + Nomor Pendaftaran/Pengesahan. (3) kalau ragu -> jangan blokir, minta konfirmasi.
+  var raw = text||'';
+  var low = raw.toLowerCase();
+  // Potong zona dasar hukum
+  var cutAt = low.indexOf('mengingat');
+  var body = cutAt>=0 ? raw.slice(0, cutAt) : raw;
+  var bodyLow = body.toLowerCase();
+  // Zona judul: 900 karakter pertama + baris yang mengandung TENTANG / Hal / Perihal
+  var titleZone = raw.slice(0, 900);
+  raw.split(/\n/).forEach(function(line){
+    var ll=line.toLowerCase();
+    if(ll.indexOf('tentang')>=0 || ll.indexOf('hal')===0 || ll.indexOf('perihal')>=0 || ll.indexOf('hal :')>=0 || ll.indexOf('hal:')>=0) titleZone += ' ' + line;
+  });
+  var tz = titleZone.toLowerCase();
+  function cnt(s, rx){ var m=s.match(rx); return m?m.length:0; }
+  var s={pp:0,pkb:0,lks:0,upah:0,bpjs:0,wlkp:0};
+  // --- Sinyal KUAT di judul (bobot 10) ---
+  if(/pendaftaran\s+perjanjian\s+kerja\s+bersama/.test(tz)) s.pkb+=10;
+  if(/penyampaian\s+sk\s+pendaftaran\s+pkb/.test(tz)) s.pkb+=10;
+  if(/sk\s+pendaftaran\s+pkb/.test(tz)) s.pkb+=8;
+  if(/pengesahan\s+peraturan\s+perusahaan/.test(tz)) s.pp+=10;
+  if(/penetapan\s+peraturan\s+perusahaan/.test(tz)) s.pp+=8;
+  if(/peraturan\s+perusahaan/.test(tz) && /pengesahan|penetapan/.test(tz)) s.pp+=4;
+  if(/lks\s+bipartit|lembaga\s+kerja\s+sama\s+bipartit/.test(tz)) s.lks+=10;
+  if(/struktur\s+dan\s+skala\s+upah|skala\s+upah/.test(tz)) s.upah+=10;
+  if(/wajib\s+lapor\s+ketenagakerjaan/.test(tz)) s.wlkp+=10;
+  if(/bpjs\s+ketenagakerjaan/.test(tz)) s.bpjs+=6;
+  // --- Nomor khusus (bobot 8) ---
+  if(/nomor\s+pendaftaran/.test(bodyLow)) s.pkb+=8;
+  if(/nomor\s+pengesahan/.test(bodyLow)) s.pp+=8;
+  if(/nomor\s+pelaporan/.test(bodyLow)) s.wlkp+=8;
+  // --- Isi body TANPA zona Mengingat (bobot 1 per kemunculan, maks 3) ---
+  s.pkb += Math.min(3, cnt(bodyLow, /perjanjian\s+kerja\s+bersama/g));
+  s.pp  += Math.min(3, cnt(bodyLow, /peraturan\s+perusahaan/g));
+  s.lks += Math.min(3, cnt(bodyLow, /lks\s+bipartit/g));
+  s.upah+= Math.min(3, cnt(bodyLow, /skala\s+upah/g));
+  s.bpjs+= Math.min(3, cnt(bodyLow, /bpjs/g));
+  s.wlkp+= Math.min(3, cnt(bodyLow, /wajib\s+lapor/g));
+  // Singkatan PKB/PP di body saja tidak cukup (sering muncul di dasar hukum) -> bobot kecil
+  s.pkb += Math.min(2, cnt(bodyLow, /\bpkb\b/g));
+  s.pp  += Math.min(1, cnt(bodyLow, /\bpp\b/g));
+  var best=''; var bestV=0; var second=0;
+  Object.keys(s).forEach(function(k){ if(s[k]>bestV){ second=bestV; bestV=s[k]; best=k; } else if(s[k]>second){ second=s[k]; } });
+  var margin = bestV - second;
+  return {type: (bestV>=4 ? best : ''), score: bestV, margin: margin, all: s, title: titleZone.replace(/\s+/g,' ').trim().slice(0,220)};
 }
 function parseNomorTanggal77(text){
   var out={nomor:'', tanggal:''};
-  var m=text.match(/(?:nomor|no\.?|nomor\s*sk|nomor\s*pelaporan|nomor\s*pendaftaran)\s*[:\-]?\s*([A-Z0-9][A-Z0-9\/\-\.\s]{3,40})/i);
-  if(m) out.nomor=m[1].trim().replace(/\s+$/,'');
+  var low=text.toLowerCase();
+  // NOMOR: utamakan nomor khusus sesuai jenis dokumen, bukan Nomor kop surat pertama
+  var mP = text.match(/nomor\s+pendaftaran\s*[:\-]?\s*([0-9][0-9A-Z\/\-\.\s]{5,45})/i);
+  var mS = text.match(/nomor\s+pengesahan\s*[:\-]?\s*([0-9][0-9A-Z\/\-\.\s]{5,45})/i);
+  var mL = text.match(/nomor\s+pelaporan\s*[:\-]?\s*([0-9][0-9A-Z\/\-\.\s]{5,45})/i);
+  var mG = text.match(/nomor\s*[:\-]?\s*([0-9][0-9A-Z\/\-\.]{5,45})/i);
+  var pick = mP||mS||mL||mG;
+  if(pick) out.nomor=pick[1].trim().replace(/\s+/g,' ').replace(/\s+$/,'').replace(/[\.,;]$/,'');
+  // TANGGAL: utamakan tanggal di dekat kata Ditetapkan / Pada Tanggal
   var months={januari:'01',februari:'02',maret:'03',april:'04',mei:'05',juni:'06',juli:'07',agustus:'08',september:'09',oktober:'10',november:'11',desember:'12',jan:'01',feb:'02',mar:'03',apr:'04',jun:'06',jul:'07',agu:'08',sep:'09',okt:'10',nov:'11',des:'12'};
-  var d=text.match(/(\d{1,2})\s+(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|jan|feb|mar|apr|jun|jul|agu|sep|okt|nov|des)\s+(\d{4})/i);
-  if(d) out.tanggal=d[3]+'-'+months[d[2].toLowerCase()]+'-'+String(d[1]).padStart(2,'0');
-  else { var d2=text.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/); if(d2) out.tanggal=d2[3]+'-'+String(d2[2]).padStart(2,'0')+'-'+String(d2[1]).padStart(2,'0'); }
+  function toISO(d, mon, y){ return y+'-'+(months[mon.toLowerCase()]||'01')+'-'+String(d).padStart(2,'0'); }
+  var dt = text.match(/ditetapkan[\s\S]{0,120}?tanggal\s*[:\-]?\s*(\d{1,2})\s+(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|jan|feb|mar|apr|jun|jul|agu|sep|okt|nov|des)\s+(\d{4})/i)
+        || text.match(/pada\s+tanggal\s*[:\-]?\s*(\d{1,2})\s+(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|jan|feb|mar|apr|jun|jul|agu|sep|okt|nov|des)\s+(\d{4})/i);
+  if(dt) out.tanggal=toISO(dt[1], dt[2], dt[3]);
+  else {
+    var d=text.match(/(\d{1,2})\s+(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|jan|feb|mar|apr|jun|jul|agu|sep|okt|nov|des)\s+(\d{4})/i);
+    if(d) out.tanggal=toISO(d[1], d[2], d[3]);
+    else { var d2=text.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/); if(d2) out.tanggal=d2[3]+'-'+String(d2[2]).padStart(2,'0')+'-'+String(d2[1]).padStart(2,'0'); }
+  }
   return out;
 }
 async function readFileText77(file, onProgress){
@@ -1226,7 +1287,7 @@ async function readFileText77(file, onProgress){
       // PDF hasil scan -> OCR 2 halaman pertama
       if(window.Tesseract){
         var ocr='';
-        for(var j=1;j<=Math.min(pdf.numPages,2);j++){ var pg2=await pdf.getPage(j); var vp=pg2.getViewport({scale:2}); var cv=document.createElement('canvas'); cv.width=vp.width; cv.height=vp.height; await pg2.render({canvasContext:cv.getContext('2d'), viewport:vp}).promise; var r=await Tesseract.recognize(cv, 'ind+eng'); ocr+=' '+r.data.text; if(onProgress) onProgress(70+10*j); }
+        for(var j=1;j<=Math.min(pdf.numPages,4);j++){ var pg2=await pdf.getPage(j); var vp=pg2.getViewport({scale:2.5}); var cv=document.createElement('canvas'); cv.width=vp.width; cv.height=vp.height; var ctx=cv.getContext('2d'); ctx.filter='grayscale(1) contrast(1.35)'; await pg2.render({canvasContext:ctx, viewport:vp}).promise; var r=await Tesseract.recognize(cv, 'ind+eng', {tessedit_pageseg_mode:'6'}); ocr+='\n'+r.data.text; if(onProgress) onProgress(70+Math.round(25*j/Math.min(pdf.numPages,4))); }
         return {text:normText77(ocr), via:'OCR (PDF scan)'};
       }
       return {text:txt, via:'teks PDF'};
@@ -1247,7 +1308,7 @@ async function readFileText77(file, onProgress){
       var imgUrl=URL.createObjectURL(file);
       var rr=await Tesseract.recognize(imgUrl, 'ind+eng');
       URL.revokeObjectURL(imgUrl);
-      return {text:normText77(rr.data.text), via:'OCR (foto)'};
+      return {text:rr.data.text.replace(/\s+\n/g,'\n').trim(), via:'OCR (foto)'};
     }catch(e){ return {text:'', via:'gagal OCR'}; }
   }
   return {text:'', via:'format tidak dikenal'};
@@ -1280,41 +1341,85 @@ function renderSync77(){
     }
   }catch(e){}
 }
-/* Override uploadFile: baca isi -> isi otomatis -> peringatan beda -> simpan permanen */
+/* v7.8 Override uploadFile: baca teliti -> tampilkan HASIL BACA -> minta konfirmasi -> baru simpan. TIDAK langsung blokir kalau ragu. */
 window.uploadFile = async function(e, key){
   var f=e.target.files && e.target.files[0]; if(!f) return;
   var btn=e.target.closest('label') || e.target;
   var info=document.getElementById('info_'+key);
   var allowed=['pdf','doc','docx','xls','xlsx','jpg','jpeg','png'];
   var ext=f.name.split('.').pop().toLowerCase();
-  if(allowed.indexOf(ext)<0){ if(info) info.innerHTML='<div class="warn77">⚠️ Format tidak didukung. Gunakan: PDF, Word (.doc/.docx), Excel (.xls/.xlsx), JPG / PNG.</div>'; btnError(btn); return; }
-  if(f.size>10*1024*1024){ if(info) info.innerHTML='<div class="warn77">⚠️ File terlalu besar. Maksimal 10 MB.</div>'; btnError(btn); return; }
-  if(info) info.innerHTML='<div class="read-box77">⏳ <b>Membaca isi file...</b> <span id="readPct77">0%</span><div class="bar77"><div class="fill77" id="readBar77"></div></div><span id="readStep77">Menyiapkan pembaca...</span></div>';
+  if(allowed.indexOf(ext)<0){ if(info) info.innerHTML='<div class="warn77">\u26a0\ufe0f Format tidak didukung. Gunakan: PDF, Word (.doc/.docx), Excel (.xls/.xlsx), JPG / PNG.</div>'; btnError(btn); return; }
+  if(f.size>10*1024*1024){ if(info) info.innerHTML='<div class="warn77">\u26a0\ufe0f File terlalu besar. Maksimal 10 MB.</div>'; btnError(btn); return; }
+  if(info) info.innerHTML='<div class="read-box77">\u23f3 <b>Membaca isi file secara teliti...</b> <span id="readPct77">0%</span><div class="bar77"><div class="fill77" id="readBar77"></div></div><span id="readStep77">Menyiapkan pembaca...</span></div>';
   try{
-    var res=await readFileText77(f, function(p){ var pc=document.getElementById('readPct77'); var bar=document.getElementById('readBar77'); var st=document.getElementById('readStep77'); if(pc) pc.textContent=p+'%'; if(bar) bar.style.width=p+'%'; if(st) st.textContent = p<30?'Membaca teks file...':(p<75?'Memeriksa isi & mencari Nomor / Tanggal...':'Menyelesaikan...'); });
+    var res=await readFileText77(f, function(p){ var pc=document.getElementById('readPct77'); var bar=document.getElementById('readBar77'); var st=document.getElementById('readStep77'); if(pc) pc.textContent=p+'%'; if(bar) bar.style.width=p+'%'; if(st) st.textContent = p<30?'Membaca teks / OCR semua halaman...':(p<75?'Memeriksa JUDUL + Nomor Pendaftaran/Pengesahan (bukan dasar hukum)...':'Menyelesaikan...'); });
     var text=res.text||'';
-    var detected=detectType77(text, f.name);
+    var det=detectType77(text, f.name);
     var parsed=parseNomorTanggal77(text);
-    // Isi otomatis hanya kalau cocok / belum terisi
-    var noEl=document.getElementById('no_'+key); var tglEl=document.getElementById('tgl_'+key);
-    if(parsed.nomor && noEl && !noEl.value) noEl.value=parsed.nomor;
-    if(parsed.tanggal && tglEl && !tglEl.value) tglEl.value=parsed.tanggal;
-    // Peringatan kalau isi beda kolom
-    if(detected && detected!==key){
-      var names={pp:'Peraturan Perusahaan (PP)',pkb:'Perjanjian Kerja Bersama (PKB)',lks:'LKS Bipartit',upah:'Struktur Skala Upah',bpjs:'BPJS',wlkp:'Wajib Lapor Ketenagakerjaan'};
-      if(info) info.innerHTML='<div class="warn77">⚠️ <b>Peringatan: dokumen ini terdeteksi sebagai '+ (names[detected]||detected) +', bukan '+(names[key]||key)+'.</b><br>Isi file dibaca ('+res.via+'), tapi <b>tidak disimpan</b> ke kolom ini karena beda kolom. Silakan upload di kolom yang benar, atau cek kembali file-nya.</div>';
+    var names={pp:'Peraturan Perusahaan (PP)',pkb:'Perjanjian Kerja Bersama (PKB)',lks:'LKS Bipartit',upah:'Struktur Skala Upah',bpjs:'BPJS',wlkp:'Wajib Lapor Ketenagakerjaan'};
+    var detected = det && det.type ? det.type : '';
+    // Simpan data sementara untuk tombol konfirmasi
+    window.__pending77 = {key:key, fileName:f.name, size:f.size, type:f.type, parsed:parsed, via:res.via, text:text, detected:detected};
+    // Aturan v7.8:
+    // - Lawan KUAT (skor lawan >=8, selisih >=5, dan ada sinyal judul lawan) -> BLOKIR + jelaskan bukti.
+    // - Selain itu -> TAMPILKAN HASIL BACA + tombol konfirmasi. Tidak diblokir otomatis.
+    var strongOpposite = detected && detected!==key && det.score>=8 && det.margin>=5;
+    var bukti = det && det.title ? det.title : '(judul tidak terbaca jelas)';
+    function hasilBacaHTML(){
+      return '<div class="read-box77" style="border-color:rgba(34,197,94,.6);background:rgba(34,197,94,.08)"><b>\U0001f50d Hasil Baca Sistem:</b><br>'
+        + 'Judul / Hal yang terbaca: <b>'+bukti+'</b><br>'
+        + 'Terdeteksi sebagai: <b>'+(detected?names[detected]:'Belum yakin — perlu dicek manual')+'</b> (skor '+det.score+', selisih '+det.margin+')<br>'
+        + 'Nomor yang terbaca: <b>'+(parsed.nomor||'-')+'</b><br>'
+        + 'Tanggal yang terbaca: <b>'+(parsed.tanggal||'-')+'</b><br>'
+        + 'Dibaca via: '+res.via+'</div>';
+    }
+    if(strongOpposite){
+      if(info) info.innerHTML='<div class="warn77">\u26a0\ufe0f <b>Perhatian: dokumen ini terdeteksi KUAT sebagai '+(names[detected]||detected)+', bukan '+(names[key]||key)+'.</b><br>Bukti judul: <b>'+bukti+'</b><br>Isi file dibaca ('+res.via+'), tapi <b>tidak disimpan</b> ke kolom ini. Silakan upload di kolom '+(names[detected]||detected)+' atau cek kembali file-nya.<br><br><button type="button" class="btn2" onclick="forceSave77()">Saya yakin file ini untuk kolom ini — tetap simpan</button></div>';
       btnError(btn); return;
     }
-    var rec=saveDocSync77(key, f, parsed, res.via, text);
-    if(info) info.innerHTML='<div class="ok77">✓ <b>Tersimpan — '+f.name+'</b> • '+(f.size/1024).toFixed(1)+' KB • Dibaca via '+res.via+'<br>Nomor: '+(parsed.nomor||'-')+' • Tanggal: '+(parsed.tanggal||'-')+' • Status: <b>Menunggu Verifikasi (Admin)</b><br><small>Data tetap ada walau halaman di-refresh. File ini sudah terkirim ke Admin untuk diverifikasi.</small></div>';
+    // Ragu / cocok / belum yakin -> isi kolom sementara, tampilkan hasil baca, minta konfirmasi
+    var noEl=document.getElementById('no_'+key); var tglEl=document.getElementById('tgl_'+key);
+    if(parsed.nomor && noEl) noEl.value=parsed.nomor;
+    if(parsed.tanggal && tglEl) tglEl.value=parsed.tanggal;
+    var note = (detected===key)
+      ? '<div class="ok77">\u2705 Cocok dengan kolom '+(names[key]||key)+'.</div>'
+      : '<div class="warn77">\u26a0\ufe0f Sistem <b>belum yakin 100%</b> — silakan cek hasil baca di atas. Kalau sudah benar, klik <b>Benar, Simpan</b>. Kalau salah, klik <b>Salah, Perbaiki Manual</b> lalu isi Nomor / Tanggal sendiri dan upload ulang.</div>';
+    if(info) info.innerHTML = hasilBacaHTML() + note
+      + '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">'
+      + '<button type="button" class="btn2" onclick="confirmSave77()">\u2705 Benar, Simpan</button>'
+      + '<button type="button" class="btn2" onclick="manualFix77()">\u270f\ufe0f Salah, Perbaiki Manual</button></div>'
+      + '<div class="small" style="margin-top:8px">Nomor & Tanggal di atas sudah dimasukkan ke kolom. Kamu bisa ubah manual sebelum klik Simpan.</div>';
     btnSuccess(btn);
-    // Sinkronkan Dashboard / Verifikasi / Status
-    renderSync77();
-    try{ if(typeof showPage==='function'){ /* jangan pindah halaman, hanya segarkan tampilan */ } }catch(e){}
   }catch(err){
-    if(info) info.innerHTML='<div class="warn77">⚠️ Gagal membaca file: '+(err && err.message ? err.message : 'coba lagi')+'</div>';
+    if(info) info.innerHTML='<div class="warn77">\u26a0\ufe0f Gagal membaca file: '+(err && err.message ? err.message : 'coba lagi')+'</div>';
     btnError(btn);
   }
+};
+window.confirmSave77 = function(){
+  var p=window.__pending77; if(!p) return;
+  // Baca ulang Nomor/Tanggal dari kolom (user mungkin sudah perbaiki manual)
+  var noEl=document.getElementById('no_'+p.key); var tglEl=document.getElementById('tgl_'+p.key);
+  var parsed={nomor:(noEl&&noEl.value)||p.parsed.nomor, tanggal:(tglEl&&tglEl.value)||p.parsed.tanggal};
+  var fakeFile={name:p.fileName, size:p.size, type:p.type};
+  var rec=saveDocSync77(p.key, fakeFile, parsed, p.via, p.text);
+  var info=document.getElementById('info_'+p.key);
+  if(info) info.innerHTML='<div class="ok77">\u2705 <b>Tersimpan — '+p.fileName+'</b> \u2022 '+(p.size/1024).toFixed(1)+' KB \u2022 Dibaca via '+p.via+'<br>Nomor: '+(parsed.nomor||'-')+' \u2022 Tanggal: '+(parsed.tanggal||'-')+' \u2022 Status: <b>Menunggu Verifikasi (Admin)</b><br><small>Data tetap ada walau halaman di-refresh. File ini sudah terkirim ke Admin untuk diverifikasi.</small></div>';
+  try{ if(typeof playSuccess==='function') playSuccess(); }catch(e){}
+  renderSync77();
+  window.__pending77=null;
+};
+window.manualFix77 = function(){
+  var p=window.__pending77; if(!p) return;
+  var info=document.getElementById('info_'+p.key);
+  if(info) info.innerHTML='<div class="warn77">\u270f\ufe0f Silakan <b>perbaiki Nomor & Tanggal di kolom atas secara manual</b>, lalu klik tombol <b>Benar, Simpan</b> di bawah ini kalau sudah benar.<br><br><button type="button" class="btn2" onclick="confirmSave77()">\u2705 Benar, Simpan</button></div>';
+  var noEl=document.getElementById('no_'+p.key); if(noEl){ noEl.focus(); noEl.style.outline='2px solid #f59e0b'; }
+};
+window.forceSave77 = function(){
+  var p=window.__pending77; if(!p) return;
+  // User memaksa simpan walau terdeteksi lawan kuat -> simpan dengan catatan, Admin yang verifikasi akhir
+  var info=document.getElementById('info_'+p.key);
+  window.confirmSave77();
+  setTimeout(function(){ var i2=document.getElementById('info_'+p.key); }, 50);
 };
 /* Tombol Simpan: efek sukses + sinkron */
 (function(){
