@@ -41,7 +41,7 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
 function mergePerusahaan83(oldR, incoming){
   var out = Object.assign({}, oldR||{}, {email: (oldR&&oldR.email)||incoming.email});
   Object.keys(incoming||{}).forEach(function(k){
-    if(k==='docs' || k==='id' || k==='email') return;
+    if(k==='docs' || k==='id' || k==='email' || k==='docsRemoved') return;
     var v = incoming[k];
     if(v!=='' && v!==null && v!==undefined) out[k]=v;
   });
@@ -58,6 +58,8 @@ function mergePerusahaan83(oldR, incoming){
       if(!((ex.status==='Terverifikasi'||ex.status==='Ditolak') && nd.status==='Menunggu Verifikasi')) ex.status=nd.status||ex.status;
     } else docs.push(nd);
   });
+  // v8.5: docsRemoved — hapus dokumen yang dihapus admin (kalau tidak ada ini, load berikutnya menggabungnya kembali)
+  if(Array.isArray(incoming.docsRemoved)) docs = docs.filter(function(d){ return incoming.docsRemoved.indexOf(d.key)<0; });
   out.docs = docs; out.updatedAt = new Date().toISOString();
   return out;
 }
@@ -71,6 +73,16 @@ app.post('/api/perusahaan/upsert', (req, res) => {
   writeDB(d); res.json({ ok: true, item });
 });
 
+// v8.5: hapus file fisik dari Volume (dipakai tombol Hapus admin). Nama file disanitasi agar tidak bisa keluar dari folder uploads.
+app.delete('/api/upload/:filename', (req, res) => {
+  try{
+    var name = String(req.params.filename||'').split('/').pop().split('\\').pop();
+    if(!name || name.indexOf('..')>=0) return res.status(400).json({ error: 'Nama file tidak valid' });
+    var fp = path.join(__dirname, 'uploads', name);
+    if(fs.existsSync(fp)) fs.unlinkSync(fp);
+    res.json({ ok: true });
+  }catch(e){ res.status(500).json({ error: 'Gagal menghapus file' }); }
+});
 app.get('/api/perusahaan', (req, res) => res.json(readDB()));
 app.post('/api/perusahaan', (req, res) => {
   const d = readDB(); const em = String((req.body&&req.body.email)||'').trim().toLowerCase();
