@@ -34,8 +34,54 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'Tidak ada file' });
   res.json({ ok: true, filename: req.file.filename, originalName: req.file.originalname, size: req.file.size, mimetype: req.file.mimetype, url: '/uploads/' + req.file.filename });
 });
+
+// v8.3 UPSERT per email: 1 perusahaan = 1 record. Dipanggil tombol Simpan & Kirim.
+// Merge: field kosong TIDAK menimpa field lama; dokumen digabung per key;
+// status Terverifikasi/Ditolak admin TIDAK ditimpa status Menunggu dari perusahaan.
+function mergePerusahaan83(oldR, incoming){
+  var out = Object.assign({}, oldR||{}, {email: (oldR&&oldR.email)||incoming.email});
+  Object.keys(incoming||{}).forEach(function(k){
+    if(k==='docs' || k==='id' || k==='email') return;
+    var v = incoming[k];
+    if(v!=='' && v!==null && v!==undefined) out[k]=v;
+  });
+  var docs = (oldR&&oldR.docs)||[];
+  (incoming.docs||[]).forEach(function(nd){
+    if(!nd || !nd.key) return;
+    var ex = docs.find(function(d){ return d.key===nd.key; });
+    if(ex){
+      if(nd.nomor) ex.nomor=nd.nomor; if(nd.tanggal) ex.tanggal=nd.tanggal;
+      if(nd.file && nd.file.originalName) ex.file=nd.file;
+      if(nd.uploadedAt) ex.uploadedAt=nd.uploadedAt;
+      if(nd.alasan) ex.alasan=nd.alasan;
+      // Jangan turunkan status admin: Terverifikasi/Ditolak lebih berwibawa dari Menunggu
+      if(!((ex.status==='Terverifikasi'||ex.status==='Ditolak') && nd.status==='Menunggu Verifikasi')) ex.status=nd.status||ex.status;
+    } else docs.push(nd);
+  });
+  out.docs = docs; out.updatedAt = new Date().toISOString();
+  return out;
+}
+app.post('/api/perusahaan/upsert', (req, res) => {
+  const d = readDB(); const em = String((req.body&&req.body.email)||'').trim().toLowerCase();
+  if(!em) return res.status(400).json({ error: 'Email wajib' });
+  const idx = d.findIndex(function(x){ return String(x.email||'').trim().toLowerCase()===em; });
+  let item;
+  if(idx>=0){ item = mergePerusahaan83(d[idx], req.body); d[idx]=item; }
+  else { item = Object.assign({ id: Date.now().toString(), createdAt: new Date().toISOString() }, req.body, { email: em }); d.push(item); }
+  writeDB(d); res.json({ ok: true, item });
+});
+
 app.get('/api/perusahaan', (req, res) => res.json(readDB()));
-app.post('/api/perusahaan', (req, res) => { const d = readDB(); const item = { id: Date.now().toString(), createdAt: new Date().toISOString(), ...req.body }; d.push(item); writeDB(d); res.json({ ok: true, item }); });
+app.post('/api/perusahaan', (req, res) => {
+  const d = readDB(); const em = String((req.body&&req.body.email)||'').trim().toLowerCase();
+  if(em){
+    const idx = d.findIndex(function(x){ return String(x.email||'').trim().toLowerCase()===em; });
+    let item;
+    if(idx>=0){ item = mergePerusahaan83(d[idx], req.body); d[idx]=item; } else { item = Object.assign({ id: Date.now().toString(), createdAt: new Date().toISOString() }, req.body, { email: em }); d.push(item); }
+    writeDB(d); return res.json({ ok: true, item });
+  }
+  const item = { id: Date.now().toString(), createdAt: new Date().toISOString(), ...req.body }; d.push(item); writeDB(d); res.json({ ok: true, item });
+});
 app.put('/api/perusahaan/:id', (req, res) => { let d = readDB(); d = d.map(x => x.id === req.params.id ? { ...x, ...req.body, updatedAt: new Date().toISOString() } : x); writeDB(d); res.json({ ok: true }); });
 app.delete('/api/perusahaan/:id', (req, res) => { writeDB(readDB().filter(x => x.id !== req.params.id)); res.json({ ok: true }); });
 app.get('/api/users', (req, res) => res.json(readUsers()));

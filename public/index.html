@@ -603,7 +603,7 @@ document.addEventListener("click", function(e){ var m=document.getElementById("p
 <button class="sound-toggle" type="button" id="soundToggle" onclick="toggleSound();return false;" title="Suara klik">🔊 Suara: Hidup</button><div class="login-right"><div style="width:100%;max-width:480px"><div class="glass-card" style="position:relative"><div class="login-brand-mini"><img src="/logo_D_A.png" alt="Logo"> DINAS TENAGA KERJA • TANJAB BARAT</div><div class="glass-avatar">👤</div><h2 id="authTitle" class="auth-title">Selamat Datang</h2><p class="small auth-sub" id="authSub">Silakan masuk untuk mengakses<br>dashboard Anda.</p>
 <div id="registerBox" style="display:none"><div class="field"><span class="f-ico">🏢</span><input id="regNama" placeholder="Nama perusahaan" value="" autocomplete="off"></div><div class="field"><span class="f-ico">✉️</span><input id="regEmail" placeholder="Email" value="" autocomplete="off"></div><div class="field"><span class="f-ico">🔒</span><input id="regPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass');return false;">👁️</button></div><div class="field"><span class="f-ico">🔒</span><input id="regPass2" type="password" placeholder="Ulangi password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass2');return false;">👁️</button></div><p class="small">Pendaftaran hanya untuk Perusahaan. Akun Admin dibuat otomatis oleh sistem.</p><button class="btn-masuk" type="button" onclick="doRegister()">Daftar <span class="arr">→</span></button><p class="glass-foot">Sudah punya akun? <a href="#" onclick="showLogin();return false">Masuk</a></p></div>
 <div id="loginBox"><div><button class="google-btn" type="button" onclick="loginGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.4 0 10.2-2.1 13.7-5.4l-6.3-5.3C29.4 34.8 26.9 36 24 36c-5.1 0-9.4-3.3-10.9-8l-6.5 5C9.9 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.4 4.3-4.8 5.3l6.3 5.3C40.2 35.4 44 30.4 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Continue with Google</button></div><div class="div-atau">atau</div><div class="field"><span class="f-ico">✉️</span><input id="loginEmail" placeholder="Email" value="" autocomplete="off"><span class="f-search">🔍</span></div><div class="field"><span class="f-ico">🔒</span><input id="loginPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('loginPass');return false;" title="Lihat / sembunyikan password">👁️</button></div><div class="row-remember"><label><input type="checkbox" id="rememberMe" checked> Ingat saya</label><a href="#" onclick="forgotPass();return false">Lupa password?</a></div><button class="btn-masuk" id="btnMasuk" type="button" onclick="doLogin();return false;">Masuk <span class="arr">→</span></button><p class="glass-foot">Belum memiliki akun? <a href="#" onclick="showRegister();return false">Hubungi Admin</a></p></div>
-<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 8.2</p></div><button class="lp-back" type="button" id="btnBackLanding" onclick="goLanding();return false;">← Kembali ke Beranda</button><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
+<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 8.3</p></div><button class="lp-back" type="button" id="btnBackLanding" onclick="goLanding();return false;">← Kembali ke Beranda</button><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
 <div id="sidebarOverlay" onclick="closeSidebarMobile();return false;"></div><div id="app"
 
  class="app" style="display:none"><aside class="sidebar"><div style="display:flex;gap:10px;align-items:center;padding:18px 18px 10px"><div class="sidebar-logo"><img src="/logo_D_A.png" alt="Logo"></div><div><b>DATA PENERAPAN</b><br><span class="small" style="color:#cbd5e1">Tata Kelola Kerja Yang Layak</span></div></div><p class="small" style="color:#94a3b8;padding:0 18px">Dinas Tenaga Kerja - Kabupaten Tanjung Jabung Barat</p><div class="side-menu" id="sideMenu"><div id="sidePill" style="opacity:0"></div><div class="side-label">MENU UTAMA</div><div id="menuAdmin" style="display:none"><button data-page="dashAdmin" data-keywords="dashboard admin beranda" onclick="showPage('dashAdmin')"><span class="ico">⊞</span> Dashboard</button><button data-page="users" data-keywords="pengguna terdaftar perusahaan akun" onclick="showPage('users')"><span class="ico">👥</span> Pengguna Terdaftar</button><button data-page="rekap" data-keywords="rekap otomatis laporan excel" onclick="showPage('rekap')"><span class="ico">📊</span> Rekap Otomatis</button><button data-page="verif" data-keywords="verifikasi dokumen cek" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi Dokumen</button></div><div id="menuPerusahaan" style="display:none"><button data-page="dashPerusahaan" data-keywords="dashboard saya beranda" onclick="showPage('dashPerusahaan')"><span class="ico">⊞</span> Dashboard</button><button data-page="form" data-keywords="form upload dokumen profil perusahaan pp pkb lks" onclick="showPage('form')"><span class="ico">🏢</span> Profil Perusahaan</button><button data-page="form" data-keywords="dokumen upload pp pkb lks skala upah bpjs" onclick="showPage('form')"><span class="ico">📄</span> Dokumen</button><button data-page="verif" data-keywords="verifikasi status" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi</button><button data-page="status" data-keywords="status saya layak progress" onclick="showPage('status')"><span class="ico">📊</span> Status Saya</button></div></div><div class="help-card"><h4>Butuh Bantuan?</h4><p>Tim kami siap membantu Anda setiap hari kerja.</p><button class="btn-help" type="button" onclick="contactHelp()">Hubungi Kami →</button></div><p class="help-foot">Senin - Jumat<br>08.00 - 17.00 WIB<br>Disnaker Kabupaten Tanjung Jabung Barat</p></aside>
@@ -613,7 +613,7 @@ document.addEventListener("click", function(e){ var m=document.getElementById("p
 <div id="rekap" class="page" style="display:none"><div class="card"><h3>RINCIAN JUMLAH PERUSAHAAN YANG MENERAPKAN TATA KELOLA KERJA YANG LAYAK DAN JUMLAH KESELURUHAN PERUSAHAAN YANG TERDAFTAR</h3><p class="small">KABUPATEN TANJUNG JABUNG BARAT</p><div class="grid"><div><label>Filter Provinsi</label><select id="fProv" onchange="render()"><option value="">Semua</option></select></div><div><label>Filter Kabupaten</label><select id="fKab" onchange="render()"><option value="">Semua</option></select></div></div><div class="grid"><div><label>Filter Kecamatan</label><select id="fKec" onchange="render()"><option value="">Semua</option></select></div><div><label>Filter Desa</label><select id="fDesa" onchange="render()"><option value="">Semua</option></select></div></div><div class="grid"><div><label>Cari Nama / Jalan</label><input id="fCari" oninput="render()"></div><div><label>Filter Status</label><select id="fStatus" onchange="render()"><option value="">Semua</option><option value="LAYAK">LAYAK</option><option value="BELUM LENGKAP">BELUM LENGKAP</option><option value="DITOLAK">DITOLAK</option></select></div></div><p id="infoFilter" class="small"></p><div class="scroll"><table><thead><tr><th>No.</th><th>Nama</th><th>Alamat</th><th>TKI L</th><th>TKI P</th><th>TKA L</th><th>TKA P</th><th>Bidang</th><th>PP SK Pengesahan</th><th>PP Tgl SK</th><th>PKB SK Pendaftaran</th><th>PKB Tgl SK</th><th>LKS Nomor</th><th>LKS Tanggal</th><th>SK Penetapan Upah</th><th>Tgl SK Penerapan</th><th>Upah Min</th><th>Upah Maks</th><th>NPP</th><th>JKK</th><th>JKM</th><th>JHT</th><th>JP</th><th>JKP</th><th>Total BPJS</th><th>Dokumen</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tbody"></tbody></table></div><br><button class="btn2" onclick="exportCSV()">Export CSV (Excel)</button></div></div>
 <div id="verif" class="page" style="display:none"><div class="card"><h3>Verifikasi Dokumen</h3><div id="verifList"></div></div></div>
 <div id="dashPerusahaan" class="page" style="display:none"><div class="cards"><div class="card blue"><span>Status Kepatuhan Saya</span><b id="myPct">0%</b><div class="progress"><i id="myBar" style="width:0%"></i></div><span id="myTxt"></span></div><div class="card"><span>Dokumen Lulus</span><b id="myLulus">0</b></div><div class="card"><span>Menunggu</span><b id="myTunggu">0</b></div><div class="card"><span>Perlu Tindakan</span><b id="myTolak">0</b></div></div><div class="card"><h3>Dokumen Saya</h3><div id="myDocs"></div><div style="background:#fef9c3;padding:12px;border-radius:12px;margin-top:12px"><b>Catatan Admin:</b> <span id="adminNote">Belum ada catatan. Lengkapi dokumen agar status menjadi LAYAK.</span></div><button class="btn" onclick="showPage('form')">Upload / Perbaiki Dokumen</button></div></div>
-<div id="form" class="page" style="display:none"><div class="card"><h3>Form Perusahaan - Upload Dokumen</h3><p class="small">Alamat berjenjang: Jalan &gt; Desa/Kelurahan &gt; Kecamatan &gt; Kabupaten &gt; Provinsi. PP / PKB terpisah: isi salah satu sudah cukup.</p><div class="grid"><div><label>Nama Perusahaan *</label><input id="nama"></div><div><label>Bidang Usaha</label><select id="bidang"><option>Perkebunan Kelapa Sawit</option><option>Perkebunan Karet</option><option>Perikanan & Kelautan</option><option>Perdagangan</option><option>Jasa</option><option>Konstruksi</option><option>Industri Pengolahan</option><option>Transportasi & Pergudangan</option><option>Pertambangan</option><option>Lainnya</option></select></div></div><div class="grid"><div><label>Jalan *</label><input id="jalan" placeholder="Jl. Lintas Tungkal - Jambi No. 12"></div><div><label>Desa / Kelurahan *</label><input id="desa" placeholder="Kuala Tungkal"></div></div><div class="grid"><div><label>Kecamatan *</label><select id="kecamatan"><option>Tungkal Ilir</option><option>Tungkal Ulu</option><option>Bram Itam</option><option>Betara</option><option>Merlung</option><option>Muara Papalik</option><option>Pengabuan</option><option>Senyerang</option><option>Seberang Kota</option><option>Batang Asam</option><option>Tebing Tinggi</option><option>Renah Mendaluh</option><option>Kuala Betara</option></select></div><div><label>Kabupaten *</label><input id="kabupaten" value="Tanjung Jabung Barat"></div></div><div class="grid"><div><label>Provinsi *</label><input id="provinsi" value="Jambi"></div><div><label>Keterangan</label><input id="ket"></div></div><div class="grid4"><div><label>TKI L</label><input id="tkiL" type="number" value="0"></div><div><label>TKI P</label><input id="tkiP" type="number" value="0"></div><div><label>TKA L</label><input id="tkaL" type="number" value="0"></div><div><label>TKA P</label><input id="tkaP" type="number" value="0"></div></div><h3>Syarat Kelayakan</h3><div id="docs"></div><button class="btn" onclick="kirim()">Kirim & Masuk Rekap</button> <button class="btn btn2" onclick="isiContoh()" style="width:auto">Isi Contoh</button><div id="msg"></div></div></div>
+<div id="form" class="page" style="display:none"><div class="card"><h3>Form Perusahaan - Upload Dokumen</h3><p class="small">Alamat berjenjang: Jalan &gt; Desa/Kelurahan &gt; Kecamatan &gt; Kabupaten &gt; Provinsi. PP / PKB terpisah: isi salah satu sudah cukup.</p><div class="grid"><div><label>Nama Perusahaan *</label><input id="nama"></div><div><label>Bidang Usaha</label><select id="bidang"><option>Perkebunan Kelapa Sawit</option><option>Perkebunan Karet</option><option>Perikanan & Kelautan</option><option>Perdagangan</option><option>Jasa</option><option>Konstruksi</option><option>Industri Pengolahan</option><option>Transportasi & Pergudangan</option><option>Pertambangan</option><option>Lainnya</option></select></div></div><div class="grid"><div><label>Jalan *</label><input id="jalan" placeholder="Jl. Lintas Tungkal - Jambi No. 12"></div><div><label>Desa / Kelurahan *</label><input id="desa" placeholder="Kuala Tungkal"></div></div><div class="grid"><div><label>Kecamatan *</label><select id="kecamatan"><option>Tungkal Ilir</option><option>Tungkal Ulu</option><option>Bram Itam</option><option>Betara</option><option>Merlung</option><option>Muara Papalik</option><option>Pengabuan</option><option>Senyerang</option><option>Seberang Kota</option><option>Batang Asam</option><option>Tebing Tinggi</option><option>Renah Mendaluh</option><option>Kuala Betara</option></select></div><div><label>Kabupaten *</label><input id="kabupaten" value="Tanjung Jabung Barat"></div></div><div class="grid"><div><label>Provinsi *</label><input id="provinsi" value="Jambi"></div><div><label>Keterangan</label><input id="ket"></div></div><div class="grid4"><div><label>TKI L</label><input id="tkiL" type="number" value="0"></div><div><label>TKI P</label><input id="tkiP" type="number" value="0"></div><div><label>TKA L</label><input id="tkaL" type="number" value="0"></div><div><label>TKA P</label><input id="tkaP" type="number" value="0"></div></div><h3>Syarat Kelayakan</h3><div id="docs"></div><button class="btn2" type="button" onclick="simpanDraft83(false)" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-weight:700">💾 Simpan</button> <button class="btn" onclick="kirim()">Kirim</button> <button class="btn btn2" onclick="isiContoh()" style="width:auto">Isi Contoh</button><div id="msg"></div></div></div>
 <div id="status" class="page" style="display:none"><div class="card"><h3>Status Saya</h3><div id="statusBody"></div></div></div>
 <div id="modal" class="card" style="display:none"></div>
 </div></main></div>
@@ -2124,6 +2124,287 @@ try{
   }
 }catch(e){}
 migrate82();
+})();
+</script>
+
+<script>
+/* ================= v8.3 — Tombol SIMPAN (draft, tidak hilang walau belum lengkap) + KIRIM (final) ================= */
+(function(){
+'use strict';
+var DOCKEYS83 = ['pp','pkb','lks','upah','bpjs','wlkp'];
+function norm83(e){ return String(e||'').trim().toLowerCase(); }
+function myEmail83(){ try{ if(window.currentUser && window.currentUser.email) return norm83(window.currentUser.email); }catch(e){} try{ var s=localStorage.getItem('sisdatin-email')||''; if(s) return norm83(s); }catch(e){} return ''; }
+function esc83(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toast83(msg){ try{ if(window.toast82) return window.toast82(msg); var t=document.getElementById('toast83'); if(!t){ t=document.createElement('div'); t.id='toast83'; t.className='toast82'; document.body.appendChild(t); } t.textContent=msg; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); }, 3000); }catch(e){} }
+function getVal83(id){ var el=document.getElementById(id); return el ? el.value : ''; }
+function setVal83(id, v){ var el=document.getElementById(id); if(el && v!==undefined && v!==null && v!=='') el.value=v; }
+
+/* Ingat email perusahaan terakhir yang BUKAN admin — untuk menyelamatkan record lama tanpa email */
+try{
+  if(window.currentUser && window.currentUser.email && norm83(window.currentUser.email)!=='admin@disnaker.go.id'){
+    localStorage.setItem('sisdatin-last-company-email', norm83(window.currentUser.email));
+  }
+}catch(e){}
+
+/* Selamatkan record lama tanpa email (buatan kirim() lama): beri pemilik, JANGAN dibuang */
+function rescue83(){
+  try{
+    var owner=''; try{ owner=norm83(localStorage.getItem('sisdatin-last-company-email')||''); }catch(e){}
+    if(!owner) owner=myEmail83();
+    if(owner==='admin@disnaker.go.id') owner='legacy@perusahaan.local'; // admin tetap bisa melihatnya, tidak dibuang
+    if(!owner) return;
+    var changed=false;
+    (window.data||[]).forEach(function(rec){
+      if(rec && !norm83(rec.email)){ rec.email=owner; changed=true; }
+    });
+    if(changed){ try{ localStorage.setItem('sisdatin-data', JSON.stringify(window.data)); }catch(e){} }
+    try{
+      var all=JSON.parse(localStorage.getItem('sisdatin-docs-v2')||'[]'); var ch2=false;
+      all.forEach(function(r){ if(r && (!norm83(r.email) || norm83(r.email)==='perusahaan')){ r.email=owner; ch2=true; } });
+      if(ch2) localStorage.setItem('sisdatin-docs-v2', JSON.stringify(all));
+    }catch(e){}
+  }catch(e){}
+}
+
+/* Baca form -> objek perusahaan. Field kosong TIDAK menghapus data lama (merge di simpanDraft83). */
+function readForm83(){
+  var docs = DOCKEYS83.map(function(k){
+    var can=null;
+    try{ var all=JSON.parse(localStorage.getItem('sisdatin-docs-v2')||'[]'); can=all.find(function(r){ return norm83(r.email)===myEmail83() && r.key===k; }); }catch(e){}
+    return { key:k, jenis:(window.JENIS&&window.JENIS[k])||k, nomor:getVal83('no_'+k), tanggal:getVal83('tgl_'+k),
+      file: can ? {originalName:can.fileName||'', size:can.size||0, url:'#'} : null,
+      status:'Menunggu Verifikasi', uploadedAt: can ? (can.ts||0) : 0 };
+  });
+  return { nama:getVal83('nama'), bidang:getVal83('bidang'), jalan:getVal83('jalan'), desa:getVal83('desa'),
+    kecamatan:getVal83('kecamatan'), kabupaten:getVal83('kabupaten'), provinsi:getVal83('provinsi'),
+    tkiL:getVal83('tkiL'), tkiP:getVal83('tkiP'), tkaL:getVal83('tkaL'), tkaP:getVal83('tkaP'),
+    npp:getVal83('no_bpjs'), upahMin:getVal83('upahMin'), upahMax:getVal83('upahMax'), ket:getVal83('ket'), docs:docs };
+}
+function mergeFormIntoRecord83(oldRec, form){
+  var rec = Object.assign({}, oldRec||{}, { email: myEmail83() });
+  ['nama','bidang','jalan','desa','kecamatan','kabupaten','provinsi','tkiL','tkiP','tkaL','tkaP','npp','upahMin','upahMax','ket'].forEach(function(k){
+    if(form[k]!=='' && form[k]!==null && form[k]!==undefined) rec[k]=form[k];
+  });
+  var docs = (oldRec&&oldRec.docs)||[];
+  form.docs.forEach(function(nd){
+    var ex = docs.find(function(d){ return d.key===nd.key; });
+    var hasFile = !!(nd.file && nd.file.originalName);
+    var hasNo = !!(nd.nomor);
+    if(ex){
+      if(hasNo) ex.nomor=nd.nomor; if(nd.tanggal) ex.tanggal=nd.tanggal;
+      if(hasFile) ex.file=nd.file; if(nd.uploadedAt) ex.uploadedAt=nd.uploadedAt;
+      // Status admin (Terverifikasi/Ditolak) TIDAK ditimpa status Menunggu dari form
+      if(!((ex.status==='Terverifikasi'||ex.status==='Ditolak') && nd.status==='Menunggu Verifikasi')) ex.status=ex.status||nd.status;
+    } else if(hasFile || hasNo){
+      ex = { key:nd.key, jenis:nd.jenis, nomor:nd.nomor||'', tanggal:nd.tanggal||'', file:nd.file, status:'Menunggu Verifikasi', uploadedAt:nd.uploadedAt||Date.now() };
+      docs.push(ex);
+    }
+  });
+  rec.docs = docs;
+  return rec;
+}
+function countComplete83(rec){
+  var prof = ['nama','bidang','jalan','desa','kecamatan','kabupaten','provinsi'].filter(function(k){ return rec[k] && String(rec[k]).trim()!==''; }).length;
+  var docsUp = (rec.docs||[]).filter(function(d){ return d.file && d.file.originalName; }).length;
+  return { prof:prof, docsUp:docsUp, complete: (prof>=7 && docsUp>=6) };
+}
+
+/* SIMPAN — boleh belum lengkap. Tidak ada validasi yang memblokir. Tidak menghapus form. */
+window.simpanDraft83 = function(showToast){
+  try{
+    var em=myEmail83();
+    if(!em){ alert('Silakan login dulu sebelum menyimpan.'); return false; }
+    rescue83();
+    var form = readForm83();
+    var oldRec = (window.data||[]).find(function(x){ return norm83(x.email)===em; });
+    var rec = mergeFormIntoRecord83(oldRec, form);
+    var cc = countComplete83(rec);
+    rec.statusPerusahaan = cc.complete ? 'Menunggu Verifikasi' : 'Draft';
+    rec.draft = !cc.complete;
+    if(!oldRec){ rec.id='local-'+em; (window.data||[]).push(rec); }
+    try{ localStorage.setItem('sisdatin-data', JSON.stringify(window.data)); }catch(e){}
+    // Canonical: perbarui Nomor/Tanggal dokumen yang sudah ada (jangan buat duplikat)
+    try{
+      var all=JSON.parse(localStorage.getItem('sisdatin-docs-v2')||'[]');
+      form.docs.forEach(function(nd){
+        var c=all.find(function(r){ return norm83(r.email)===em && r.key===nd.key; });
+        if(c){ if(nd.nomor) c.nomor=nd.nomor; if(nd.tanggal) c.tanggal=nd.tanggal; }
+      });
+      localStorage.setItem('sisdatin-docs-v2', JSON.stringify(all));
+    }catch(e){}
+    // Server: UPSERT per email (1 perusahaan = 1 record, tidak pernah duplikat)
+    try{
+      fetch('/api/perusahaan/upsert', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(rec)})
+        .then(function(){ return; }).catch(function(){});
+    }catch(e){}
+    if(showToast!==false) toast83(cc.complete ? '✅ Tersimpan — lengkap, siap Kirim.' : '💾 Tersimpan — draf belum lengkap, data TIDAK hilang. Lanjutkan kapan saja.');
+    try{ if(window.renderDashboard73 && document.getElementById('dashPerusahaan')){ /* dashboard digambar ulang saat dibuka */ } }catch(e){}
+    return true;
+  }catch(e){ toast83('Gagal menyimpan: '+(e&&e.message?e.message:'coba lagi')); return false; }
+};
+/* Auto-save diam-diam saat field berubah (blur) — tanpa toast, tanpa mengganggu ketikan */
+var _saveT83=null;
+document.addEventListener('change', function(e){
+  try{
+    var t=e.target; if(!t || !t.id) return;
+    var formPage=document.getElementById('form'); if(!formPage || formPage.style.display==='none') return;
+    if(t.type==='file') return;
+    clearTimeout(_saveT83); _saveT83=setTimeout(function(){ window.simpanDraft83(false); }, 600);
+  }catch(err){}
+});
+
+/* KIRIM — ganti nama dari "Kirim & Masuk Rekap". Alur lengkap dulu: validasi, TAPI form tidak dihapus. */
+window.kirim = function(){
+  try{
+    var em=myEmail83();
+    if(!em){ alert('Silakan login dulu.'); return; }
+    window.simpanDraft83(false); // simpan dulu apa yang sudah diisi, supaya tidak ada yang hilang
+    var rec=(window.data||[]).find(function(x){ return norm83(x.email)===em; }) || {};
+    var missing=[];
+    ['nama','bidang','jalan','desa','kecamatan','kabupaten','provinsi'].forEach(function(k){
+      if(!rec[k] || String(rec[k]).trim()==='') missing.push({pp:'Nama Perusahaan',bidang:'Bidang Usaha',jalan:'Jalan',desa:'Desa/Kelurahan',kecamatan:'Kecamatan',kabupaten:'Kabupaten',provinsi:'Provinsi'}[k]||k);
+    });
+    var docNames={pp:'Peraturan Perusahaan (PP)',pkb:'Perjanjian Kerja Bersama (PKB)',lks:'LKS Bipartit',upah:'Struktur Skala Upah',bpjs:'BPJS',wlkp:'WLKP'};
+    DOCKEYS83.forEach(function(k){
+      var d=(rec.docs||[]).find(function(x){ return x.key===k; });
+      if(!(d && d.file && d.file.originalName)) missing.push('Dokumen '+docNames[k]);
+    });
+    if(missing.length){
+      alert('Belum bisa Kirim — masih ada yang kosong:\n\n• '+missing.join('\n• ')+'\n\nData yang sudah kamu isi SUDAH tersimpan (tombol Simpan / auto-save). Lengkapi yang di atas, lalu klik Kirim lagi. Form tidak dihapus.');
+      return;
+    }
+    // Semua lengkap: semua dokumen yang belum terverifikasi jadi Menunggu Verifikasi
+    rec.docs=(rec.docs||[]).map(function(d){ if(d.status!=='Terverifikasi' && d.status!=='Ditolak') d.status='Menunggu Verifikasi'; return d; });
+    rec.statusPerusahaan='Menunggu Verifikasi'; rec.draft=false;
+    try{ localStorage.setItem('sisdatin-data', JSON.stringify(window.data)); }catch(e){}
+    try{ fetch('/api/perusahaan/upsert', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(rec)}).catch(function(){}); }catch(e){}
+    toast83('✅ Terkirim — menunggu verifikasi Admin.');
+    var msg=document.getElementById('msg'); if(msg) msg.innerHTML='<p style="color:green"><b>✅ Berhasil Terkirim — Menunggu Verifikasi Admin.</b></p>';
+    // TIDAK menghapus form (dulu: uploads={}; buildDocs();) — form tetap menampilkan data yang terkirim
+    try{ if(typeof showPage==='function') showPage('dashPerusahaan'); }catch(e){}
+  }catch(e){ alert('Gagal mengirim: '+(e&&e.message?e.message:'coba lagi')); }
+};
+
+/* Kembalikan isi form dari data yang tersimpan (profil + dokumen) — ini yang hilang selama ini */
+window.restoreProfil83 = function(){
+  try{
+    var em=myEmail83(); if(!em) return;
+    rescue83();
+    var rec=(window.data||[]).find(function(x){ return norm83(x.email)===em; });
+    if(!rec) return;
+    ['nama','bidang','jalan','desa','kecamatan','kabupaten','provinsi','tkiL','tkiP','tkaL','tkaP','npp','upahMin','upahMax','ket'].forEach(function(k){
+      var id = (k==='npp') ? 'no_bpjs' : k;
+      setVal83(id, rec[k]);
+    });
+    (rec.docs||[]).forEach(function(d){
+      if(!d || !d.key) return;
+      setVal83('no_'+d.key, d.nomor); setVal83('tgl_'+d.key, d.tanggal);
+      var info=document.getElementById('info_'+d.key);
+      if(info && d.file && d.file.originalName && !document.getElementById('readPct77')){
+        info.innerHTML='<div class="ok77">✅ <b>Tersimpan — '+esc83(d.file.originalName)+'</b><br>Nomor: '+esc83(d.nomor||'-')+' • Tanggal: '+esc83(d.tanggal||'-')+' • Status: <b>'+esc83(d.status||'Menunggu Verifikasi')+'</b><br><small>Data tersimpan permanen. Pindah menu / refresh tidak menghilangkan file ini.</small></div>'
+          + '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn2" onclick="hapusDoc79(\''+d.key+'\')">🗑️ Hapus</button></div>';
+      }
+    });
+    try{ if(typeof restoreDocs79==='function') restoreDocs79(); }catch(e){}
+  }catch(e){}
+};
+
+/* LOAD: GABUNG server + lokal, JANGAN timpa. Server kosong tidak boleh menghapus data lokal. */
+try{
+  var _load83 = window.load;
+  if(_load83 && !window.__load83hooked){
+    window.__load83hooked = true;
+    window.load = async function(){
+      var localCopy=[]; try{ localCopy=JSON.parse(localStorage.getItem('sisdatin-data')||'[]'); }catch(e){}
+      var serverData=null;
+      try{ serverData = await (await fetch('/api/perusahaan')).json(); }catch(e){ serverData=null; }
+      if(Array.isArray(serverData) && serverData.length){
+        // Gabung: server + lokal, per email. Server menang untuk field yang terisi; dokumen digabung per key.
+        var map={};
+        localCopy.concat(serverData).forEach(function(r){
+          if(!r) return;
+          var em=norm83(r.email);
+          if(!em){ if(r.nama || (r.docs&&r.docs.length)){ em='legacy@perusahaan.local'; r.email=em; } else return; }
+          if(!map[em]) map[em]=Object.assign({}, r, {docs:[]});
+          var tgt=map[em];
+          Object.keys(r).forEach(function(k){ if(k==='docs'||k==='id') return; if(r[k]!=='' && r[k]!==null && r[k]!==undefined) tgt[k]=r[k]; });
+          (r.docs||[]).forEach(function(nd){
+            if(!nd || !nd.key) return;
+            var ex=tgt.docs.find(function(d){ return d.key===nd.key; });
+            if(ex){
+              if(nd.nomor) ex.nomor=nd.nomor; if(nd.tanggal) ex.tanggal=nd.tanggal;
+              if(nd.file && nd.file.originalName) ex.file=nd.file; if(nd.uploadedAt) ex.uploadedAt=nd.uploadedAt;
+              if(nd.alasan) ex.alasan=nd.alasan;
+              if(!((ex.status==='Terverifikasi'||ex.status==='Ditolak') && nd.status==='Menunggu Verifikasi')) ex.status=nd.status||ex.status;
+            } else tgt.docs.push(nd);
+          });
+        });
+        window.data = Object.keys(map).map(function(k){ return map[k]; });
+        try{ localStorage.setItem('sisdatin-data', JSON.stringify(window.data)); }catch(e){}
+      } else if(Array.isArray(serverData) && serverData.length===0 && localCopy.length){
+        // Server kosong (misal Volume belum kebaca) -> JANGAN hapus lokal; dorong lokal ke server
+        window.data = localCopy;
+        try{
+          localCopy.forEach(function(r){ fetch('/api/perusahaan/upsert', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(r)}).catch(function(){}); });
+        }catch(e){}
+      } else if(serverData===null){
+        window.data = localCopy;
+      }
+      try{ if(typeof render==='function') render(); }catch(e){}
+      try{ window.restoreProfil83(); }catch(e){}
+      rescue83();
+    };
+  }
+}catch(e){}
+
+/* Hook showPage: tiap buka Form, kembalikan isi form yang tersimpan */
+try{
+  var _sp83 = window.showPage79;
+  if(_sp83 && !window.__sp83hooked){
+    window.__sp83hooked = true;
+    window.showPage79 = function(id, noPush){
+      var r=_sp83.apply(this, arguments);
+      try{ if(id==='form'){ setTimeout(function(){ window.restoreProfil83(); }, 400); } }catch(e){}
+      return r;
+    };
+    if(window.showPage) window.showPage = window.showPage79;
+  }
+}catch(e){}
+
+/* Dashboard Perusahaan: tampilkan SESUAI bahan upload, walau belum lengkap */
+window.renderDashboard73 = function(){
+  try{
+    var em=myEmail83();
+    var rec=(window.data||[]).find(function(x){ return norm83(x.email)===em; }) || {nama:(window.currentUser&&window.currentUser.nama)||'Perusahaan', email:em, docs:[]};
+    var docs=rec.docs||[];
+    var up=docs.filter(function(d){ return d.file && d.file.originalName; });
+    var tv=docs.filter(function(d){ return d.status==='Terverifikasi'; }).length;
+    var pct=docs.length?Math.round(tv/6*100):0;
+    var upPct=Math.round(up.length/6*100);
+    var ring='conic-gradient(#f59e0b '+pct+'%, rgba(255,255,255,.12) '+pct+'%)';
+    var docNames={pp:'Peraturan Perusahaan (PP)',pkb:'Perjanjian Kerja Bersama (PKB)',lks:'LKS Bipartit',upah:'Struktur Skala Upah',bpjs:'BPJS',wlkp:'WLKP'};
+    var html='<div class="dash73"><div class="dash-head"><div><h1>Dashboard Perusahaan</h1><p class="dash-sub">Selamat datang, '+esc83(rec.nama||'Perusahaan')+'</p></div></div>'
+      + '<div class="dash-grid3"><div class="dcard"><div class="ico-badge">🏢</div><h3>Status Perusahaan</h3><p class="d-sub">'+esc83(rec.email||'')+'</p>'
+      + '<div class="ring-wrap"><div class="ring82" style="background:'+ring+'"><div style="background:#1f2937;border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center"><div><b>'+pct+'%</b><br><span>'+(rec.draft?'Draf':'Belum Lengkap')+'</span></div></div></div></div>'
+      + '<p class="d-sub">'+tv+' dari 6 dokumen terverifikasi • '+up.length+' dari 6 dokumen terupload'+(rec.draft?' • <b>💾 Draf tersimpan</b>':'')+'</p></div>'
+      + '<div class="dcard"><h3>Progress Kelengkapan</h3><p class="d-sub">Sesuai bahan yang sudah diupload — walau belum lengkap, yang terupload tetap tampil</p>'
+      + DOCKEYS83.map(function(k){
+          var d=docs.find(function(x){ return x.key===k; });
+          var has=d && d.file && d.file.originalName;
+          return '<div class="bar-row"><div class="bar-top"><span>'+(has?'✅ ':'⬜ ')+docNames[k]+'</span><b>'+(has?(d.status||'Menunggu Verifikasi'):'Belum Diupload')+'</b></div><div class="bar82"><div style="width:'+(has?100:0)+'%"></div></div></div>';
+        }).join('')
+      + '<div style="text-align:center;margin-top:14px"><a class="link-orange" onclick="showPage(\'form\')">Lengkapi Sekarang →</a></div></div>'
+      + '<div class="dcard"><h3>Dokumen Terbaru</h3><p class="d-sub">Status yang sama dengan Verifikasi &amp; Status Saya</p>'
+      + (up.length? up.slice().sort(function(a,b){ return (b.uploadedAt||0)-(a.uploadedAt||0); }).slice(0,4).map(function(d){
+          return '<div class="row"><span class="ck">'+(d.status==='Terverifikasi'?'✓':'⏳')+'</span><div>'+esc83(d.jenis||docNames[d.key]||d.key)+'<small>'+esc83(d.nomor||'-')+' • '+esc83(d.status||'Menunggu Verifikasi')+'</small></div></div>';
+        }).join('') : '<p class="d-sub">Belum ada dokumen — upload dulu di Profil Perusahaan, lalu klik 💾 Simpan.</p>')
+      + '</div></div></div>';
+    return html;
+  }catch(e){
+    return '<div class="panel82"><h3>Dashboard Perusahaan</h3><p>Belum ada data — silakan lengkapi profil &amp; upload dokumen di <b>Profil Perusahaan</b>, lalu klik <b>💾 Simpan</b>.</p><button class="btn82 view" onclick="showPage(\'form\')">Ke Profil Perusahaan →</button></div>';
+  }
+};
+rescue83();
 })();
 </script>
 </body></html>
