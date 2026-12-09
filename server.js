@@ -10,8 +10,10 @@ app.use(express.json({ limit: '20mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
-const DB = path.join(__dirname, 'data', 'perusahaan.json');
-const USERS_DB = path.join(__dirname, 'data', 'users.json');
+// v7.9: data perusahaan ikut Volume /app/uploads/data supaya tidak hilang saat Railway redeploy/restart.
+const DATA_DIR = fs.existsSync(path.join(__dirname, 'uploads')) ? path.join(__dirname, 'uploads', 'data') : path.join(__dirname, 'data');
+const DB = path.join(DATA_DIR, 'perusahaan.json');
+const USERS_DB = path.join(DATA_DIR, 'users.json');
 function readDB() { try { return JSON.parse(fs.readFileSync(DB, 'utf8')); } catch (e) { return []; } }
 function writeDB(d) { fs.mkdirSync(path.dirname(DB), { recursive: true }); fs.writeFileSync(DB, JSON.stringify(d, null, 2)); }
 function readUsers() { try { return JSON.parse(fs.readFileSync(USERS_DB, 'utf8')); } catch (e) { return []; } }
@@ -22,10 +24,10 @@ const storage = multer.diskStorage({
 });
 const upload = multer({
   storage,
-  limits: { fileSize: 5 * 1024 * 1024 },
+  limits: { fileSize: 10 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
-    const ok = /\.(pdf|jpg|jpeg|png|doc|docx)$/i.test(file.originalname);
-    cb(ok ? null : new Error('Hanya PDF/JPG/PNG/DOC/DOCX'), ok);
+    const ok = /\.(pdf|jpg|jpeg|png|doc|docx|xls|xlsx)$/i.test(file.originalname);
+    cb(ok ? null : new Error('Hanya PDF/JPG/PNG/DOC/DOCX/XLS/XLSX'), ok);
   }
 });
 app.post('/api/upload', upload.single('file'), (req, res) => {
@@ -40,4 +42,9 @@ app.get('/api/users', (req, res) => res.json(readUsers()));
 app.post('/api/users', (req, res) => { const d = readUsers(); const u = { id: Date.now().toString(), createdAt: new Date().toISOString(), ...req.body }; d.push(u); writeUsers(d); res.json({ ok: true, item: u }); });
 app.get('/api/config', (req, res) => res.json({ googleClientId: process.env.GOOGLE_CLIENT_ID || '' }));
 app.get('/api/health', (req, res) => res.json({ ok: true, app: 'DATA PENERAPAN TATA KELOLA' }));
+// v7.9 SPA fallback: refresh di /form, /dashboard, /login, /verifikasi tetap membuka aplikasi, bukan 404.
+app.get('*', (req, res) => {
+  if (req.path.startsWith('/api')) return res.status(404).json({ error: 'Not found' });
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 app.listen(PORT, () => console.log('SISDATIN jalan di port ' + PORT));
