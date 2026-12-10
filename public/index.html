@@ -783,7 +783,7 @@ document.addEventListener("click", function(e){ var m=document.getElementById("p
 <button class="sound-toggle" type="button" id="soundToggle" onclick="toggleSound();return false;" title="Suara klik">🔊 Suara: Hidup</button><div class="login-right"><div style="width:100%;max-width:480px"><div class="glass-card" style="position:relative"><div class="login-brand-mini"><img src="/logo_D_A.png" alt="Logo"> DINAS TENAGA KERJA • TANJAB BARAT</div><div class="glass-avatar">👤</div><h2 id="authTitle" class="auth-title">Selamat Datang</h2><p class="small auth-sub" id="authSub">Silakan masuk untuk mengakses<br>dashboard Anda.</p>
 <div id="registerBox" style="display:none"><div class="field"><span class="f-ico">🏢</span><input id="regNama" placeholder="Nama perusahaan" value="" autocomplete="off"></div><div class="field"><span class="f-ico">✉️</span><input id="regEmail" placeholder="Email" value="" autocomplete="off"></div><div class="field"><span class="f-ico">🔒</span><input id="regPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass');return false;">👁️</button></div><div class="field"><span class="f-ico">🔒</span><input id="regPass2" type="password" placeholder="Ulangi password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass2');return false;">👁️</button></div><p class="small">Pendaftaran hanya untuk Perusahaan. Akun Admin dibuat otomatis oleh sistem.</p><button class="btn-masuk" type="button" onclick="doRegister()">Daftar <span class="arr">→</span></button><p class="glass-foot">Sudah punya akun? <a href="#" onclick="showLogin();return false">Masuk</a></p></div>
 <div id="loginBox"><div><button class="google-btn" type="button" onclick="loginGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.4 0 10.2-2.1 13.7-5.4l-6.3-5.3C29.4 34.8 26.9 36 24 36c-5.1 0-9.4-3.3-10.9-8l-6.5 5C9.9 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.4 4.3-4.8 5.3l6.3 5.3C40.2 35.4 44 30.4 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Continue with Google</button></div><div class="div-atau">atau</div><div class="field"><span class="f-ico">✉️</span><input id="loginEmail" placeholder="Email" value="" autocomplete="off"><span class="f-search">🔍</span></div><div class="field"><span class="f-ico">🔒</span><input id="loginPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('loginPass');return false;" title="Lihat / sembunyikan password">👁️</button></div><div class="row-remember"><label><input type="checkbox" id="rememberMe" checked> Ingat saya</label><a href="#" onclick="forgotPass();return false">Lupa password?</a></div><button class="btn-masuk" id="btnMasuk" type="button" onclick="doLogin();return false;">Masuk <span class="arr">→</span></button><p class="glass-foot">Belum memiliki akun? <a href="#" onclick="showRegister();return false">Hubungi Admin</a></p></div>
-<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 8.9</p></div><button class="lp-back" type="button" id="btnBackLanding" onclick="goLanding();return false;">← Kembali ke Beranda</button><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
+<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 8.10</p></div><button class="lp-back" type="button" id="btnBackLanding" onclick="goLanding();return false;">← Kembali ke Beranda</button><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
 <div id="sidebarOverlay" onclick="closeSidebarMobile();return false;"></div><div id="app"
 
  class="app" style="display:none"><aside class="sidebar"><div style="display:flex;gap:10px;align-items:center;padding:18px 18px 10px"><div class="sidebar-logo"><img src="/logo_D_A.png" alt="Logo"></div><div><b>DATA PENERAPAN</b><br><span class="small" style="color:#cbd5e1">Tata Kelola Kerja Yang Layak</span></div></div><p class="small" style="color:#94a3b8;padding:0 18px">Dinas Tenaga Kerja - Kabupaten Tanjung Jabung Barat</p><div class="side-menu" id="sideMenu"><div id="sidePill" style="opacity:0"></div><div class="side-label">MENU UTAMA</div><div id="menuAdmin" style="display:none"><button data-page="dashAdmin" data-keywords="dashboard admin beranda" onclick="showPage('dashAdmin')"><span class="ico">⊞</span> Dashboard</button><button data-page="users" data-keywords="pengguna terdaftar perusahaan akun" onclick="showPage('users')"><span class="ico">👥</span> Pengguna Terdaftar</button><button data-page="rekap" data-keywords="rekap otomatis laporan excel" onclick="showPage('rekap')"><span class="ico">📊</span> Rekap Otomatis</button><button data-page="verif" data-keywords="verifikasi dokumen cek" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi Dokumen</button></div><div id="menuPerusahaan" style="display:none"><button data-page="dashPerusahaan" data-keywords="dashboard saya beranda" onclick="showPage('dashPerusahaan')"><span class="ico">⊞</span> Dashboard</button><button data-page="form" data-keywords="form upload dokumen profil perusahaan pp pkb lks" onclick="showPage('form')"><span class="ico">🏢</span> Profil Perusahaan</button><button data-page="form" data-keywords="dokumen upload pp pkb lks skala upah bpjs" onclick="showPage('form')"><span class="ico">📄</span> Dokumen</button><button data-page="verif" data-keywords="verifikasi status" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi</button><button data-page="status" data-keywords="status saya layak progress" onclick="showPage('status')"><span class="ico">📊</span> Status Saya</button></div></div><div class="help-card"><h4>Butuh Bantuan?</h4><p>Tim kami siap membantu Anda setiap hari kerja.</p><button class="btn-help" type="button" onclick="contactHelp()">Hubungi Kami →</button></div><p class="help-foot">Senin - Jumat<br>08.00 - 17.00 WIB<br>Disnaker Kabupaten Tanjung Jabung Barat</p></aside>
@@ -3495,6 +3495,75 @@ html.v63-rail #v63rail{display:block}
 
 @media(max-width:1180px){ html.v63-rail #v63rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px} }
 @media(max-width:900px){ .v63stats{grid-template-columns:repeat(2,minmax(0,1fr))} html.v63 body #app .dash73 .dash-grid3{grid-template-columns:1fr !important} html.v63 body #app .topbar{margin:10px 10px 0 !important;padding:16px !important;border-radius:22px !important} html.v63 body #app .topbar .search-box{max-width:none;flex:1 1 100% !important} html.v63 body #app .topbar .top-search{width:100% !important} .v63hero{padding:22px 18px;border-radius:22px} .v63hero .pct{display:none} }
+
+/* ---------- v8.10: pencarian, ciutkan, menu tambahan ---------- */
+html.v63 body #app .sidebar > div:first-child{position:relative;padding-right:44px !important}
+html.v63 body #app .sidebar .v63col{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50% !important;background:rgba(255,255,255,.14) !important;border:0 !important;color:#fff !important;display:flex;align-items:center;justify-content:center;padding:0 !important;cursor:pointer}
+.v63col svg{width:16px;height:16px}
+.v63search{display:flex;align-items:center;gap:10px;margin:14px 2px 6px;height:44px;padding:0 14px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);cursor:text}
+.v63search svg{width:17px;height:17px;flex:0 0 17px;color:rgba(255,255,255,.75)}
+html.v63 body #app .v63search input{flex:1;min-width:0;background:transparent !important;border:0 !important;outline:0 !important;box-shadow:none !important;color:#fff !important;font:500 14px 'Archivo',Inter,sans-serif;padding:0 !important;height:auto !important}
+.v63search input::placeholder{color:rgba(255,255,255,.62)}
+.v63search input::-webkit-search-cancel-button{filter:invert(1)}
+html.v63 body #app .top-search{display:flex !important;align-items:center !important;gap:10px !important;padding:0 14px !important;height:46px !important;width:300px}
+html.v63 body #app .top-search .v63si{display:flex;color:var(--v-mute) !important;background:none !important;padding:0 !important}
+html.v63 body #app .top-search .v63si svg{width:18px;height:18px}
+html.v63 body #app .top-search input{font:500 14.5px 'Archivo',Inter,sans-serif !important;padding:0 !important;height:44px !important;flex:1;min-width:0;outline:0 !important;box-shadow:none !important}
+html.v63 body #app .top-search input::placeholder{color:#9b8fb0 !important}
+html.v63 body #app .search-drop{border-radius:18px !important;border:1px solid var(--v-line) !important;background:var(--v-card) !important}
+.v63cnt{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff}
+html.v63 body #app .side-menu button.active .v63cnt{background:var(--v-pri);color:#fff !important}
+html.v63 body #app .side-menu button{text-align:left !important}
+#v63more{margin-top:6px}
+
+/* ---------- Profil vs Dokumen (form yang sama) ---------- */
+.v63fnote{display:none;margin:0 0 16px;padding:14px 16px;border-radius:18px;background:var(--v-soft);color:var(--v-ink)}
+.v63fnote b{display:block;font-size:16px;margin-bottom:4px;color:var(--v-ink)}
+.v63fnote span{font-size:13px;color:var(--v-mute)}
+.v63fnote a{color:var(--v-pri);font-weight:800}
+html.v63-fprof .v63fn-prof,html.v63-fdoc .v63fn-doc{display:block}
+html.v63-fprof body #app #form > .card > h3:first-of-type,html.v63-fdoc body #app #form > .card > h3,html.v63-fdoc body #app #form > .card > p.small{display:none !important}
+html.v63-fprof body #app #form > .card > h3 ~ h3,html.v63-fprof body #app #form #docs{display:none !important}
+html.v63-fdoc body #app #form > .card > .grid,html.v63-fdoc body #app #form > .card > .grid4{display:none !important}
+html.v63 body #app .page label.upload-btn{display:inline-flex !important;align-items:center;gap:8px;background:var(--v-pri) !important;color:#fff !important;border-radius:14px !important;padding:12px 18px !important;font-weight:800 !important;font-size:13.5px !important;cursor:pointer;margin-top:6px}
+html.v63 body #app .page label.upload-btn:before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12'/%3E%3C/svg%3E") center/contain no-repeat}
+html.v63 body #app #form .doc{border-radius:20px !important}
+
+/* ---------- Statistik, Panduan, Settings ---------- */
+.v63two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.v63hb{margin:10px 0}.v63hb .l,.v63st .l{display:flex;justify-content:space-between;font-size:13px;color:var(--v-ink);margin-bottom:5px}
+.v63hb .t,.v63st .t{height:9px;border-radius:9px;background:var(--v-soft);overflow:hidden;display:flex}
+.v63hb .t i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--v-pri),var(--v-acc))}
+.v63st{margin:12px 0}.v63st .t i{display:block;height:100%}
+.v63st i.ok,.v63leg i.ok{background:#2f9e5b}.v63st i.w,.v63leg i.w{background:#e0a92e}.v63st i.b,.v63leg i.b{background:#d65b5b}
+.v63leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--v-mute)}
+.v63leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.v63mt{margin:0;color:var(--v-mute);font-size:13.5px;line-height:1.6}
+.v63steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.v63step{position:relative;margin:0}
+.v63step .no{display:inline-flex;width:34px;height:34px;border-radius:11px;background:var(--v-pri);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+.v63step p{margin:6px 0 12px;font-size:13.5px;line-height:1.6;color:var(--v-mute)}
+html.v63 body #app .v63step button,html.v63 body #app .v63btn{background:var(--v-pri) !important;color:#fff !important;border:0 !important;border-radius:14px !important;padding:11px 16px !important;font-weight:800 !important;font-size:13px !important;cursor:pointer;margin-top:10px}
+html.v63 body #app .v63btn.sm{margin:0;padding:9px 14px !important;white-space:nowrap}
+html.v63 body #app .v63btn.out{background:#fde4e4 !important;color:#a12a2a !important}
+.v63acc{display:flex;gap:14px;align-items:center}
+.v63acc .av{width:56px;height:56px;border-radius:50%;background:var(--v-pri);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.v63acc b{display:block;font-size:16px;color:var(--v-ink)}.v63acc small{display:block;color:var(--v-mute);font-size:13px}
+.v63acc em{display:inline-block;margin-top:6px;font-style:normal;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--v-soft);color:var(--v-pri)}
+.v63opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--v-line)}
+.v63opt:first-of-type{border-top:0}
+.v63opt b{display:block;font-size:14px;color:var(--v-ink)}.v63opt small{display:block;font-size:12px;color:var(--v-mute)}
+html.v63 body #app .v63tg{width:50px;height:28px;border-radius:999px !important;background:var(--v-line) !important;border:0 !important;padding:3px !important;cursor:pointer;display:flex}
+.v63tg i{width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+html.v63 body #app .v63tg.on{background:var(--v-pri) !important}.v63tg.on i{transform:translateX(22px)}
+@media(max-width:900px){ .v63two,.v63steps{grid-template-columns:1fr} html.v63 body #app .top-search{width:100% !important} }
+html.v63 body #app .sidebar .v63search{display:flex !important;align-items:center !important;height:46px !important;min-height:46px !important;margin:16px 2px 8px !important;padding:0 14px !important;border-radius:16px !important;background:rgba(255,255,255,.1) !important;border:1px solid rgba(255,255,255,.22) !important;box-sizing:border-box}
+html.v63 body #app .sidebar > div:first-child b{font-size:14px !important;letter-spacing:-.01em;white-space:nowrap}
+html.v63 body #app .sidebar > div:first-child .small{font-size:11.5px !important;white-space:nowrap}
+html.v63 body #app #form > .card > button{display:inline-flex !important;width:auto !important;align-items:center;justify-content:center;margin:18px 8px 0 0 !important;border-radius:14px !important;padding:12px 20px !important;font-weight:800 !important;font-size:14px !important;background:var(--v-pri) !important;color:#fff !important;border:0 !important}
+html.v63 body #app #form > .card > button.btn2{background:var(--v-card) !important;color:var(--v-pri) !important;border:1px solid var(--v-line) !important}
+html.v63[data-theme="dark"] body #app #form > .card > button.btn2{color:var(--v-acc) !important}
+@media(max-width:900px){ html.v63 body #app .topbar .search-box{max-width:none !important;width:100% !important;flex:1 1 100% !important} html.v63 body #app .topbar .top-search{width:100% !important;max-width:none !important} }
 </style>
 <script id="layerV63">
 /* ===== v8.9 — Lapisan tampilan model V63. Hanya MEMBACA data (window.data, myDocs82) dan
@@ -3522,6 +3591,11 @@ var I={
  cal:ic('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
  spark:ic('<path d="m12 3-1.9 5.8L4 10.7l5 3.6L7.2 21 12 17l4.8 4-1.8-6.7 5-3.6-6.1-1.9z"/>'),
  worker:ic('<path d="M2 18a10 10 0 0 1 20 0z"/><path d="M10 10V5a2 2 0 0 1 4 0v5"/><path d="M4 18v2h16v-2"/>'),
+ search:ic('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),
+ left:ic('<path d="m15 18-6-6 6-6"/>'),
+ book:ic('<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'),
+ gear:ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
+ moon:ic('<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>'),
  globe:ic('<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>')
 };
 function isAdm(){ var m=document.getElementById('menuAdmin'); if(m && m.style.display!=='none') return true; try{ return !!(window.currentUser && window.currentUser.peran==='admin'); }catch(e){ return false; } }
@@ -3563,10 +3637,43 @@ function shell(){
     ico.innerHTML=I[k]; ico.setAttribute('data-v63','1');
   });
   var menu=side.querySelector('.side-menu');
-  if(menu && !side.querySelector('.v63mode')){
-    var m=document.createElement('div'); m.className='v63mode';
-    m.innerHTML='<small>Masuk sebagai:</small><div class="v63seg"><span data-r="a">Admin</span><span data-r="p">Dashboard Perusahaan</span></div>';
-    side.insertBefore(m, menu);
+  if(menu && !side.querySelector('.v63search')){
+    var sb=document.createElement('label'); sb.className='v63search';
+    sb.innerHTML=I.search+'<input type="search" placeholder="Ask or search..." autocomplete="off" aria-label="Cari">';
+    side.insertBefore(sb, menu);
+    var si=sb.querySelector('input'), ti=document.getElementById('topSearch');
+    si.addEventListener('input',function(){ if(ti){ ti.value=si.value; } try{ topSearch(si.value); }catch(e){} });
+    si.addEventListener('keydown',function(e){ if(e.key==='Enter'){ if(ti){ ti.value=si.value; } try{ searchEnter(e); }catch(x){} si.value=''; } });
+  }
+  var brand=side.firstElementChild;
+  if(brand && !side.querySelector('.v63col')){
+    var cb=document.createElement('button'); cb.type='button'; cb.className='v63col'; cb.title='Ciutkan sidebar'; cb.innerHTML=I.left;
+    cb.addEventListener('click',function(){ try{ toggleSidebar(); }catch(e){} });
+    brand.appendChild(cb);
+  }
+  var mA=document.getElementById('menuAdmin'), mP=document.getElementById('menuPerusahaan');
+  if(mA && !document.getElementById('v63btnStat')){
+    mA.insertAdjacentHTML('beforeend','<button id="v63btnStat" data-page="v63stat" data-keywords="statistik grafik kecamatan bidang" onclick="showPage(\'v63stat\')"><span class="ico" data-v63="1">'+I.chart+'</span> Statistik</button>');
+  }
+  if(mP && !mP.getAttribute('data-v63')){
+    mP.setAttribute('data-v63','1');
+    mP.querySelectorAll('button[data-page="form"]').forEach(function(b){
+      var doc=!/Profil/i.test(b.textContent); b.setAttribute('data-v63form', doc?'doc':'prof');
+      if(doc){ var ic2=b.querySelector('.ico'); b.textContent=' Dokumen Saya'; if(ic2) b.insertBefore(ic2,b.firstChild); }
+      b.addEventListener('click',function(){ setForm(doc?'doc':'prof'); }, true);
+    });
+  }
+  if(menu && !document.getElementById('v63more')){
+    menu.insertAdjacentHTML('beforeend','<div id="v63more"><div class="side-label">LAINNYA</div>'
+      +'<button data-page="v63guide" data-keywords="panduan bantuan cara langkah" onclick="showPage(\'v63guide\')"><span class="ico" data-v63="1">'+I.book+'</span> Panduan</button>'
+      +'<button data-page="v63set" data-keywords="settings pengaturan akun tema gelap terang" onclick="showPage(\'v63set\')"><span class="ico" data-v63="1">'+I.gear+'</span> Settings</button></div>');
+  }
+  var ub=document.querySelector('#menuAdmin button[data-page="users"]');
+  if(ub && !ub.querySelector('.v63cnt')){ ub.insertAdjacentHTML('beforeend','<em class="v63cnt"></em>'); }
+  var ts=document.querySelector('.top-search');
+  if(ts && !ts.getAttribute('data-v63')){
+    ts.setAttribute('data-v63','1'); var f=ts.firstElementChild; if(f && f.tagName==='SPAN'){ f.innerHTML=I.search; f.className='v63si'; }
+    var tin=document.getElementById('topSearch'); if(tin) tin.placeholder='Ask or search...';
   }
   var help=side.querySelector('.help-card');
   if(help && !side.querySelector('.v63task')){
@@ -3616,7 +3723,7 @@ function renderAdmin(){
 }
 function renderPt(){
   var s=ptStats(), layak=s.ok===6;
-  var hero='<div class="v63hero" data-v63="1"><div class="pct"><b>'+s.pct+'%</b>LENGKAP</div><div class="k">Dinas Tenaga Kerja Kabupaten Tanjung Jabung Barat</div><h2>Selamat datang, '+esc(s.nama)+'</h2><p>Kelayakan Anda ditentukan dari 6 dokumen. Lengkapi profil dan dokumen, lalu tunggu verifikasi Admin.</p><div class="acts"><button type="button" class="w" '+go('form')+'>Dokumen Saya</button><button type="button" '+go('form')+'>Profil Perusahaan</button><button type="button" '+go('status')+'>Status Saya</button></div></div>';
+  var hero='<div class="v63hero" data-v63="1"><div class="pct"><b>'+s.pct+'%</b>LENGKAP</div><div class="k">Dinas Tenaga Kerja Kabupaten Tanjung Jabung Barat</div><h2>Selamat datang, '+esc(s.nama)+'</h2><p>Kelayakan Anda ditentukan dari 6 dokumen. Lengkapi profil dan dokumen, lalu tunggu verifikasi Admin.</p><div class="acts"><button type="button" class="w" onclick="v63form(\'doc\');return false;">Dokumen Saya</button><button type="button" onclick="v63form(\'prof\');return false;">Profil Perusahaan</button><button type="button" '+go('status')+'>Status Saya</button></div></div>';
   var stats='<div class="v63stats" data-v63="1">'
    +'<div class="v63stat"><i>'+I.shield+'</i><b style="font-size:20px">'+(layak?'LAYAK':'BELUM LENGKAP')+'</b><span>Status</span><small>'+s.ok+'/6 dokumen terverifikasi</small></div>'
    +'<div class="v63stat"><i>'+I.file+'</i><b>'+s.ok+'/6</b><span>Dokumen Terverifikasi</span><small>'+s.up+' dokumen sudah diunggah</small></div>'
@@ -3630,11 +3737,12 @@ function renderPt(){
 function sideCards(){
   var side=app.querySelector('.sidebar'); if(!side) return;
   var adm=isAdm();
-  side.querySelectorAll('.v63seg span').forEach(function(sp){ sp.classList.toggle('on', (sp.getAttribute('data-r')==='a')===adm); });
+  document.documentElement.classList.toggle('v63-adm', adm);
+  var cnt=document.querySelector('#menuAdmin .v63cnt'); if(cnt && adm){ var tc=String(adminStats().total); if(cnt.textContent!==tc) cnt.textContent=tc; }
   var t=side.querySelector('.v63task'); if(t){
     var h;
     if(adm){ var s=adminStats(); h='<b>'+I.spark.replace('<svg','<svg width="15" height="15" style="vertical-align:-2px"')+' Verifikasi dokumen</b><p>'+s.wait+' dokumen menunggu verifikasi dan '+s.bad+' perlu perbaikan.</p><button type="button" '+go('verif')+'>Buka Verifikasi</button>'; }
-    else { var p=ptStats(); h='<b>'+I.spark.replace('<svg','<svg width="15" height="15" style="vertical-align:-2px"')+' Lengkapi dokumen Anda</b><p>'+p.ok+'/6 dokumen terverifikasi. Selesaikan sisanya agar status jadi LAYAK.</p><button type="button" '+go('form')+'>Mulai Dokumen Saya</button>'; }
+    else { var p=ptStats(); h='<b>'+I.spark.replace('<svg','<svg width="15" height="15" style="vertical-align:-2px"')+' Lengkapi dokumen Anda</b><p>'+p.ok+'/6 dokumen terverifikasi. Selesaikan sisanya agar status jadi LAYAK.</p><button type="button" onclick="v63form(\'doc\');return false;">Mulai Dokumen Saya</button>'; }
     if(t.getAttribute('data-h')!==h){ t.innerHTML=h; t.setAttribute('data-h',h); }
   }
   var help=side.querySelector('.help-card'); if(help){
@@ -3642,6 +3750,88 @@ function sideCards(){
     if(help.getAttribute('data-ini')!==ini) help.setAttribute('data-ini', ini);
   }
 }
+
+
+/* ---------- Profil Perusahaan & Dokumen Saya: satu form yang sama, ditampilkan terpisah ---------- */
+var formMode='doc'; try{ formMode=sessionStorage.getItem('v63-form')||'doc'; }catch(e){}
+function applyForm(){ var h=document.documentElement; h.classList.toggle('v63-fprof',formMode==='prof'); h.classList.toggle('v63-fdoc',formMode!=='prof'); }
+function setForm(m){ formMode=(m==='prof')?'prof':'doc'; try{ sessionStorage.setItem('v63-form',formMode); }catch(e){} applyForm(); soon(); }
+window.v63form=function(m){ setForm(m); try{ showPage('form'); }catch(e){} };
+applyForm();
+function formFix(){
+  var card=document.querySelector('#form > .card'); if(!card) return;
+  if(!card.querySelector('.v63fnote')){
+    card.insertAdjacentHTML('afterbegin','<div class="v63fnote v63fn-prof"><b>Data Profil Perusahaan</b><span>Isi identitas, alamat, dan jumlah tenaga kerja, lalu klik Simpan. Dokumen diunggah di menu <a href="#" onclick="v63form(\'doc\');return false;">Dokumen Saya</a>.</span></div><div class="v63fnote v63fn-doc"><b>Dokumen Persyaratan (6 dokumen)</b><span>Isi nomor dan tanggal, unggah file tiap dokumen, lalu klik Simpan atau Kirim. Data profil diisi di menu <a href="#" onclick="v63form(\'prof\');return false;">Profil Perusahaan</a>.</span></div>');
+  }
+  var t=document.getElementById('pageTitle'), want=(formMode==='prof')?'Profil Perusahaan':'Dokumen Saya';
+  if(t && t.textContent!==want) t.textContent=want;
+  var cr=document.getElementById('crumb'); if(cr){ var c='Dashboard  >  '+want; if(cr.textContent!==c) cr.textContent=c; }
+  document.querySelectorAll('#menuPerusahaan button[data-v63form]').forEach(function(b){ var on=b.getAttribute('data-v63form')===formMode; if(b.classList.contains('active')!==on) b.classList.toggle('active',on); });
+}
+
+/* ---------- Halaman tambahan: Statistik, Panduan, Settings (hanya membaca data) ---------- */
+var PAGES={v63stat:'Statistik',v63guide:'Panduan',v63set:'Settings'};
+function mkPages(){
+  var mi=app.querySelector('.main-inner'); if(!mi || document.getElementById('v63stat')) return;
+  var modal=document.getElementById('modal');
+  Object.keys(PAGES).forEach(function(id){ var d=document.createElement('div'); d.id=id; d.className='page'; d.style.display='none'; mi.insertBefore(d,(modal&&modal.parentNode===mi)?modal:null); });
+}
+function kecList(){ var o=[]; document.querySelectorAll('#kecamatan option').forEach(function(x){ o.push(x.value||x.textContent); }); return o.length?o:['Tungkal Ilir']; }
+function hbar(label,val,max,extra){ var w=max?Math.round(val/max*100):0; return '<div class="v63hb"><div class="l"><span>'+esc(label)+'</span><b>'+val+(extra||'')+'</b></div><div class="t"><i style="width:'+w+'%"></i></div></div>'; }
+function statHtml(){
+  var s=adminStats(), co=companies(), keys=Object.keys(co);
+  var kec={}, bid={}, per={}; DK.forEach(function(k){ per[k]={ok:0,w:0,b:0}; });
+  keys.forEach(function(k){ var r=co[k]; var kc=String(r.kecamatan||'').trim().toLowerCase(); kec[kc]=(kec[kc]||0)+1; var bd=r.bidang||'Belum diisi'; bid[bd]=(bid[bd]||0)+1;
+    (r.docs||[]).forEach(function(d){ if(!d||!per[d.key]) return; if(d.status==='Terverifikasi') per[d.key].ok++; else if(d.status==='Ditolak'||d.status==='Perlu Perbaikan') per[d.key].b++; else per[d.key].w++; }); });
+  var kl=kecList(), mk=0; kl.forEach(function(k){ mk=Math.max(mk,kec[k.toLowerCase()]||0); });
+  var bk=Object.keys(bid).sort(function(a,b){ return bid[b]-bid[a]; }), mb=bk.length?bid[bk[0]]:0;
+  return '<div class="v63stats">'
+   +'<div class="v63stat"><i>'+I.building+'</i><b>'+fmt(s.total)+'</b><span>Total Perusahaan</span><small>terdaftar di sistem</small></div>'
+   +'<div class="v63stat"><i>'+I.shield+'</i><b>'+fmt(s.layak)+'</b><span>Perusahaan Layak</span><small>6 dari 6 dokumen terverifikasi</small></div>'
+   +'<div class="v63stat"><i>'+I.users+'</i><b>'+fmt(s.tki)+'</b><span>Total TKI</span><small>pekerja dalam negeri</small></div>'
+   +'<div class="v63stat"><i>'+I.globe+'</i><b>'+fmt(s.tka)+'</b><span>Total TKA</span><small>pekerja asing</small></div></div>'
+   +'<div class="v63two"><div class="v63box"><div class="hd"><h4>Perusahaan per Kecamatan</h4><em>'+kl.length+' kecamatan</em></div>'+kl.map(function(k){ return hbar(k,kec[k.toLowerCase()]||0,mk); }).join('')+'</div>'
+   +'<div><div class="v63box"><div class="hd"><h4>Status Dokumen per Jenis</h4></div>'
+   +DK.map(function(k){ var p=per[k], t=p.ok+p.w+p.b; return '<div class="v63st"><div class="l"><span>'+esc(DN[k])+'</span><b>'+p.ok+'/'+keys.length+'</b></div><div class="t">'+(t?'<i class="ok" style="flex:'+p.ok+'"></i><i class="w" style="flex:'+p.w+'"></i><i class="b" style="flex:'+p.b+'"></i>':'')+'</div></div>'; }).join('')
+   +'<div class="v63leg"><span><i class="ok"></i>Terverifikasi</span><span><i class="w"></i>Menunggu</span><span><i class="b"></i>Perlu Perbaikan</span></div></div>'
+   +'<div class="v63box"><div class="hd"><h4>Bidang Usaha</h4></div>'+(bk.length?bk.map(function(b){ return hbar(b,bid[b],mb); }).join(''):'<p class="v63mt">Belum ada data.</p>')+'</div></div></div>';
+}
+function guideHtml(){
+  var adm=isAdm(), st=adm?[
+    ['Buka Verifikasi Dokumen','Semua dokumen yang diunggah perusahaan masuk ke antrean, satu baris per dokumen.','verif','Buka Verifikasi'],
+    ['Periksa lalu Terima atau Tolak','Klik Lihat untuk detail. Terima jika benar, Tolak dengan alasan jika perlu perbaikan.','verif',''],
+    ['Pantau kelayakan','Perusahaan berstatus LAYAK bila 6 dari 6 dokumen terverifikasi. Lihat di Dashboard dan Statistik.','v63stat','Lihat Statistik'],
+    ['Rekap dan unduh laporan','Saring per kecamatan atau status di Rekap Otomatis, lalu Export CSV atau Unduh Laporan.','rekap','Buka Rekap']
+  ]:[
+    ['Lengkapi Profil Perusahaan','Isi nama, alamat berjenjang, bidang usaha, dan jumlah TKI/TKA, lalu klik Simpan.','prof','Buka Profil'],
+    ['Unggah 6 dokumen','Di Dokumen Saya isi nomor dan tanggal, lalu unggah file PP/PKB, LKS Bipartit, Struktur Skala Upah, BPJS, dan WLKP.','doc','Buka Dokumen Saya'],
+    ['Kirim untuk verifikasi','Klik Kirim. Dokumen masuk ke antrean Admin Disnaker.','doc',''],
+    ['Pantau status','Cek Verifikasi dan Status Saya. Jika ada catatan perbaikan, unggah ulang dokumennya.','status','Lihat Status Saya']
+  ];
+  return '<div class="v63hero"><div class="k">Panduan '+(adm?'Admin':'Perusahaan')+'</div><h2>Cara memakai Sisdatin</h2><p>'+(adm?'Langkah verifikasi dan rekap data penerapan tata kelola kerja yang layak.':'Status LAYAK didapat setelah 6 dokumen diverifikasi Admin Disnaker.')+'</p></div>'
+   +'<div class="v63steps">'+st.map(function(x,i){ var act=x[3]?('<button type="button" onclick="'+((x[2]==='prof'||x[2]==='doc')?'v63form(\''+x[2]+'\')':'showPage(\''+x[2]+'\')')+';return false;">'+x[3]+'</button>'):''; return '<div class="v63box v63step"><span class="no">'+(i+1)+'</span><h4>'+x[0]+'</h4><p>'+x[1]+'</p>'+act+'</div>'; }).join('')+'</div>'
+   +'<div class="v63box"><div class="hd"><h4>Butuh bantuan?</h4></div><p class="v63mt">Tim Disnaker Kabupaten Tanjung Jabung Barat siap membantu Senin sampai Jumat, 08.00 sampai 17.00 WIB.</p><button type="button" class="v63btn" onclick="contactHelp();return false;">Hubungi Kami</button></div>';
+}
+function setHtml(){
+  var u=me(), adm=isAdm(), dark=document.documentElement.getAttribute('data-theme')==='dark';
+  var n=String(u.nama||(adm?'Admin Disnaker':'Perusahaan')), ini=n.split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0);}).join('').toUpperCase();
+  return '<div class="v63two"><div class="v63box"><div class="hd"><h4>Akun</h4></div><div class="v63acc"><span class="av">'+esc(ini)+'</span><div><b>'+esc(n)+'</b><small>'+esc(u.email||'')+'</small><em>'+(adm?'Admin':'Perusahaan')+'</em></div></div></div>'
+   +'<div class="v63box"><div class="hd"><h4>Tampilan</h4></div><div class="v63opt"><div><b>Mode gelap</b><small>'+(dark?'Sedang aktif':'Sedang nonaktif')+'</small></div><button type="button" class="v63tg'+(dark?' on':'')+'" onclick="toggleTheme();return false;" aria-label="Mode gelap"><i></i></button></div>'
+   +'<div class="v63opt"><div><b>Sidebar</b><small>Tampilkan atau ciutkan menu samping</small></div><button type="button" class="v63btn sm" onclick="toggleSidebar();return false;">Ciutkan / Tampilkan</button></div></div></div>'
+   +'<div class="v63box"><div class="hd"><h4>Lainnya</h4></div><div class="v63opt"><div><b>Bantuan</b><small>Hubungi tim Disnaker</small></div><button type="button" class="v63btn sm" onclick="contactHelp();return false;">Hubungi Kami</button></div><div class="v63opt"><div><b>Keluar</b><small>Akhiri sesi di perangkat ini</small></div><button type="button" class="v63btn sm out" onclick="logout();return false;">Keluar</button></div></div>';
+}
+function curPage(){ var r=null; app.querySelectorAll('.main-inner > .page').forEach(function(p){ if(!r && p.style.display!=='none' && p.offsetParent!==null) r=p; }); return r; }
+function extraPages(pg){
+  if(!pg) return;
+  if(pg.id==='form'){ formFix(); return; }
+  if(!PAGES[pg.id]) return;
+  var t=document.getElementById('pageTitle'); if(t && t.textContent!==PAGES[pg.id]) t.textContent=PAGES[pg.id];
+  var cr=document.getElementById('crumb'); if(cr){ var c='Dashboard  >  '+PAGES[pg.id]; if(cr.textContent!==c) cr.textContent=c; }
+  if(pg.id==='v63stat' && !isAdm()){ pg.innerHTML='<div class="v63box"><p class="v63mt">Statistik hanya untuk Admin.</p></div>'; return; }
+  var h=pg.id==='v63stat'?statHtml():pg.id==='v63guide'?guideHtml():setHtml();
+  if(pg.getAttribute('data-h')!==String(h.length)+h.slice(-200)+h.slice(0,400)){ pg.innerHTML=h; pg.setAttribute('data-h',String(h.length)+h.slice(-200)+h.slice(0,400)); }
+}
+mkPages();
 
 var busy=false, lastSig='';
 function visiblePage(){ var a=document.getElementById('dashAdmin'), p=document.getElementById('dashPerusahaan');
@@ -3651,7 +3841,7 @@ function update(){
   if(busy) return; busy=true;
   try{
     if(app.style.display==='none'){ document.documentElement.classList.remove('v63-rail'); return; }
-    shell(); sideCards();
+    shell(); sideCards(); extraPages(curPage());
     var pg=visiblePage(), rail=document.getElementById('v63rail');
     if(!pg){ document.documentElement.classList.remove('v63-rail'); return; }
     var r=(pg.id==='dashAdmin')?renderAdmin():renderPt();
@@ -3675,6 +3865,7 @@ document.addEventListener('click',function(e){
   calSel=+b.getAttribute('data-d'); var rail=document.getElementById('v63rail'); lastSig=''; if(rail) rail.innerHTML=''; update();
 });
 window.addEventListener('storage', soon);
+try{ new MutationObserver(soon).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']}); }catch(e){}
 setInterval(soon, 4000);
 soon();
 })();
