@@ -1,4 +1,12 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DATA PENERAPAN TATA KELOLA KERJA YANG LAYAK PADA PERUSAHAAN</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"><style>
+<!DOCTYPE html><html lang="id"><head><link rel="preconnect" href="https://accounts.google.com"><link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<script id="navGuard811">
+/* v8.11: saat tombol Back/Forward browser ditekan, kode lama tidak boleh menambah riwayat baru (itu yang merusak Forward). */
+(function(){ try{ var P=history.pushState; window.__popNav=false;
+  history.pushState=function(){ if(window.__popNav) return; return P.apply(history, arguments); };
+  window.addEventListener('popstate',function(){ window.__popNav=true; setTimeout(function(){ window.__popNav=false; },0); });
+}catch(e){} })();
+</script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DATA PENERAPAN TATA KELOLA KERJA YANG LAYAK PADA PERUSAHAAN</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"><style>
 :root{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--sidebar:#0f172a}
 [data-theme="dark"]{--bg:#0b1220;--card:#111c33;--text:#f1f5f9;--muted:#94a3b8;--line:#1e293b;--sidebar:#020617}
 *{box-sizing:border-box}body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;margin:0;background:var(--bg);color:var(--text)}
@@ -783,7 +791,7 @@ document.addEventListener("click", function(e){ var m=document.getElementById("p
 <button class="sound-toggle" type="button" id="soundToggle" onclick="toggleSound();return false;" title="Suara klik">🔊 Suara: Hidup</button><div class="login-right"><div style="width:100%;max-width:480px"><div class="glass-card" style="position:relative"><div class="login-brand-mini"><img src="/logo_D_A.png" alt="Logo"> DINAS TENAGA KERJA • TANJAB BARAT</div><div class="glass-avatar">👤</div><h2 id="authTitle" class="auth-title">Selamat Datang</h2><p class="small auth-sub" id="authSub">Silakan masuk untuk mengakses<br>dashboard Anda.</p>
 <div id="registerBox" style="display:none"><div class="field"><span class="f-ico">🏢</span><input id="regNama" placeholder="Nama perusahaan" value="" autocomplete="off"></div><div class="field"><span class="f-ico">✉️</span><input id="regEmail" placeholder="Email" value="" autocomplete="off"></div><div class="field"><span class="f-ico">🔒</span><input id="regPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass');return false;">👁️</button></div><div class="field"><span class="f-ico">🔒</span><input id="regPass2" type="password" placeholder="Ulangi password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass2');return false;">👁️</button></div><p class="small">Pendaftaran hanya untuk Perusahaan. Akun Admin dibuat otomatis oleh sistem.</p><button class="btn-masuk" type="button" onclick="doRegister()">Daftar <span class="arr">→</span></button><p class="glass-foot">Sudah punya akun? <a href="#" onclick="showLogin();return false">Masuk</a></p></div>
 <div id="loginBox"><div><button class="google-btn" type="button" onclick="loginGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.4 0 10.2-2.1 13.7-5.4l-6.3-5.3C29.4 34.8 26.9 36 24 36c-5.1 0-9.4-3.3-10.9-8l-6.5 5C9.9 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.4 4.3-4.8 5.3l6.3 5.3C40.2 35.4 44 30.4 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Continue with Google</button></div><div class="div-atau">atau</div><div class="field"><span class="f-ico">✉️</span><input id="loginEmail" placeholder="Email" value="" autocomplete="off"><span class="f-search">🔍</span></div><div class="field"><span class="f-ico">🔒</span><input id="loginPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('loginPass');return false;" title="Lihat / sembunyikan password">👁️</button></div><div class="row-remember"><label><input type="checkbox" id="rememberMe" checked> Ingat saya</label><a href="#" onclick="forgotPass();return false">Lupa password?</a></div><button class="btn-masuk" id="btnMasuk" type="button" onclick="doLogin();return false;">Masuk <span class="arr">→</span></button><p class="glass-foot">Belum memiliki akun? <a href="#" onclick="showRegister();return false">Hubungi Admin</a></p></div>
-<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 8.10</p></div><button class="lp-back" type="button" id="btnBackLanding" onclick="goLanding();return false;">← Kembali ke Beranda</button><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
+<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 8.11</p></div><button class="lp-back" type="button" id="btnBackLanding" onclick="goLanding();return false;">← Kembali ke Beranda</button><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
 <div id="sidebarOverlay" onclick="closeSidebarMobile();return false;"></div><div id="app"
 
  class="app" style="display:none"><aside class="sidebar"><div style="display:flex;gap:10px;align-items:center;padding:18px 18px 10px"><div class="sidebar-logo"><img src="/logo_D_A.png" alt="Logo"></div><div><b>DATA PENERAPAN</b><br><span class="small" style="color:#cbd5e1">Tata Kelola Kerja Yang Layak</span></div></div><p class="small" style="color:#94a3b8;padding:0 18px">Dinas Tenaga Kerja - Kabupaten Tanjung Jabung Barat</p><div class="side-menu" id="sideMenu"><div id="sidePill" style="opacity:0"></div><div class="side-label">MENU UTAMA</div><div id="menuAdmin" style="display:none"><button data-page="dashAdmin" data-keywords="dashboard admin beranda" onclick="showPage('dashAdmin')"><span class="ico">⊞</span> Dashboard</button><button data-page="users" data-keywords="pengguna terdaftar perusahaan akun" onclick="showPage('users')"><span class="ico">👥</span> Pengguna Terdaftar</button><button data-page="rekap" data-keywords="rekap otomatis laporan excel" onclick="showPage('rekap')"><span class="ico">📊</span> Rekap Otomatis</button><button data-page="verif" data-keywords="verifikasi dokumen cek" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi Dokumen</button></div><div id="menuPerusahaan" style="display:none"><button data-page="dashPerusahaan" data-keywords="dashboard saya beranda" onclick="showPage('dashPerusahaan')"><span class="ico">⊞</span> Dashboard</button><button data-page="form" data-keywords="form upload dokumen profil perusahaan pp pkb lks" onclick="showPage('form')"><span class="ico">🏢</span> Profil Perusahaan</button><button data-page="form" data-keywords="dokumen upload pp pkb lks skala upah bpjs" onclick="showPage('form')"><span class="ico">📄</span> Dokumen</button><button data-page="verif" data-keywords="verifikasi status" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi</button><button data-page="status" data-keywords="status saya layak progress" onclick="showPage('status')"><span class="ico">📊</span> Status Saya</button></div></div><div class="help-card"><h4>Butuh Bantuan?</h4><p>Tim kami siap membantu Anda setiap hari kerja.</p><button class="btn-help" type="button" onclick="contactHelp()">Hubungi Kami →</button></div><p class="help-foot">Senin - Jumat<br>08.00 - 17.00 WIB<br>Disnaker Kabupaten Tanjung Jabung Barat</p></aside>
@@ -1419,7 +1427,7 @@ function kecamatan(){
   if(kecDone) return; kecDone=true;
   var box=$('lvRows'), note=$('lvKecNote');
   var norm=function(s){ return String(s||'').toLowerCase().replace(/^kec(amatan)?\.?\s+/,'').replace(/\s+/g,' ').trim(); };
-  fetch('/api/perusahaan',{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(list){
+  fetch('/api/publik/kecamatan',{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(list){
     var agg={}; KEC.forEach(function(k){ agg[norm(k)]={nama:k,pt:0,docs:0,ok:0}; });
     var luar=0;
     (Array.isArray(list)?list:[]).forEach(function(r){
@@ -3565,6 +3573,19 @@ html.v63 body #app #form > .card > button.btn2{background:var(--v-card) !importa
 html.v63[data-theme="dark"] body #app #form > .card > button.btn2{color:var(--v-acc) !important}
 @media(max-width:900px){ html.v63 body #app .topbar .search-box{max-width:none !important;width:100% !important;flex:1 1 100% !important} html.v63 body #app .topbar .top-search{width:100% !important;max-width:none !important} }
 </style>
+<style id="style811">
+/* v8.11 */
+html.gsi-on #auth button[onclick*="loginGoogle"]{display:none !important}
+#gsiWrap{display:flex;justify-content:center;min-height:44px;margin:0 auto}
+.note811{margin:-4px 0 12px;text-align:center;font-size:12.5px;color:var(--t-mute,#6b5f80)}
+html.v63 body #app .btn-download{display:none !important}
+html.v63.v811-rekap body #app .btn-download{display:inline-flex !important}
+#form button[onclick*="isiContoh"]{display:none !important}
+html.v63 body #app #usersBody button.u811{background:var(--v-soft,#efe5fb) !important;color:var(--v-pri,#5b2a86) !important;border:0 !important;border-radius:12px !important;padding:8px 12px !important;font-weight:800 !important;font-size:12.5px !important;cursor:pointer}
+html.v63 body #app #usersBody button.u811.del{background:#fde4e4 !important;color:#a12a2a !important}
+#usersBody strong.u811n{font-size:14px !important;font-weight:800 !important;line-height:1.3}
+#usersBody td{vertical-align:middle !important}
+</style>
 <script id="layerV63">
 /* ===== v8.9 — Lapisan tampilan model V63. Hanya MEMBACA data (window.data, myDocs82) dan
    memanggil fungsi yang sudah ada (showPage, logout, contactHelp). Tidak mengubah API, login, atau data. ===== */
@@ -3840,8 +3861,15 @@ function visiblePage(){ var a=document.getElementById('dashAdmin'), p=document.g
 function update(){
   if(busy) return; busy=true;
   try{
+    try{ var ic0=document.querySelector('#form button[onclick*="isiContoh"]'); if(ic0) ic0.remove(); }catch(e){}
     if(app.style.display==='none'){ document.documentElement.classList.remove('v63-rail'); return; }
     shell(); sideCards(); extraPages(curPage());
+    try{ var cp=curPage(); document.documentElement.classList.toggle('v811-rekap', !!(isAdm() && cp && cp.id==='rekap'));
+      var db=app.querySelector('.btn-download'); if(db && db.textContent!=='⬇ Rekap Laporan') db.textContent='⬇ Rekap Laporan';
+      var ic=document.querySelector('#form button[onclick*="isiContoh"]'); if(ic) ic.remove();
+      var xb=document.querySelector('#rekap button[onclick*="exportCSV"]'); if(xb && xb.textContent!=='⬇ Unduh Excel (.xlsx)') xb.textContent='⬇ Unduh Excel (.xlsx)';
+      var ae=document.querySelector('#auth .div-atau'); if(ae && !document.querySelector('#auth .note811')){ var nn=document.createElement('p'); nn.className='note811'; nn.textContent='Perusahaan masuk dengan tombol Google. Email dan password khusus Admin.'; ae.parentNode.insertBefore(nn, ae.nextSibling); }
+    }catch(e){}
     var pg=visiblePage(), rail=document.getElementById('v63rail');
     if(!pg){ document.documentElement.classList.remove('v63-rail'); return; }
     var r=(pg.id==='dashAdmin')?renderAdmin():renderPt();
@@ -3868,6 +3896,308 @@ window.addEventListener('storage', soon);
 try{ new MutationObserver(soon).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']}); }catch(e){}
 setInterval(soon, 4000);
 soon();
+})();
+</script>
+<script id="layer811">
+/* ===== v8.11 — Login & data lewat server (aman), navigasi back/forward, Rekap Excel, hapus permanen ===== */
+(function(){
+'use strict';
+var _fetch = window.__fetch811 || window.fetch.bind(window);
+window.__fetch811 = _fetch;
+function $(id){ return document.getElementById(id); }
+function norm(e){ return String(e||'').trim().toLowerCase(); }
+function cu(){ try{ return (typeof currentUser!=='undefined' && currentUser && currentUser.email) ? currentUser : null; }catch(e){ return null; } }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function msg(t,ok){ try{ showAuthMsg(t, !!ok); }catch(e){} }
+function toast(t){ try{ if(window.toast82) return window.toast82(t); }catch(e){} try{ alert(t); }catch(e){} }
+function jpost(url, body, method){ return _fetch(url,{method:method||'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json'},body:body?JSON.stringify(body):undefined}).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok, status:r.status, j:j}; }); }); }
+
+/* ---------- 1. Semua permintaan API: sesi habis -> kembali ke login ---------- */
+var expiring=false;
+function sessionExpired(text){
+  if(expiring) return; expiring=true;
+  try{ localLogout(); }catch(e){}
+  msg(text||'Sesi Anda berakhir. Silakan masuk lagi.');
+  setTimeout(function(){ expiring=false; }, 1500);
+}
+window.fetch = function(input, init){
+  var url = (typeof input==='string') ? input : ((input && input.url) || '');
+  /* Tempelkan alamat file yang sudah terunggah ke dokumen yang masih bertanda '#' */
+  try{
+    if(/^\/api\/perusahaan(\/upsert)?$/.test(url) && init && init.method==='POST' && typeof init.body==='string' && window.__serverFile85){
+      var b=JSON.parse(init.body), ch=false;
+      (b.docs||[]).forEach(function(d){ var pf=d && window.__serverFile85[d.key]; if(pf && (!d.file || !d.file.url || d.file.url==='#')){ d.file=d.file||{}; d.file.url=pf.url; d.file.serverFile=pf.serverFile; ch=true; } });
+      if(ch){ init=Object.assign({}, init, {body:JSON.stringify(b)}); }
+    }
+  }catch(e){}
+  var p = _fetch(input, init);
+  var isApi = /^\/(api\/(?!auth\/|config|health|publik)|uploads\/)/.test(url) || url.indexOf(location.origin+'/api/')===0;
+  if(isApi){
+    p.then(function(r){
+      if(r.status===401 && cu()) sessionExpired();
+      if(r.ok && /^\/api\/perusahaan(\?|$)/.test(url) && (!init || !init.method || init.method==='GET')){
+        r.clone().json().then(pruneLocal).catch(function(){});
+      }
+    }).catch(function(){});
+  }
+  return p;
+};
+/* Hapus salinan lokal dokumen yang sudah dihapus Admin di server (supaya tidak muncul lagi) */
+function pruneLocal(list){
+  try{
+    if(!Array.isArray(list)) return;
+    var all=JSON.parse(localStorage.getItem('sisdatin-docs-v2')||'[]'); var before=all.length;
+    all=all.filter(function(r){
+      if(!r || !r.key) return false;
+      var rec=list.find(function(x){ return norm(x.email)===norm(r.email); });
+      var t=rec && rec.deletedDocs && rec.deletedDocs[r.key];
+      if(t && (r.ts||r.uploadedAt||0) <= t.at) return false;
+      if(!rec && cu() && cu().peran==='admin') return false; // record sudah dihapus admin
+      return true;
+    });
+    if(all.length!==before) localStorage.setItem('sisdatin-docs-v2', JSON.stringify(all));
+    if(cu() && cu().peran==='admin'){ try{ localStorage.setItem('sisdatin-data', JSON.stringify(list)); }catch(e){} }
+  }catch(e){}
+}
+/* Rapikan field kosong agar tabel Rekap tidak menampilkan "undefined" */
+function tidy(){
+  try{
+    var arrs=[]; try{ if(typeof data!=='undefined' && Array.isArray(data)) arrs.push(data); }catch(e){} if(Array.isArray(window.data) && arrs.indexOf(window.data)<0) arrs.push(window.data);
+    arrs.forEach(function(A){ A.forEach(function(r){
+      if(!r) return;
+      ['nama','jalan','desa','kecamatan','kabupaten','provinsi','bidang','npp','ket'].forEach(function(k){ if(r[k]===undefined||r[k]===null) r[k]=''; });
+      ['tkiL','tkiP','tkaL','tkaP'].forEach(function(k){ if(r[k]===undefined||r[k]===null||r[k]==='') r[k]=0; });
+      ['upahMin','upahMax'].forEach(function(k){ if(r[k]===undefined||r[k]===null) r[k]=''; });
+      if((!r.nama || r.nama==='perusahaan') && r.namaPerusahaan) r.nama=r.namaPerusahaan;
+    }); });
+  }catch(e){}
+}
+try{ var _render=window.render; if(typeof _render==='function'){ window.render=function(){ try{ if(Array.isArray(window.data) && typeof data!=='undefined' && data!==window.data) data=window.data; }catch(e){} tidy(); return _render.apply(this, arguments); }; } }catch(e){}
+
+/* ---------- 2. Login Email (khusus Admin) lewat server ---------- */
+function afterLogin(user){
+  try{
+    var last=localStorage.getItem('sisdatin-last-email')||'';
+    if(last && last!==user.email){ ['sisdatin-data','sisdatin-docs-v2','sisdatin-users'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} }); }
+    localStorage.setItem('sisdatin-last-email', user.email);
+  }catch(e){}
+  finishLogin(user.email, user.peran, user.nama);
+  setTimeout(function(){ try{ if(typeof load==='function') load(); }catch(e){} }, 250);
+}
+window.doLogin = function(){
+  var btn=$('btnMasuk'); var e=norm(($('loginEmail')||{}).value), pw=($('loginPass')||{}).value||'';
+  if(!e || !pw){ msg('Isi dulu Email dan Password, lalu klik Masuk.'); return; }
+  if(btn){ btn.disabled=true; btn.dataset.t=btn.textContent; btn.textContent='Memproses...'; }
+  var rm=$('rememberMe');
+  jpost('/api/auth/login',{email:e,password:pw,remember:!!(rm&&rm.checked)}).then(function(x){
+    if(!x.ok){ msg((x.j&&x.j.error)||'Login gagal. Coba lagi.'); return; }
+    msg('Login berhasil, membuka Dashboard...', true);
+    try{ $('loginPass').value=''; }catch(err){}
+    afterLogin(x.j.user);
+  }).catch(function(){ msg('Tidak bisa menghubungi server. Periksa koneksi lalu coba lagi.'); })
+    .then(function(){ if(btn){ btn.disabled=false; btn.textContent=btn.dataset.t||'Masuk'; } });
+};
+
+/* ---------- 3. Login Google: tombol resmi, disiapkan sejak halaman dibuka ---------- */
+var gcid='', gReady=false;
+function onGoogle(resp){
+  if(!resp || !resp.credential){ msg('Login Google dibatalkan.'); return; }
+  msg('Memverifikasi akun Google...', true);
+  jpost('/api/auth/google',{credential:resp.credential}).then(function(x){
+    if(!x.ok){ msg((x.j&&x.j.error)||'Login Google gagal. Coba lagi.'); return; }
+    msg('Login berhasil, membuka Dashboard...', true);
+    afterLogin(x.j.user);
+  }).catch(function(){ msg('Tidak bisa menghubungi server. Periksa koneksi lalu coba lagi.'); });
+}
+window.handleGoogleCredential = onGoogle;
+function gsiButton(){
+  try{
+    if(!gReady) return;
+    var custom=document.querySelector('#auth button[onclick*="loginGoogle"]'); if(!custom) return;
+    var wrap=$('gsiWrap');
+    if(!wrap){ wrap=document.createElement('div'); wrap.id='gsiWrap'; custom.parentNode.insertBefore(wrap, custom); }
+    var w=Math.round(Math.min(400, Math.max(240, (custom.offsetWidth||wrap.offsetWidth||360))));
+    if(wrap.getAttribute('data-w')===String(w) && wrap.childElementCount) return;
+    wrap.setAttribute('data-w', String(w)); wrap.innerHTML='';
+    google.accounts.id.renderButton(wrap,{type:'standard',theme:'outline',size:'large',shape:'pill',text:'continue_with',logo_alignment:'center',width:w,locale:'id'});
+    document.documentElement.classList.add('gsi-on');
+  }catch(e){}
+}
+function initGoogle(){
+  _fetch('/api/config',{cache:'no-store',headers:{'Accept':'application/json'}}).then(function(r){ return r.json(); }).then(function(c){
+    gcid=String((c&&c.googleClientId)||'').trim(); if(!gcid) return;
+    var tries=0;
+    (function wait(){
+      if(window.google && google.accounts && google.accounts.id){
+        try{
+          google.accounts.id.initialize({client_id:gcid, callback:onGoogle, ux_mode:'popup', auto_select:false, cancel_on_tap_outside:true, itp_support:true, use_fedcm_for_button:true, use_fedcm_for_prompt:true});
+          gReady=true; gsiButton();
+        }catch(e){}
+        return;
+      }
+      if(++tries<150) setTimeout(wait, 100);
+    })();
+  }).catch(function(){});
+}
+window.loginGoogle = function(){
+  if(!gcid){ msg('Login Google belum aktif di server (GOOGLE_CLIENT_ID kosong di Railway).'); return; }
+  if(!gReady){ msg('Google sedang dimuat, tunggu 1 detik lalu klik lagi. Jika tetap gagal, matikan adblock.'); initGoogle(); return; }
+  gsiButton(); msg('Klik tombol Google di atas.', true);
+};
+window.addEventListener('resize', function(){ clearTimeout(window.__gsiT); window.__gsiT=setTimeout(gsiButton, 300); });
+new MutationObserver(function(){ var a=$('auth'); if(a && a.style.display!=='none') gsiButton(); }).observe(document.body,{attributes:true,subtree:true,attributeFilter:['style']});
+
+/* ---------- 4. Cek sesi ke server saat halaman dibuka ---------- */
+function verifySession(){
+  _fetch('/api/auth/me',{cache:'no-store',credentials:'same-origin'}).then(function(r){
+    if(r.status===401){ if(cu() || localStorage.getItem('sisdatin_session')) sessionExpired('Silakan masuk lagi (sistem login sudah diperbarui).'); return null; }
+    return r.json();
+  }).then(function(j){
+    if(!j || !j.user) return;
+    var u=j.user, c=cu();
+    if(c && (norm(c.email)!==u.email || c.peran!==u.peran)){ sessionExpired(); return; }
+    if(c){ try{ var vis=null; document.querySelectorAll('#app .main-inner > .page').forEach(function(pg){ if(!vis && pg.style.display!=='none') vis=pg.id; }); if(vis && location.pathname!=='/p/'+vis) history.replaceState({page:vis},'','/p/'+vis); }catch(e){} }
+  }).catch(function(){});
+}
+
+/* ---------- 5. Keluar ---------- */
+var _logout=window.logout;
+function localLogout(){ try{ if(typeof _logout==='function') _logout(); }catch(e){} try{ currentUser=null; }catch(e){} try{ window.currentUser=null; localStorage.removeItem('sisdatin_session'); }catch(e){} try{ window.__popNav=true; history.replaceState({page:'login'},'','/login'); }catch(e){} finally{ window.__popNav=false; } }
+window.logout = function(){ _fetch('/api/auth/logout',{method:'POST',credentials:'same-origin'}).catch(function(){}); localLogout(); };
+
+/* ---------- 6. Back / Forward browser: satu pengatur halaman ---------- */
+function home(){ return (cu() && cu().peran==='admin') ? 'dashAdmin' : 'dashPerusahaan'; }
+function route(){
+  var was=window.__popNav; window.__popNav=true;
+  try{
+    var p=location.pathname||'/', logged=!!cu();
+    var m=p.match(/^\/p\/([A-Za-z0-9_-]+)/);
+    if(m){
+      if(!logged){ goLogin(); history.replaceState({page:'login'},'','/login'); }
+      else if(document.getElementById(m[1])) showPage79(m[1], true);
+      else { showPage79(home(), true); history.replaceState({page:home()},'','/p/'+home()); }
+    } else if(p==='/login'){
+      if(logged){ showApp(); } else goLogin();
+    } else {
+      if(logged){ showApp(); } else goLanding();
+    }
+  }catch(e){} finally{ window.__popNav=was; }
+}
+function showApp(){
+  var a=$('auth'), l=$('landing'), ap=$('app');
+  if(l) l.style.setProperty('display','none','important'); if(a) a.style.setProperty('display','none','important');
+  if(ap){ ap.style.removeProperty('display'); ap.style.display='grid'; }
+  document.body.classList.remove('show-landing');
+  showPage79(home(), true); history.replaceState({page:home()},'','/p/'+home());
+}
+window.addEventListener('popstate', route);
+
+/* ---------- 7. Rekap Laporan -> Excel (.xlsx) dari server ---------- */
+var busyX=false;
+window.rekapExcel811 = function(){
+  if(busyX) return; busyX=true;
+  var q=new URLSearchParams();
+  [['prov','fProv'],['kab','fKab'],['kec','fKec'],['desa','fDesa'],['cari','fCari'],['status','fStatus']].forEach(function(x){ var el=$(x[1]); if(el && el.value) q.set(x[0], el.value); });
+  toast('⏳ Menyiapkan file Excel...');
+  _fetch('/api/rekap.xlsx?'+q.toString(),{cache:'no-store',credentials:'same-origin'}).then(function(r){
+    if(r.status===401){ sessionExpired(); throw new Error('login'); }
+    if(!r.ok) throw new Error('server');
+    var cd=r.headers.get('Content-Disposition')||''; var mm=cd.match(/filename="([^"]+)"/);
+    return r.blob().then(function(b){ return {b:b, name:(mm&&mm[1])||'Rekap-Laporan.xlsx'}; });
+  }).then(function(x){
+    var a=document.createElement('a'); a.href=URL.createObjectURL(x.b); a.download=x.name; a.style.display='none';
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    toast('✅ File Excel diunduh: '+x.name);
+  }).catch(function(e){ if(e && e.message!=='login') toast('Gagal membuat Excel. Coba lagi.'); })
+    .then(function(){ busyX=false; });
+};
+window.downloadRekap = window.rekapExcel811;
+window.exportCSV = window.rekapExcel811;
+window.exportExcel = window.rekapExcel811;
+
+/* ---------- 8. Hapus dokumen permanen (Admin) ---------- */
+window.hapusDokumen85 = function(ownerEmail, key){
+  try{
+    var em=norm(ownerEmail);
+    var rec=(window.data||[]).find(function(x){ return norm(x.email)===em; });
+    var d=rec ? (rec.docs||[]).find(function(x){ return x.key===key; }) : null;
+    var label=(d && (d.jenis||d.nama)) || key, fname=(d && d.file && d.file.originalName) || '-';
+    if(!confirm('Hapus dokumen ini secara permanen?\n\n'+label+'\nFile: '+fname+'\nPerusahaan: '+((rec&&rec.nama)||em)+'\n\nDokumen dan filenya dihapus dari server dan tidak akan muncul lagi.')) return;
+    var q=new URLSearchParams({key:key, email:em}); if(rec && rec.id && String(rec.id).indexOf('local-')!==0) q.set('id', rec.id);
+    jpost('/api/admin/dokumen?'+q.toString(), null, 'DELETE').then(function(x){
+      if(!x.ok){ toast('Gagal menghapus: '+((x.j&&x.j.error)||'coba lagi')); return; }
+      if(rec){ rec.docs=(rec.docs||[]).filter(function(y){ return y.key!==key; }); if(x.j.removedRecord) window.data=(window.data||[]).filter(function(y){ return y!==rec; }); }
+      try{ var all=JSON.parse(localStorage.getItem('sisdatin-docs-v2')||'[]').filter(function(r){ return !(norm(r.email)===em && r.key===key); }); localStorage.setItem('sisdatin-docs-v2', JSON.stringify(all)); localStorage.setItem('sisdatin-data', JSON.stringify(window.data||[])); }catch(e){}
+      try{ var mo=$('modal82'); if(mo) mo.classList.remove('open'); }catch(e){}
+      toast('🗑️ Dokumen dihapus permanen.');
+      try{ if(window.renderAdmin82) window.renderAdmin82(); }catch(e){}
+      try{ if(typeof renderVerif==='function') renderVerif(); }catch(e){}
+      try{ if(typeof load==='function') setTimeout(load, 400); }catch(e){}
+    }).catch(function(){ toast('Tidak bisa menghubungi server.'); });
+  }catch(e){ toast('Gagal menghapus.'); }
+};
+
+/* ---------- 9. Pengguna Terdaftar dari server + Hapus ---------- */
+var uList=[];
+function drawUsers(){
+  var body=$('usersBody'); if(!body) return;
+  var q=norm(($('uCari')||{}).value), m=($('uMetode')||{}).value||'';
+  var list=uList.filter(function(u){ return (!q || norm((u.namaPerusahaan||'')+' '+(u.nama||'')+' '+u.email).indexOf(q)>=0) && (!m || u.metode===m); });
+  var today=new Date().toLocaleDateString('id-ID');
+  var set=function(id,v){ var el=$(id); if(el) el.textContent=v; };
+  set('uTotal', uList.length+1); set('uPerusahaan', uList.length); set('uAdmin', 1); set('uBaru', uList.filter(function(u){ return u.tanggal===today; }).length);
+  var rows='<tr><td><strong class="u811n">Admin Disnaker</strong></td><td>(akun admin)</td><td>-</td><td>-</td><td>Email</td><td><span class="badge green">Aktif</span></td><td><small>Dikelola di Railway</small></td></tr>';
+  rows+=list.map(function(u){
+    var on=u.status!=='Nonaktif';
+    return '<tr><td><strong class="u811n">'+esc(u.namaPerusahaan||u.nama||'-')+'</strong>'+(u.namaPerusahaan&&u.nama&&u.nama!==u.namaPerusahaan?'<br><small>'+esc(u.nama)+'</small>':'')+'</td><td>'+esc(u.email)+'</td><td>'+esc(u.npp||'-')+'</td><td>'+esc(u.tanggal||'-')+'</td><td>'+esc(u.metode||'-')+'</td>'
+      +'<td><span class="badge '+(on?'green':'red')+'">'+(on?'Aktif':'Nonaktif')+'</span></td>'
+      +'<td style="white-space:nowrap"><button type="button" class="u811" data-act="tg" data-id="'+esc(u.id)+'">'+(on?'Nonaktifkan':'Aktifkan')+'</button> <button type="button" class="u811 del" data-act="del" data-id="'+esc(u.id)+'">🗑️ Hapus</button></td></tr>';
+  }).join('');
+  body.innerHTML=rows;
+}
+window.renderUsers = function(){
+  drawUsers();
+  _fetch('/api/users',{cache:'no-store',credentials:'same-origin'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(l){ if(Array.isArray(l)){ uList=l; drawUsers(); } }).catch(function(){});
+};
+document.addEventListener('click', function(e){
+  var b=e.target && e.target.closest && e.target.closest('#usersBody button.u811'); if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  var u=uList.find(function(x){ return String(x.id)===b.getAttribute('data-id'); }); if(!u) return;
+  if(b.getAttribute('data-act')==='tg'){
+    var st=u.status==='Nonaktif'?'Aktif':'Nonaktif';
+    jpost('/api/users/'+encodeURIComponent(u.id),{status:st},'PATCH').then(function(x){ if(!x.ok){ toast((x.j&&x.j.error)||'Gagal'); return; } toast(st==='Nonaktif'?'Akun dinonaktifkan. Pemiliknya tidak bisa login lagi.':'Akun diaktifkan.'); window.renderUsers(); });
+  } else {
+    if(!confirm('Hapus akun ini secara permanen?\n\n'+(u.namaPerusahaan||u.nama||'')+'\n'+u.email+'\n\nData perusahaan dan semua file dokumennya ikut terhapus dan tidak bisa dikembalikan.\n\nCatatan: jika pemilik email ini login Google lagi, akun baru akan dibuat. Untuk memblokir permanen, pakai Nonaktifkan.')) return;
+    jpost('/api/users/'+encodeURIComponent(u.id), null, 'DELETE').then(function(x){
+      if(!x.ok){ toast((x.j&&x.j.error)||'Gagal menghapus'); return; }
+      toast('🗑️ Akun dan datanya dihapus.');
+      window.data=(window.data||[]).filter(function(r){ return norm(r.email)!==norm(u.email); });
+      try{ localStorage.setItem('sisdatin-data', JSON.stringify(window.data)); }catch(err){}
+      window.renderUsers(); try{ if(typeof load==='function') setTimeout(load, 300); }catch(err){}
+    });
+  }
+}, true);
+
+/* URL selalu sama dengan halaman yang tampil (setelah refresh / pemulihan halaman) */
+var urlT=null;
+function syncUrl(){
+  try{
+    if(window.__popNav || !cu()) return;
+    var ap=$('app'); if(!ap || getComputedStyle(ap).display==='none') return;
+    if(location.pathname.indexOf('/p/')!==0) return;
+    var vis=null; document.querySelectorAll('#app .main-inner > .page').forEach(function(pg){ if(!vis && pg.style.display!=='none') vis=pg.id; });
+    if(vis && location.pathname!=='/p/'+vis) history.replaceState({page:vis},'','/p/'+vis);
+  }catch(e){}
+}
+try{ new MutationObserver(function(){ clearTimeout(urlT); urlT=setTimeout(syncUrl, 120); }).observe($('app'),{attributes:true,subtree:true,attributeFilter:['style']}); }catch(e){}
+
+/* Keterangan di form login */
+function loginNote(){ try{ var ae=document.querySelector('#auth .div-atau'); if(ae && !document.querySelector('#auth .note811')){ var nn=document.createElement('p'); nn.className='note811'; nn.textContent='Perusahaan masuk dengan tombol Google. Email dan password khusus Admin.'; ae.parentNode.insertBefore(nn, ae.nextSibling); } }catch(e){} }
+loginNote();
+
+/* ---------- Mulai ---------- */
+initGoogle();
+setTimeout(verifySession, 400);
 })();
 </script>
 </body></html>

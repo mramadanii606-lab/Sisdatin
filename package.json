@@ -1,1 +1,1 @@
-{"dependencies":{"cors":"^2.8.5","express":"^4.19.2","multer":"^1.4.5-lts.1"},"description":"SISDATIN - Sistem Data dan Informasi Perusahaan - Tanjung Jabung Barat","engines":{"node":">=18"},"main":"server.js","name":"sisdatin","scripts":{"start":"node server.js"},"version":"1.0.0"}
+{"name":"sisdatin","version":"8.11.0","description":"SISDATIN - Sistem Data dan Informasi Perusahaan - Tanjung Jabung Barat","main":"server.js","scripts":{"start":"node server.js"},"engines":{"node":">=18"},"dependencies":{"express":"^4.21.2","google-auth-library":"^10.9.1","multer":"^2.0.2"}}
