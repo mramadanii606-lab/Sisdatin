@@ -1,5 +1,5 @@
 'use strict';
-/* SISDATIN v8.12 — server dengan login & hak akses yang dicek di server.
+/* SISDATIN v8.12.1 — server dengan login & hak akses yang dicek di server.
    Variabel Railway:
      ADMIN_PASSWORD   (wajib, minimal 10 karakter) password admin
      ADMIN_EMAIL      (opsional, default admin@disnaker.go.id)
@@ -504,7 +504,7 @@ app.get('/api/publik/kecamatan', limiter('publik', 120, 60e3), (req, res) => {
 
 /* ---------- Lainnya ---------- */
 app.get('/api/config', (req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json({ googleClientId: GOOGLE_CLIENT_ID }); });
-app.get('/api/health', (req, res) => res.json({ ok: true, app: 'DATA PENERAPAN TATA KELOLA', versi: '8.12' }));
+app.get('/api/health', (req, res) => res.json({ ok: true, app: 'DATA PENERAPAN TATA KELOLA', versi: '8.12.1' }));
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 
 /* ---------- Halaman (index.html tidak di-cache: versi baru langsung tampil) ---------- */
@@ -521,4 +521,4 @@ app.use((err, req, res, next) => {
   if (err instanceof SyntaxError) return res.status(400).json({ error: 'Format data tidak valid' });
   res.status(500).json({ error: 'Terjadi kesalahan di server' });
 });
-app.listen(PORT, () => console.log('SISDATIN v8.12 jalan di port ' + PORT));
+app.listen(PORT, () => console.log('SISDATIN v8.12.1 jalan di port ' + PORT));
