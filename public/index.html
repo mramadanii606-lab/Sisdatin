@@ -2666,4 +2666,297 @@ try{
 }catch(e){}
 })();
 </script>
+
+<style id="style63">
+/* ============ DASHBOARD V63 — KULIT SAJA. Mesin/API/logika TIDAK disentuh. Semua selektor di bawah #app (dashboard), Beranda tidak tersentuh. ============ */
+#app.v63 { background:#F5EFE6; }
+@media (min-width:821px){
+  #app.v63 { gap:18px; padding:18px; }
+  #app.v63 .sidebar { border-radius:24px; height:calc(100vh - 36px); top:18px; box-shadow:0 12px 32px rgba(43,26,26,.22); }
+  #app.v63 .main { border-radius:24px; min-height:calc(100vh - 36px); }
+  #calCard63 { top:18px; }
+}
+@media (min-width:1101px){ #app.v63 { grid-template-columns:268px minmax(0,1fr) 300px; } }
+@media (min-width:821px) and (max-width:1100px){ #app.v63 { grid-template-columns:268px minmax(0,1fr); } #calCard63 { display:none; } }
+@media (max-width:820px){ #calCard63 { display:none; } }
+/* Kartu mengambang: sidebar maroon, konten glass putih, kalender glass putih */
+#app.v63 .sidebar { background:linear-gradient(180deg,#7A1E2B 0%,#5E1620 100%); border:1px solid rgba(255,255,255,.14); color:#fff; }
+#app.v63 .sidebar .small, #app.v63 .side-label { color:rgba(255,255,255,.75); }
+#app.v63 .main { background:rgba(255,255,255,.72); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.85); box-shadow:0 12px 32px rgba(43,26,26,.10); }
+#app.v63 .topbar { background:rgba(255,255,255,.80); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid rgba(122,30,43,.12); border-radius:16px; }
+#app.v63 .panel82, #app.v63 .dcard, #app.v63 .card, #app.v63 .card82, #app.v63 .doc82 { background:rgba(255,255,255,.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.90); border-radius:16px; box-shadow:0 6px 18px rgba(43,26,26,.07); }
+#app.v63 .panel82 h3, #app.v63 .dcard h3, #app.v63 .card h3 { color:#2B1A1A; }
+#app.v63 button { border-radius:12px; }
+#app.v63 .btn82.ok, #app.v63 .btn82 { background:#7A1E2B; color:#fff; border-color:#7A1E2B; }
+#app.v63 .btn82.view { background:#E86A7A; color:#fff; border-color:#E86A7A; }
+#app.v63 .btn82.no { background:#fff; color:#7A1E2B; border:1.5px solid #7A1E2B; }
+#app.v63 .btn82.ghost { background:transparent; color:#2B1A1A; border:1.5px solid rgba(43,26,26,.25); }
+#app.v63 .tbl82 { background:#fff; border-radius:16px; overflow:hidden; }
+#app.v63 .tbl82 th { background:#7A1E2B; color:#fff; }
+#app.v63 .tbl82 td { border-bottom:1px solid #F5EFE6; }
+#app.v63 .bar82 { background:#F5EFE6; border-radius:999px; overflow:hidden; }
+#app.v63 .bar82 > div { background:linear-gradient(90deg,#7A1E2B,#E86A7A); border-radius:999px; transition:width .9s ease; }
+#app.v63 .page input, #app.v63 .page select, #app.v63 .page textarea { border-radius:12px; border:1.5px solid rgba(43,26,26,.18); }
+#app.v63 .page input:focus, #app.v63 .page select:focus, #app.v63 .page textarea:focus { border-color:#E86A7A; outline:none; box-shadow:0 0 0 3px rgba(232,106,122,.18); }
+/* Menu sidebar */
+#app.v63 #sideMenu button { color:#fff; border-radius:12px; display:flex; align-items:center; gap:10px; }
+#app.v63 #sideMenu button:hover, #app.v63 #sideMenu button.active { background:rgba(255,255,255,.16); }
+/* Tombol minimize sidebar */
+#btnMin63 { width:100%; background:rgba(255,255,255,.14); color:#fff; border:0; padding:10px; border-radius:12px; margin-bottom:12px; cursor:pointer; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; }
+#btnMin63:hover { background:rgba(255,255,255,.24); }
+/* Sidebar minimize: hanya ikon, tetap sejajar */
+@media (min-width:821px){
+  #app.v63.v63-mini { grid-template-columns:78px minmax(0,1fr) 300px; }
+  #app.v63.v63-mini .side-txt63, #app.v63.v63-mini .brand-txt63, #app.v63.v63-mini .side-label, #app.v63.v63-mini .help-card, #app.v63.v63-mini #sidePill { display:none !important; }
+  #app.v63.v63-mini #sideMenu button { justify-content:center; padding:12px 0; }
+  #app.v63.v63-mini .sidebar .sidebar-logo { margin:0 auto; }
+  #app.v63.v63-mini #btnMin63 { padding:10px 0; }
+}
+/* Kartu kalender mengambang */
+#calCard63 { background:rgba(255,255,255,.75); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.85); border-radius:24px; padding:16px; height:fit-content; position:sticky; box-shadow:0 12px 32px rgba(43,26,26,.10); color:#2B1A1A; }
+#calCard63 h3 { color:#7A1E2B; margin:0 0 8px; }
+#calCard63 button { background:#7A1E2B; color:#fff; border:0; width:32px; height:32px; border-radius:10px; cursor:pointer; font-size:18px; line-height:1; }
+#calCard63 button:hover { background:#E86A7A; }
+.cal63-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center; }
+.cal63-head { font-weight:700; color:#7A1E2B; font-size:12px; padding:4px 0; }
+.cal63-day { padding:7px 0; border-radius:10px; font-size:13px; }
+.cal63-today { background:#7A1E2B; color:#fff; font-weight:700; }
+.v63badge { display:inline-block; margin-left:6px; background:#E86A7A; color:#fff; border-radius:999px; padding:1px 8px; font-size:10px; font-weight:800; vertical-align:middle; }
+</style>
+
+<script>
+/* ================= DASHBOARD V63 — KULIT SAJA =================
+   Prinsip: TIDAK mengubah API, route, nama field, localStorage, logika status, alur login,
+   atau fungsi render lama. Script ini hanya: (1) menambah kartu kalender, (2) tombol minimize
+   sidebar, (3) mengganti TEKS hitungan "dari 6" menjadi hitungan kelompok "dari 5"
+   (PP/PKB = 1 kelompok) dari data yang sama, (4) menyuntik seksi Perusahaan Terdaftar
+   (membaca window.data yang sama), (5) menganimasikan angka (Count-Up) + bar + ring.
+   TIDAK ada fetch/API baru, TIDAK ada localStorage baru, TIDAK ada perubahan field. */
+(function(){
+'use strict';
+function q63(s, c){ return (c||document).querySelector(s); }
+function qa63(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); }
+var MONTHS63 = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+var DAYS63 = ['Mg','Sn','Sl','Rb','Km','Jm','Sb'];
+function esc63(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function myEmail63(){ try{ if(window.email79){ var e=window.email79(); if(e && e!=='perusahaan') return String(e).trim().toLowerCase(); } }catch(e){} try{ var u=(typeof currentUser!=='undefined')?currentUser:null; if(u&&u.email) return String(u.email).trim().toLowerCase(); }catch(e){} return ''; }
+function myRec63(){ try{ var em=myEmail63(); var arr=window.data||[]; for(var i=0;i<arr.length;i++){ if(arr[i] && String(arr[i].email||'').trim().toLowerCase()===em) return arr[i]; } }catch(e){} return null; }
+function groups63(rec){
+  var docs=(rec&&rec.docs)||[];
+  function has(keys){ for(var i=0;i<docs.length;i++){ if(keys.indexOf(docs[i].key)>=0 && docs[i].file && docs[i].file.originalName) return true; } return false; }
+  function ver(keys){ for(var i=0;i<docs.length;i++){ if(keys.indexOf(docs[i].key)>=0 && docs[i].status==='Terverifikasi') return true; } return false; }
+  var G=[['pp','pkb'],['lks'],['upah'],['bpjs'],['wlkp']]; var up=0, vf=0;
+  for(var g=0;g<G.length;g++){ if(has(G[g])) up++; if(ver(G[g])) vf++; }
+  return {up:up, ver:vf, total:5};
+}
+function statusText63(rec){ try{ if(window.statusOf) return window.statusOf(rec); }catch(e){} return (rec&&rec.status)||'-'; }
+/* ---------- Kalender (tampilan saja) ---------- */
+var calState63 = (function(){ var n=new Date(); return {y:n.getFullYear(), m:n.getMonth()}; })();
+function renderCal63(){
+  var el=q63('#calCard63-body'); if(!el) return;
+  var y=calState63.y, m=calState63.m;
+  var first=new Date(y,m,1); var startDay=first.getDay(); var daysInMonth=new Date(y,m+1,0).getDate();
+  var today=new Date(); var html='';
+  for(var d=0;d<7;d++) html+='<div class="cal63-head">'+DAYS63[d]+'</div>';
+  for(var b=0;b<startDay;b++) html+='<div></div>';
+  for(var day=1;day<=daysInMonth;day++){
+    var isToday=(day===today.getDate() && m===today.getMonth() && y===today.getFullYear());
+    html+='<div class="cal63-day'+(isToday?' cal63-today':'')+'">'+day+'</div>';
+  }
+  el.innerHTML=html;
+  var t=q63('#calCard63-title'); if(t) t.textContent=MONTHS63[m]+' '+y;
+  var td=q63('#calCard63-today'); if(td) td.textContent='Hari ini: '+today.getDate()+' '+MONTHS63[today.getMonth()]+' '+today.getFullYear();
+}
+function buildCal63(){
+  var app=q63('#app'); if(!app || q63('#calCard63')) return;
+  var main=app.querySelector('main'); if(!main) return;
+  var as=document.createElement('aside'); as.id='calCard63';
+  as.innerHTML='<h3>📅 Kalender</h3><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><button type="button" id="calPrev63">‹</button><b id="calCard63-title"></b><button type="button" id="calNext63">›</button></div><div class="cal63-grid" id="calCard63-body"></div><p id="calCard63-today" style="margin-top:10px;color:#7A1E2B;font-weight:700"></p><p style="font-size:12px;color:#6b7280">Kalender tampilan saja — tidak mengubah jadwal apa pun.</p>';
+  app.appendChild(as);
+  var p=document.getElementById('calPrev63'); if(p) p.onclick=function(){ calState63.m--; if(calState63.m<0){ calState63.m=11; calState63.y--; } renderCal63(); };
+  var nx=document.getElementById('calNext63'); if(nx) nx.onclick=function(){ calState63.m++; if(calState63.m>11){ calState63.m=0; calState63.y++; } renderCal63(); };
+  renderCal63();
+}
+/* ---------- Sidebar: bungkus teks menu + tombol minimize « ---------- */
+function wrapSideText63(){
+  var menu=q63('#sideMenu'); if(!menu) return;
+  qa63('#sideMenu button').forEach(function(b){
+    if(b.querySelector('.side-txt63')) return;
+    var nodes=Array.prototype.slice.call(b.childNodes);
+    nodes.forEach(function(n){
+      if(n.nodeType===3 && n.nodeValue.trim()!==''){
+        var sp=document.createElement('span'); sp.className='side-txt63'; sp.textContent=' '+n.nodeValue.trim();
+        b.replaceChild(sp, n);
+      }
+    });
+  });
+  var logo=q63('.sidebar-logo');
+  if(logo && logo.parentElement){
+    var kids=logo.parentElement.children;
+    for(var i=0;i<kids.length;i++){ if(kids[i]!==logo && !kids[i].classList.contains('brand-txt63')) kids[i].classList.add('brand-txt63'); }
+  }
+  var brand=q63('.brand-txt63');
+  if(brand && !brand.querySelector('.v63badge')){
+    var bd=document.createElement('span'); bd.className='v63badge'; bd.textContent='V63';
+    brand.appendChild(bd);
+  }
+}
+function buildMinBtn63(){
+  var sb=q63('#app .sidebar'); if(!sb || q63('#btnMin63')) return;
+  var btn=document.createElement('button'); btn.type='button'; btn.id='btnMin63'; btn.title='Minimize / tampilkan sidebar';
+  btn.innerHTML='<span class="min-ico63">«</span><span class="side-txt63"> Sembunyikan</span>';
+  btn.onclick=function(){ var app=q63('#app'); if(!app) return; var mini=app.classList.toggle('v63-mini'); var ic=btn.querySelector('.min-ico63'); if(ic) ic.textContent=mini?'»':'«'; };
+  sb.insertBefore(btn, sb.firstChild);
+}
+/* ---------- Tombol menu admin: Perusahaan Terdaftar (hanya di menuAdmin) ---------- */
+function buildPerusahaanBtn63(){
+  var ma=q63('#menuAdmin'); if(!ma || q63('#btnPerusahaan63')) return;
+  var b=document.createElement('button'); b.type='button'; b.id='btnPerusahaan63'; b.setAttribute('data-page','dashAdmin');
+  b.innerHTML='<span class="ico">🏢</span> <span class="side-txt63">Perusahaan Terdaftar</span>';
+  b.onclick=function(){ try{ showPage('dashAdmin'); }catch(e){} setTimeout(function(){ var s=document.getElementById('perusahaanTerdaftar63'); if(s) s.scrollIntoView({behavior:'smooth', block:'start'}); }, 350); };
+  ma.appendChild(b);
+}
+/* ---------- Hitungan X/5: ganti teks "dari 6" -> kelompok (PP/PKB = 1) ---------- */
+function replaceTotals63(container, rec){
+  if(!container) return;
+  var walker=document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null, false);
+  var nodes=[]; var n; while((n=walker.nextNode())) nodes.push(n);
+  nodes.forEach(function(tn){
+    var s=tn.nodeValue; if(!s) return;
+    if(s.indexOf('6 dokumen')<0 && s.indexOf('dari 6')<0) return;
+    var orig=s;
+    s=s.replace(/6 dari 6 dokumen terverifikasi/g, '5 dari 5 dokumen terverifikasi');
+    if(rec){
+      var g=groups63(rec);
+      s=s.replace(/\d+\s*dari 6 dokumen terverifikasi/g, g.ver+' dari 5 dokumen terverifikasi');
+      s=s.replace(/\d+\s*dari 6 dokumen terupload/g, g.up+' dari 5 dokumen terupload');
+    }
+    s=s.replace(/6 dokumen terverifikasi/g, '5 dokumen terverifikasi');
+    if(s!==orig) tn.nodeValue=s;
+  });
+}
+/* ---------- Animasi: Count-Up angka + bar + ring ---------- */
+function animateBar63(div, pct){
+  if(!div) return;
+  if(div.getAttribute('data-bar63')===String(pct)) return;
+  div.setAttribute('data-bar63', String(pct));
+  div.style.width='0%';
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ div.style.width=pct+'%'; }); });
+}
+function animateRing63(ring, pct){
+  if(!ring) return;
+  if(ring.getAttribute('data-ring63')===String(pct)) return;
+  ring.setAttribute('data-ring63', String(pct));
+  var cur=0; var stepFn=function(){ cur+=Math.max(1, Math.round(pct/24)); if(cur>=pct) cur=pct; ring.style.background='conic-gradient(#7A1E2B 0%, #E86A7A '+cur+'%, rgba(43,26,26,.08) '+cur+'%)'; if(cur<pct) requestAnimationFrame(stepFn); };
+  requestAnimationFrame(stepFn);
+}
+function animateNum63(el){
+  if(!el || el.getAttribute('data-count63')) return;
+  if(!el.offsetParent) return;
+  var txt=(el.textContent||'').trim();
+  var isPct=txt.indexOf('%')>=0;
+  var target=parseInt(txt.replace(/[^0-9]/g,''),10);
+  if(isNaN(target)) return;
+  el.setAttribute('data-count63','1');
+  var start=null;
+  var stepFn=function(ts){ if(!start) start=ts; var p=Math.min(1,(ts-start)/800); var eased=1-Math.pow(1-p,3); el.textContent=Math.round(target*eased)+(isPct?'%':''); if(p<1) requestAnimationFrame(stepFn); };
+  requestAnimationFrame(stepFn);
+}
+function countUp63(){
+  var root=q63('#app'); if(!root) return;
+  qa63('#dashAdmin .num82, #dashPerusahaan .num82, #kTotal, #myPct', root).forEach(animateNum63);
+}
+/* ---------- Dashboard Perusahaan: ring + gabung bar PP/PKB ---------- */
+function companyDash63(){
+  var dash=q63('#dashPerusahaan'); if(!dash) return;
+  var rec=myRec63(); if(!rec) return;
+  var g=groups63(rec);
+  replaceTotals63(dash, rec);
+  qa63('.ring82', dash).forEach(function(ring){
+    var pct=Math.round(g.ver/5*100);
+    animateRing63(ring, pct);
+    var b=ring.querySelector('b'); if(b) b.textContent=pct+'%';
+  });
+  var rows=qa63('.bar-row', dash);
+  var ppRow=null, pkbRow=null;
+  rows.forEach(function(r){ var t=r.textContent||''; if(t.indexOf('Peraturan Perusahaan')>=0) ppRow=r; if(t.indexOf('Perjanjian Kerja Bersama')>=0) pkbRow=r; });
+  if(ppRow && pkbRow && !ppRow.getAttribute('data-merged63')){
+    ppRow.setAttribute('data-merged63','1'); pkbRow.style.display='none';
+    var docs=rec.docs||[];
+    var hasDoc=function(k){ for(var i=0;i<docs.length;i++){ if(docs[i].key===k && docs[i].file && docs[i].file.originalName) return docs[i]; } return null; };
+    var pp=hasDoc('pp'), pkb=hasDoc('pkb');
+    var up=!!(pp||pkb); var ver=!!((pp&&pp.status==='Terverifikasi')||(pkb&&pkb.status==='Terverifikasi'));
+    var top=ppRow.querySelector('.bar-top span'); if(top) top.textContent='PP / PKB (salah satu cukup)';
+    var btag=ppRow.querySelector('.bar-top b'); if(btag) btag.textContent=ver?'✅ Terverifikasi':(up?'✅ Terupload':'Belum Diupload');
+    var bar=ppRow.querySelector('.bar82 > div'); if(bar) animateBar63(bar, up?100:0);
+  }
+}
+/* ---------- Dashboard Admin: kartu perusahaan + seksi Perusahaan Terdaftar ---------- */
+function adminCards63(){
+  var dash=q63('#dashAdmin'); if(!dash) return;
+  qa63('small', dash).forEach(function(sm){
+    var t=(sm.textContent||'');
+    if(t.indexOf('dari 6 dokumen terverifikasi')<0) return;
+    if(t.trim().indexOf('6 dari 6')===0) return;
+    var par=sm.parentElement; if(par && par.textContent.indexOf('Perusahaan Layak')>=0) return;
+    var card=sm; var email='';
+    for(var i=0;i<6 && card;i++){
+      card=card.parentElement; if(!card) break;
+      var mm=card.textContent.match(/[\w.+-]+@[\w-]+\.[\w.]+/);
+      if(mm){ email=mm[0]; break; }
+    }
+    if(!email) return;
+    var rec=null; var arr=window.data||[];
+    for(var j=0;j<arr.length;j++){ if(arr[j] && String(arr[j].email||'').trim().toLowerCase()===email.toLowerCase()){ rec=arr[j]; break; } }
+    if(!rec) return;
+    var g=groups63(rec);
+    sm.textContent=g.ver+' dari 5 dokumen terverifikasi';
+    var bar=card.querySelector('.bar82 > div'); if(bar) animateBar63(bar, Math.round(g.ver/5*100));
+  });
+}
+function perusahaanSection63(){
+  var dash=q63('#dashAdmin'); if(!dash) return;
+  var arr=(window.data||[]).filter(function(r){ return r && r.email && String(r.email).trim().toLowerCase()!=='admin@disnaker.go.id'; });
+  arr.sort(function(a,b){ return String(a.nama||a.email||'').localeCompare(String(b.nama||b.email||'')); });
+  var sig=arr.map(function(r){ var g=groups63(r); return r.email+'|'+g.up+'|'+g.ver; }).join(';');
+  var sec=document.getElementById('perusahaanTerdaftar63');
+  if(sec && sec.getAttribute('data-sig63')===sig) return;
+  if(!sec){ sec=document.createElement('div'); sec.id='perusahaanTerdaftar63'; sec.className='panel82'; dash.appendChild(sec); }
+  sec.setAttribute('data-sig63', sig);
+  var rows=arr.map(function(r){
+    var g=groups63(r); var pct=Math.round(g.ver/5*100);
+    var legacy=(String(r.email).trim().toLowerCase()==='legacy@perusahaan.local' || (r.nama||'')==='perusahaan');
+    return '<tr><td><b>'+esc63(r.nama||r.email)+'</b>'+(legacy?' <span style="color:#dc2626;font-size:11px">⚠️ Kepemilikan tidak jelas</span>':'')+'<br><small>'+esc63(r.email)+(r.kecamatan?' • '+esc63(r.kecamatan):'')+'</small></td><td>'+g.ver+' dari 5 dokumen terverifikasi<br><small>'+g.up+' dari 5 terupload</small><div class="bar82"><div style="width:'+pct+'%"></div></div></td><td>'+esc63(statusText63(r))+'</td><td><button class="btn82 view" onclick="try{window.q82(\''+esc63(r.email)+'\')}catch(e){} try{showPage(\'verif\')}catch(e){}">Cek Dokumen →</button></td></tr>';
+  }).join('');
+  sec.innerHTML='<h3>🏢 Perusahaan Terdaftar</h3><p class="sub82">Semua perusahaan yang sudah mendaftar. Klik <b>Cek Dokumen</b> untuk melihat antrean verifikasinya.</p>'+
+    (arr.length? '<table class="tbl82"><thead><tr><th>Perusahaan</th><th>Progress</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+rows+'</tbody></table>' : '<p>Belum ada perusahaan terdaftar.</p>');
+}
+/* ---------- Orkestrasi pasca-render ---------- */
+var postTimer63=null;
+function postProcess63(){
+  try{
+    var dashA=q63('#dashAdmin'); if(dashA && dashA.offsetParent!==null){ adminCards63(); perusahaanSection63(); replaceTotals63(dashA, null); }
+    var dashP=q63('#dashPerusahaan'); if(dashP && dashP.offsetParent!==null){ companyDash63(); }
+    var st=q63('#status'); if(st && st.offsetParent!==null){ var rec=myRec63(); if(rec) replaceTotals63(st, rec); }
+    countUp63();
+  }catch(e){}
+}
+function schedulePost63(){ if(postTimer63) clearTimeout(postTimer63); postTimer63=setTimeout(postProcess63, 150); }
+function init63(){
+  try{
+    var app=q63('#app'); if(app) app.classList.add('v63');
+    wrapSideText63(); buildMinBtn63(); buildPerusahaanBtn63(); buildCal63();
+    if(window.showPage && !window.__sp63wrapped){
+      window.__sp63wrapped=true;
+      var _sp=window.showPage;
+      window.showPage=function(id){ var r=_sp.apply(this, arguments); if(id==='dashAdmin'||id==='dashPerusahaan'||id==='status') setTimeout(postProcess63, 200); return r; };
+    }
+    var obs=new MutationObserver(function(){ schedulePost63(); });
+    if(app) obs.observe(app, {childList:true, subtree:true});
+    setTimeout(postProcess63, 500);
+  }catch(e){}
+}
+if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init63); } else { init63(); }
+})();
+</script>
 </body></html>
