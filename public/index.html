@@ -758,7 +758,7 @@ document.addEventListener("click", function(e){ var m=document.getElementById("p
       </div>
       <div class="lv-hbtn" style="justify-content:flex-start;margin-top:20px"><a class="lv-btn1" data-login href="/login">MULAI SEKARANG →</a></div>
     </div>
-    <div class="lv13bk"><div class="lv13book closed" id="lv13Book"><div class="lv13bkIn" id="lv13BkIn"></div></div></div>
+    <div class="lv13bk"><div class="lv13book closed" id="lv13Book"><div class="lv13bkIn" id="lv13BkIn"></div></div><div class="lv13dl"><a class="lv-btn1" href="/unduh/Buku-Panduan-Sisdatin-Perusahaan.pdf?v=8125" download="Buku-Panduan-Sisdatin-Perusahaan.pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:8px"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>UNDUH BUKU PANDUAN (PDF)</a><small>25 halaman • 3,4 MB</small></div></div>
   </div>
 </section>
 
@@ -793,7 +793,7 @@ document.addEventListener("click", function(e){ var m=document.getElementById("p
 <button class="sound-toggle" type="button" id="soundToggle" onclick="toggleSound();return false;" title="Suara klik">🔊 Suara: Hidup</button><div class="login-right"><div style="width:100%;max-width:480px"><div class="glass-card" style="position:relative"><div class="login-brand-mini"><img src="/logo_D_A.png" alt="Logo"> DINAS TENAGA KERJA • TANJAB BARAT</div><div class="glass-avatar">👤</div><h2 id="authTitle" class="auth-title">Selamat Datang</h2><p class="small auth-sub" id="authSub">Silakan masuk untuk mengakses<br>dashboard Anda.</p>
 <div id="registerBox" style="display:none"><div class="field"><span class="f-ico">🏢</span><input id="regNama" placeholder="Nama perusahaan" value="" autocomplete="off"></div><div class="field"><span class="f-ico">✉️</span><input id="regEmail" placeholder="Email" value="" autocomplete="off"></div><div class="field"><span class="f-ico">🔒</span><input id="regPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass');return false;">👁️</button></div><div class="field"><span class="f-ico">🔒</span><input id="regPass2" type="password" placeholder="Ulangi password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass2');return false;">👁️</button></div><p class="small">Pendaftaran hanya untuk Perusahaan. Akun Admin dibuat otomatis oleh sistem.</p><button class="btn-masuk" type="button" onclick="doRegister()">Daftar <span class="arr">→</span></button><p class="glass-foot">Sudah punya akun? <a href="#" onclick="showLogin();return false">Masuk</a></p></div>
 <div id="loginBox"><div><button class="google-btn" type="button" onclick="loginGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.4 0 10.2-2.1 13.7-5.4l-6.3-5.3C29.4 34.8 26.9 36 24 36c-5.1 0-9.4-3.3-10.9-8l-6.5 5C9.9 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.4 4.3-4.8 5.3l6.3 5.3C40.2 35.4 44 30.4 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Continue with Google</button></div><div class="div-atau">atau</div><div class="field"><span class="f-ico">✉️</span><input id="loginEmail" placeholder="Email" value="" autocomplete="off"><span class="f-search">🔍</span></div><div class="field"><span class="f-ico">🔒</span><input id="loginPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('loginPass');return false;" title="Lihat / sembunyikan password">👁️</button></div><div class="row-remember"><label><input type="checkbox" id="rememberMe" checked> Ingat saya</label><a href="#" onclick="forgotPass();return false">Lupa password?</a></div><button class="btn-masuk" id="btnMasuk" type="button" onclick="doLogin();return false;">Masuk <span class="arr">→</span></button><p class="glass-foot">Belum memiliki akun? <a href="#" onclick="showRegister();return false">Hubungi Admin</a></p></div>
-<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 8.12.4</p></div><button class="lp-back" type="button" id="btnBackLanding" onclick="goLanding();return false;">← Kembali ke Beranda</button><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
+<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 8.12.5</p></div><button class="lp-back" type="button" id="btnBackLanding" onclick="goLanding();return false;">← Kembali ke Beranda</button><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
 <div id="sidebarOverlay" onclick="closeSidebarMobile();return false;"></div><div id="app"
 
  class="app" style="display:none"><aside class="sidebar"><div style="display:flex;gap:10px;align-items:center;padding:18px 18px 10px"><div class="sidebar-logo"><img src="/logo_D_A.png" alt="Logo"></div><div><b>DATA PENERAPAN</b><br><span class="small" style="color:#cbd5e1">Tata Kelola Kerja Yang Layak</span></div></div><p class="small" style="color:#94a3b8;padding:0 18px">Dinas Tenaga Kerja - Kabupaten Tanjung Jabung Barat</p><div class="side-menu" id="sideMenu"><div id="sidePill" style="opacity:0"></div><div class="side-label">MENU UTAMA</div><div id="menuAdmin" style="display:none"><button data-page="dashAdmin" data-keywords="dashboard admin beranda" onclick="showPage('dashAdmin')"><span class="ico">⊞</span> Dashboard</button><button data-page="users" data-keywords="pengguna terdaftar perusahaan akun" onclick="showPage('users')"><span class="ico">👥</span> Pengguna Terdaftar</button><button data-page="rekap" data-keywords="rekap otomatis laporan excel" onclick="showPage('rekap')"><span class="ico">📊</span> Rekap Otomatis</button><button data-page="verif" data-keywords="verifikasi dokumen cek" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi Dokumen</button></div><div id="menuPerusahaan" style="display:none"><button data-page="dashPerusahaan" data-keywords="dashboard saya beranda" onclick="showPage('dashPerusahaan')"><span class="ico">⊞</span> Dashboard</button><button data-page="form" data-keywords="form upload dokumen profil perusahaan pp pkb lks" onclick="showPage('form')"><span class="ico">🏢</span> Profil Perusahaan</button><button data-page="form" data-keywords="dokumen upload pp pkb lks skala upah bpjs" onclick="showPage('form')"><span class="ico">📄</span> Dokumen</button><button data-page="verif" data-keywords="verifikasi status" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi</button><button data-page="status" data-keywords="status saya layak progress" onclick="showPage('status')"><span class="ico">📊</span> Status Saya</button></div></div><div class="help-card"><h4>Butuh Bantuan?</h4><p>Tim kami siap membantu Anda setiap hari kerja.</p><button class="btn-help" type="button" onclick="contactHelp()">Hubungi Kami →</button></div><p class="help-foot">Senin - Jumat<br>08.00 - 17.00 WIB<br>Disnaker Kabupaten Tanjung Jabung Barat</p></aside>
@@ -4699,5 +4699,181 @@ render();
 if(!RM && 'IntersectionObserver' in window){ var bio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ setInterval(tick,2400); bio.disconnect(); } }); },{threshold:.3}); bio.observe($('lv13Book')); }
 })();
 
+</script>
+<style id="style8125lp">#landing .lv13dl{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:26px;position:relative;z-index:3}#landing .lv13dl .lv-btn1{min-height:48px;padding:0 24px;font-size:13px}#landing .lv13dl small{font-size:12px;color:var(--mute,#6b5a80);opacity:.85}html[data-theme="dark"] #landing .lv13dl small{color:#cbbde0}</style><style id="style8125">
+/* ===== v8.12.5 — Penampil berkas Admin (lihat file setiap perusahaan tanpa keluar halaman) ===== */
+.fv8125{position:fixed;inset:0;z-index:10000;background:rgba(28,16,48,.55);display:flex;align-items:center;justify-content:center;padding:18px;font-family:inherit}
+.fv8125 .fvb{background:#fff;color:#1c1030;width:min(1180px,100%);height:min(860px,100%);border-radius:26px;display:grid;grid-template-columns:280px 1fr;overflow:hidden;box-shadow:0 30px 80px rgba(28,16,48,.35) !important}
+.fv8125 .fvs{background:linear-gradient(180deg,#5b2a86,#3f1d63);color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.fv8125 .fvs .k{font-size:10px;letter-spacing:.16em;font-weight:800;opacity:.7;text-transform:uppercase}
+.fv8125 .fvs select{width:100%;border:0;border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;font-weight:700;color:#3f1d63;background:#fff}
+.fv8125 .fvs .co{font-size:12px;opacity:.85;line-height:1.4}
+.fv8125 .fvl{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.fv8125 .fvl button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:700;line-height:1.3}
+.fv8125 .fvl button:hover{background:rgba(255,255,255,.16)}
+.fv8125 .fvl button.on{background:#fff;color:#3f1d63}
+.fv8125 .fvl button[disabled]{opacity:.45;cursor:default}
+.fv8125 .fvl small{font-size:11px;font-weight:600;opacity:.8}
+.fv8125 .pl{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:#f1edf7;color:#7a6a8f;width:max-content}
+.fv8125 .pl.ok{background:#dcf5e5;color:#176b3a}.fv8125 .pl.w{background:#fff3cd;color:#8a5a00}.fv8125 .pl.bad{background:#fde2e2;color:#a12a2a}
+.fv8125 .fvm{display:flex;flex-direction:column;min-width:0;min-height:0}
+.fv8125 .fvh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid #eee4f8}
+.fv8125 .fvh h3{margin:0;font-size:18px;line-height:1.25}
+.fv8125 .fvh p{margin:4px 0 0;font-size:12px;color:#6b5a80;word-break:break-all}
+.fv8125 .fvx{all:unset;cursor:pointer;width:38px;height:38px;border-radius:12px;background:#f3ecfb;color:#3f1d63;display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 auto}
+.fv8125 .fvt{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px;border-bottom:1px solid #eee4f8;align-items:center}
+.fv8125 .fvt a,.fv8125 .fvt button{all:unset;cursor:pointer;padding:8px 14px;border-radius:12px;font-size:13px;font-weight:700;background:#f3ecfb;color:#3f1d63}
+.fv8125 .fvt .ok{background:#1f9d55;color:#fff}.fv8125 .fvt .no{background:#e04848;color:#fff}
+.fv8125 .fvt .nav{margin-left:auto;display:flex;gap:6px}
+.fv8125 .fvp{flex:1;min-height:0;background:#f6f1fc;overflow:auto;position:relative}
+.fv8125 .fvp iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.fv8125 .fvp .img{min-height:100%;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.fv8125 .fvp .img img{max-width:100%;max-height:calc(100vh - 260px);border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(58,26,92,.15) !important}
+.fv8125 .fvp .page{background:#fff;max-width:820px;margin:18px auto;padding:36px 44px;border-radius:14px;box-shadow:0 8px 24px rgba(58,26,92,.12) !important;font-size:14px;line-height:1.6;color:#1c1030}
+.fv8125 .fvp .page img{max-width:100%}
+.fv8125 .fvp .sheet{margin:16px;background:#fff;border-radius:14px;padding:12px;overflow:auto;box-shadow:0 8px 24px rgba(58,26,92,.1) !important}
+.fv8125 .fvp .sheet h4{margin:4px 4px 10px;font-size:13px;color:#5b2a86}
+.fv8125 .fvp .sheet table{border-collapse:collapse;font-size:12px}
+.fv8125 .fvp .sheet td,.fv8125 .fvp .sheet th{border:1px solid #e3d6f5;padding:4px 8px;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
+.fv8125 .fvp .msg{max-width:440px;margin:60px auto;text-align:center;padding:26px;background:#fff;border-radius:18px;font-size:14px;color:#4a3a60}
+.fv8125 .fvp .msg b{display:block;font-size:16px;color:#1c1030;margin-bottom:6px}
+.fv8125 .fvp .msg a{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:12px;background:#5b2a86;color:#fff;font-weight:700;text-decoration:none}
+.fv8125 .fvp .note{position:sticky;top:0;z-index:1;background:#fff8e1;color:#7a5200;font-size:12px;padding:6px 14px}
+.fv8125 .fva{font-size:12px;background:#fde2e2;color:#a12a2a;padding:8px 18px}
+.btn-fv8125{background:#5b2a86 !important;color:#fff !important}
+html[data-theme="dark"] .fv8125 .fvb{background:#1f1430;color:#f3ecff}
+html[data-theme="dark"] .fv8125 .fvh,html[data-theme="dark"] .fv8125 .fvt{border-color:#3b2958}
+html[data-theme="dark"] .fv8125 .fvh p{color:#cbbde0}
+html[data-theme="dark"] .fv8125 .fvt a,html[data-theme="dark"] .fv8125 .fvt button:not(.ok):not(.no),html[data-theme="dark"] .fv8125 .fvx{background:#2c1d44;color:#f3ecff}
+html[data-theme="dark"] .fv8125 .fvp{background:#140c20}
+@media(max-width:820px){
+ .fv8125{padding:0}
+ .fv8125 .fvb{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:100%;border-radius:0}
+ .fv8125 .fvs{padding:12px;gap:8px}
+ .fv8125 .fvl{flex-direction:row;overflow-x:auto;padding-bottom:2px}
+ .fv8125 .fvl button{flex:0 0 auto;max-width:170px}
+ .fv8125 .fvs .co{display:none}
+ .fv8125 .fvp .page{padding:20px;margin:10px}
+ .fv8125 .fvt .nav{margin-left:0}
+}
+</style>
+<script id="layer8125">
+(function(){
+'use strict';
+var DK=['pp','pkb','lks','upah','bpjs','wlkp'];
+var DN={pp:'Peraturan Perusahaan (PP)',pkb:'Perjanjian Kerja Bersama (PKB)',lks:'LKS Bipartit',upah:'Struktur Skala Upah',bpjs:'BPJS',wlkp:'Wajib Lapor Ketenagakerjaan (WLKP)'};
+var CDN={mammoth:'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',xlsx:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'};
+function ne(e){ return String(e||'').trim().toLowerCase(); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function adm(){ try{ return !!(window.currentUser && window.currentUser.peran==='admin'); }catch(e){ return false; } }
+function recs(){ return (Array.isArray(window.data)?window.data:[]).filter(function(r){ return r && r.email; }); }
+function rec(em){ return recs().find(function(r){ return ne(r.email)===ne(em); })||null; }
+function urlOf(d){ var u=d&&d.file&&d.file.url||''; return u.indexOf('/uploads/')===0?u:''; }
+function ext(d){ var n=String((d&&d.file&&(d.file.serverFile||d.file.originalName))||urlOf(d)).toLowerCase(); var m=n.match(/\.([a-z0-9]+)$/); return m?m[1]:''; }
+function nama(r){ return (r && (r.nama||r.namaPerusahaan)) || (r && r.email) || 'Perusahaan'; }
+function pl(st){ if(!st) return '<span class="pl">Belum diunggah</span>'; if(st==='Terverifikasi') return '<span class="pl ok">Terverifikasi</span>'; if(st==='Ditolak'||st==='Perlu Perbaikan') return '<span class="pl bad">Perlu Perbaikan</span>'; return '<span class="pl w">Menunggu</span>'; }
+function load(src){ return new Promise(function(res,rej){ var s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+function clean(html){ // buang script & atribut berbahaya dari hasil konversi Word/Excel
+  var t=document.createElement('template'); t.innerHTML=html;
+  t.content.querySelectorAll('script,iframe,object,embed,link,meta,style,form').forEach(function(n){ n.remove(); });
+  t.content.querySelectorAll('*').forEach(function(n){ [].slice.call(n.attributes).forEach(function(a){ var v=String(a.value||''); if(/^on/i.test(a.name) || /^\s*javascript:/i.test(v) || (a.name==='src' && !/^data:image\//i.test(v))) n.removeAttribute(a.name); }); });
+  return t.innerHTML;
+}
+var st={em:'',key:''}, el=null, token=0;
+function companiesWithFiles(){ return recs().filter(function(r){ return (r.docs||[]).some(function(d){ return d && urlOf(d); }); }).sort(function(a,b){ return nama(a).localeCompare(nama(b)); }); }
+function docsOf(r){ return DK.map(function(k){ return (r&&r.docs||[]).find(function(d){ return d&&d.key===k; })||null; }); }
+function firstKey(r){ var d=(r&&r.docs||[]).find(function(x){ return x && urlOf(x); }); return d?d.key:''; }
+
+window.lihatBerkas8125=function(em,key){
+  if(!adm()) return;
+  var r=rec(em); if(!r) return;
+  st.em=ne(em); st.key=key||firstKey(r);
+  if(!el){ el=document.createElement('div'); el.className='fv8125'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Lihat berkas');
+    el.addEventListener('click',function(e){ if(e.target===el) close(); });
+    document.body.appendChild(el); document.addEventListener('keydown',onKey); }
+  draw();
+};
+function close(){ if(el){ el.remove(); el=null; } document.removeEventListener('keydown',onKey); token++; }
+function onKey(e){ if(e.key==='Escape') close(); if(e.key==='ArrowDown'||e.key==='ArrowRight'){ if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; step(1); } if(e.key==='ArrowUp'||e.key==='ArrowLeft'){ if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; step(-1); } }
+function step(n){ var r=rec(st.em); var ks=docsOf(r).filter(function(d){ return d&&urlOf(d); }).map(function(d){ return d.key; }); var i=ks.indexOf(st.key); if(i<0||!ks.length) return; st.key=ks[(i+n+ks.length)%ks.length]; draw(); }
+function draw(){
+  if(!el) return;
+  var r=rec(st.em); if(!r){ close(); return; }
+  var all=companiesWithFiles(); if(!all.some(function(x){ return ne(x.email)===st.em; })) all.unshift(r);
+  var d=(r.docs||[]).find(function(x){ return x&&x.key===st.key; })||null;
+  var list=docsOf(r).map(function(x,i){ var k=DK[i], has=x&&urlOf(x);
+    return '<button type="button" data-k="'+k+'" class="'+(k===st.key?'on':'')+'"'+(has?'':' disabled')+'>'+esc(DN[k])+'<small>'+(x&&x.file?esc(x.file.originalName||''):'Belum diunggah')+'</small>'+pl(x&&x.status)+'</button>'; }).join('');
+  var u=urlOf(d), fn=(d&&d.file&&d.file.originalName)||'';
+  var bad=d&&(d.status==='Ditolak'||d.status==='Perlu Perbaikan');
+  el.innerHTML='<div class="fvb"><aside class="fvs"><div class="k">Berkas perusahaan</div>'
+    +'<select aria-label="Pilih perusahaan">'+all.map(function(x){ return '<option value="'+esc(ne(x.email))+'"'+(ne(x.email)===st.em?' selected':'')+'>'+esc(nama(x))+'</option>'; }).join('')+'</select>'
+    +'<div class="co">'+esc(r.email)+(r.kecamatan?'<br>Kec. '+esc(r.kecamatan):'')+(r.bidang?' • '+esc(r.bidang):'')+'</div>'
+    +'<div class="fvl">'+list+'</div></aside>'
+    +'<section class="fvm"><div class="fvh"><div><h3>'+esc(d?DN[d.key]:'Pilih dokumen')+'</h3><p>'+esc(nama(r))+(fn?' • '+esc(fn):'')+(d&&d.nomor?' • No. '+esc(d.nomor):'')+(d&&d.tanggal?' • '+esc(d.tanggal):'')+'</p></div><button type="button" class="fvx" aria-label="Tutup">×</button></div>'
+    +(bad&&d.alasan?'<div class="fva">Catatan penolakan: '+esc(d.alasan)+'</div>':'')
+    +'<div class="fvt">'+(u?'<a href="'+esc(u)+'" download>⬇️ Unduh</a><a href="'+esc(u)+'" target="_blank" rel="noopener">↗ Tab baru</a>':'')
+    +(d?'<button type="button" class="ok" data-v="Terverifikasi">✅ Terima</button><button type="button" class="no" data-v="Ditolak">❌ Tolak</button>':'')
+    +'<span class="nav"><button type="button" data-s="-1" title="Dokumen sebelumnya">‹ Sebelumnya</button><button type="button" data-s="1" title="Dokumen berikutnya">Berikutnya ›</button></span></div>'
+    +'<div class="fvp" id="fvp8125"></div></section></div>';
+  el.querySelector('.fvx').onclick=close;
+  el.querySelector('select').onchange=function(){ st.em=this.value; st.key=firstKey(rec(st.em)); draw(); };
+  el.querySelectorAll('.fvl button[data-k]').forEach(function(b){ b.onclick=function(){ st.key=b.getAttribute('data-k'); draw(); }; });
+  el.querySelectorAll('[data-s]').forEach(function(b){ b.onclick=function(){ step(+b.getAttribute('data-s')); }; });
+  el.querySelectorAll('[data-v]').forEach(function(b){ b.onclick=function(){ var v=b.getAttribute('data-v'); try{ window.verif82(st.em, st.key, v); }catch(e){} setTimeout(function(){ try{ var m=document.getElementById('modal82'); if(m) m.classList.remove('open'); }catch(e){} draw(); }, 400); }; });
+  try{ var on=el.querySelector('.fvl button.on'); if(on) on.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){}
+  preview(d);
+}
+function msg(t,x,u){ return '<div class="msg"><b>'+esc(t)+'</b>'+esc(x)+(u?'<br><a href="'+esc(u)+'" download>⬇️ Unduh file</a>':'')+'</div>'; }
+function preview(d){
+  var box=document.getElementById('fvp8125'); if(!box) return;
+  var my=++token, u=urlOf(d), e=ext(d);
+  if(!d){ box.innerHTML=msg('Belum ada berkas','Perusahaan ini belum mengunggah file.'); return; }
+  if(!u){ box.innerHTML=msg('File asli tidak ada di server','Dokumen ini dicatat tanpa file (data lama). Minta perusahaan mengunggah ulang.'); return; }
+  if(e==='pdf'){ box.innerHTML='<iframe title="Pratinjau PDF" src="'+esc(u)+'#view=FitH"></iframe>'; return; }
+  if(/^(jpg|jpeg|png)$/.test(e)){ box.innerHTML='<div class="img"><img alt="'+esc(DN[d.key])+'" src="'+esc(u)+'"></div>'; return; }
+  if(e==='doc'){ box.innerHTML=msg('Format Word lama (.doc)','Format ini tidak bisa ditampilkan di browser. Unduh lalu buka dengan Word.',u); return; }
+  box.innerHTML=msg('Memuat pratinjau…','Mohon tunggu sebentar.');
+  var lib=(e==='docx')?'mammoth':'xlsx';
+  var ready=(lib==='mammoth'?window.mammoth:window.XLSX)?Promise.resolve():load(CDN[lib]);
+  Promise.all([ready, fetch(u,{credentials:'same-origin',cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.arrayBuffer(); })])
+  .then(function(x){
+    var ab=x[1];
+    if(e==='docx'){ return window.mammoth.convertToHtml({arrayBuffer:ab}).then(function(o){ return '<div class="note">Pratinjau Word — tata letak bisa sedikit berbeda dari aslinya. Unduh untuk versi lengkap.</div><div class="page">'+(clean(o.value)||'<p>(Dokumen kosong)</p>')+'</div>'; }); }
+    var wb=window.XLSX.read(ab,{type:'array'});
+    return '<div class="note">Pratinjau Excel — rumus dan format tidak ditampilkan. Unduh untuk versi lengkap.</div>'+wb.SheetNames.slice(0,8).map(function(n){ var h=window.XLSX.utils.sheet_to_html(wb.Sheets[n],{header:'',footer:''}); return '<div class="sheet"><h4>'+esc(n)+'</h4>'+clean(h)+'</div>'; }).join('');
+  })
+  .then(function(h){ if(my===token && document.getElementById('fvp8125')) box.innerHTML=h; })
+  .catch(function(err){ if(my!==token) return; var nf=/HTTP 404/.test(String(err&&err.message)); box.innerHTML=nf?msg('File tidak ditemukan','File ini sudah tidak ada di server. Minta perusahaan mengunggah ulang.'):msg('Pratinjau tidak tersedia','Pratinjau tidak bisa dimuat (koneksi atau format file). File tetap bisa diunduh.',u); });
+}
+
+/* Semua link file /uploads/ di halaman Admin dibuka di penampil (bukan tab baru) */
+function findDoc(href){ var fn=String(href||'').split('/uploads/')[1]||''; fn=decodeURIComponent(fn.split(/[?#]/)[0]); if(!fn) return null;
+  var hit=null; recs().forEach(function(r){ (r.docs||[]).forEach(function(d){ if(!hit && d && urlOf(d) && urlOf(d).split('/uploads/')[1]===fn) hit={em:r.email,key:d.key}; }); }); return hit; }
+document.addEventListener('click',function(e){
+  if(!adm()) return;
+  var a=e.target&&e.target.closest&&e.target.closest('a[href*="/uploads/"]'); if(!a || a.hasAttribute('download') || (el && el.contains(a))) return;
+  var h=findDoc(a.getAttribute('href')); if(!h) return;
+  e.preventDefault(); e.stopPropagation();
+  try{ var m=document.getElementById('modal82'); if(m) m.classList.remove('open'); }catch(x){}
+  window.lihatBerkas8125(h.em,h.key);
+}, true);
+
+/* Tombol "📂 Berkas" per perusahaan di Pengguna Terdaftar + label tombol File di Verifikasi */
+function tick(){
+  if(!adm()) return;
+  try{
+    document.querySelectorAll('#usersBody tr').forEach(function(tr){
+      if(tr.querySelector('.btn-fv8125')) return;
+      var em=ne((tr.children[1]||{}).textContent); var r=rec(em); if(!r || !firstKey(r)) return;
+      var td=tr.lastElementChild; if(!td) return;
+      var b=document.createElement('button'); b.type='button'; b.className='u811 btn-fv8125'; b.textContent='📂 Berkas'; b.setAttribute('data-em',em);
+      b.addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation(); window.lihatBerkas8125(this.getAttribute('data-em')); }, true);
+      td.insertBefore(b, td.firstChild); td.insertBefore(document.createTextNode(' '), b.nextSibling);
+    });
+    document.querySelectorAll('.tbl82 a.btn82[href*="/uploads/"]').forEach(function(a){ if(a.getAttribute('data-fv')) return; a.setAttribute('data-fv','1'); a.textContent='📄 Lihat File'; a.removeAttribute('target'); });
+  }catch(e){}
+}
+setInterval(tick, 800); setTimeout(tick, 300);
+})();
 </script>
 </body></html>
