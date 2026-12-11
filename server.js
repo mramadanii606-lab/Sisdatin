@@ -1,11 +1,12 @@
 'use strict';
-/* SISDATIN v8.12.1 — server dengan login & hak akses yang dicek di server.
+/* SISDATIN v8.12.2 — server dengan login & hak akses yang dicek di server.
    Variabel Railway:
      ADMIN_PASSWORD   (wajib, minimal 10 karakter) password admin
      ADMIN_EMAIL      (opsional, default admin@disnaker.go.id)
      GOOGLE_CLIENT_ID (wajib untuk login Google)
      ADMIN_GOOGLE_EMAILS (opsional) email Google yang boleh jadi admin, pisahkan dengan koma
-     SESSION_SECRET   (opsional) kalau kosong dibuat otomatis dan disimpan di folder data */
+     SESSION_SECRET   (opsional) kalau kosong dibuat otomatis dan disimpan di folder data
+     KONTAK_TELP, KONTAK_EMAIL, KONTAK_ALAMAT, KONTAK_WA (opsional) kontak Disnaker untuk tombol "Hubungi Kami" */
 const express = require('express');
 const multer = require('multer');
 const fs = require('fs');
@@ -45,6 +46,28 @@ const norm = e => String(e || '').trim().toLowerCase();
 const num = v => { const n = Number(v); return isFinite(n) ? n : 0; };
 const txt = v => (v === undefined || v === null) ? '' : String(v);
 const isEmail = e => /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/.test(String(e || ''));
+/* v8.12.2: teks dari pengguna dibersihkan agar tidak bisa menyisipkan kode (XSS) */
+const clean = v => String(v).replace(/[<>`]/g, '').replace(/"/g, '\u201D').replace(/'/g, '\u2019').slice(0, 2000);
+function deep(v, d) {
+  if (d > 6) return undefined;
+  if (typeof v === 'string') return clean(v);
+  if (Array.isArray(v)) return v.slice(0, 50).map(x => deep(x, d + 1));
+  if (v && typeof v === 'object') { const o = {}; Object.keys(v).slice(0, 80).forEach(k => { if (/^[A-Za-z0-9_]{1,40}$/.test(k)) o[k] = deep(v[k], d + 1); }); return o; }
+  return v;
+}
+const DOCNAMES = { pp: 'Peraturan Perusahaan (PP)', pkb: 'Perjanjian Kerja Bersama (PKB)', lks: 'LKS Bipartit', upah: 'Struktur Skala Upah', bpjs: 'BPJS', wlkp: 'Wajib Lapor Ketenagakerjaan (WLKP)' };
+const SAFE_FILE = /^[0-9]{10,16}-[0-9a-f]{16}\.(pdf|jpg|jpeg|png|doc|docx|xls|xlsx)$/i;
+function safeRec(r) { // dipakai saat membaca: data lama yang belum bersih tetap aman ditampilkan
+  if (!r || typeof r !== 'object') return r;
+  const o = deep(r, 0) || {};
+  o.email = txt(r.email);
+  o.docs = (Array.isArray(r.docs) ? r.docs : []).filter(dc => dc && DOCNAMES[dc.key]).map(dc => {
+    const x = deep(dc, 0) || {}; x.jenis = DOCNAMES[dc.key];
+    if (dc.file && typeof dc.file === 'object') { const fn = fileNameOf(dc); x.file = Object.assign({}, x.file, { serverFile: fn, url: fn ? '/uploads/' + fn : '#' }); if (!fn) { delete x.file.serverFile; } }
+    return x;
+  });
+  return o;
+}
 const ADMIN_EMAIL = norm(process.env.ADMIN_EMAIL || 'admin@disnaker.go.id');
 const ADMIN_GOOGLE = String(process.env.ADMIN_GOOGLE_EMAILS || '').split(',').map(norm).filter(Boolean);
 const GOOGLE_CLIENT_ID = String(process.env.GOOGLE_CLIENT_ID || '').trim();
@@ -133,7 +156,7 @@ function currentUser(req) {
   }
   const u = readUsers().find(x => norm(x.email) === email);
   if (!u || u.status === 'Nonaktif') return null; // akun dihapus/nonaktif = sesi langsung tidak berlaku
-  return { email, peran: 'perusahaan', nama: u.nama || p.n || email };
+  return { email, peran: 'perusahaan', nama: clean(u.nama || p.n || email) };
 }
 const auth = (req, res, next) => { const u = currentUser(req); if (!u) return res.status(401).json({ error: 'Silakan login terlebih dahulu' }); req.user = u; next(); };
 const adminOnly = (req, res, next) => { const u = currentUser(req); if (!u) return res.status(401).json({ error: 'Silakan login terlebih dahulu' }); if (u.peran !== 'admin') return res.status(403).json({ error: 'Khusus admin' }); req.user = u; next(); };
@@ -168,11 +191,11 @@ app.post('/api/auth/google', limiter('google', 30, 15 * 60e3), async (req, res) 
     const users = readUsers();
     let u = users.find(x => norm(x.email) === email);
     if (u && u.status === 'Nonaktif') return res.status(403).json({ error: 'Akun ini dinonaktifkan Admin. Hubungi Disnaker.' });
-    const nama = String(p.name || email).slice(0, 120);
+    const nama = clean(String(p.name || email).slice(0, 120));
     if (!u) { u = { id: crypto.randomUUID(), nama, email, npp: '', peran: 'perusahaan', metode: 'Google', tanggal: new Date().toLocaleDateString('id-ID'), createdAt: new Date().toISOString(), status: 'Aktif' }; users.push(u); }
     u.lastLogin = new Date().toISOString(); if (!u.nama) u.nama = nama;
     writeUsers(users);
-    const user = { email, peran: 'perusahaan', nama: u.nama };
+    const user = { email, peran: 'perusahaan', nama: clean(u.nama) };
     setSession(req, res, user, true);
     res.json({ ok: true, user });
   } catch (e) { res.status(401).json({ error: 'Login Google gagal diverifikasi. Coba lagi.' }); }
@@ -190,6 +213,9 @@ function cleanDoc(nd) {
   return Object.assign({}, nd, o);
 }
 function mergeRecord(oldR, incoming, isAdmin) {
+  incoming = deep(incoming || {}, 0) || {};
+  const owner = norm((oldR && oldR.email) || '');
+  const filesMap = readFiles();
   const out = Object.assign({}, oldR || {});
   Object.keys(incoming || {}).forEach(k => {
     if (PROTECTED.includes(k) && !(isAdmin && k === 'status')) return;
@@ -199,8 +225,15 @@ function mergeRecord(oldR, incoming, isAdmin) {
   let docs = Array.isArray(out.docs) ? out.docs.slice() : [];
   const tomb = out.deletedDocs || {};
   (Array.isArray(incoming.docs) ? incoming.docs : []).forEach(raw => {
-    if (!raw || !raw.key || typeof raw.key !== 'string') return;
+    if (!raw || !raw.key || typeof raw.key !== 'string' || !DOCNAMES[raw.key]) return; // hanya 6 jenis dokumen resmi
     const nd = cleanDoc(raw);
+    nd.jenis = DOCNAMES[nd.key];
+    if (nd.file) { // file hanya boleh milik perusahaan ini (bukan file perusahaan lain)
+      const fn = fileNameOf(nd);
+      const exFn = fileNameOf(docs.find(d => d.key === nd.key));
+      if (fn && (!SAFE_FILE.test(fn) || (fn !== exFn && norm(filesMap[fn]) !== owner))) { delete nd.file.serverFile; delete nd.file.filename; nd.file.url = '#'; }
+      else if (fn) { nd.file.serverFile = fn; nd.file.url = '/uploads/' + fn; }
+    }
     const t = tomb[nd.key];
     if (t) { // dokumen pernah dihapus admin: tolak salinan lama
       const fn = fileNameOf(nd);
@@ -232,7 +265,7 @@ function mergeRecord(oldR, incoming, isAdmin) {
       const d = docs.find(x => x.key === k); if (!d) return;
       if (!isAdmin && d.status === 'Terverifikasi') return;
       tomb[k] = { at: Date.now(), file: fileNameOf(d) };
-      removeFile(fileNameOf(d));
+      const fn = fileNameOf(d); if (fn && (!filesMap[fn] || norm(filesMap[fn]) === owner)) removeFile(fn); // tidak pernah menghapus file milik perusahaan lain
     });
     docs = docs.filter(d => !incoming.docsRemoved.includes(d.key) || (!isAdmin && d.status === 'Terverifikasi'));
   }
@@ -254,11 +287,11 @@ function upsertHandler(req, res) {
     item = mergeRecord({ id: crypto.randomUUID(), email: em, createdAt: new Date().toISOString(), docs: [] }, body, isAdmin);
     d.push(item);
   }
-  writeDB(d); res.json({ ok: true, item });
+  writeDB(d); res.json({ ok: true, item: safeRec(item) });
 }
 app.get('/api/perusahaan', auth, (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  const d = readDB();
+  const d = readDB().map(safeRec);
   if (req.user.peran === 'admin') return res.json(d);
   res.json(d.filter(x => norm(x.email) === req.user.email));
 });
@@ -268,9 +301,9 @@ app.put('/api/perusahaan/:id', auth, (req, res) => {
   const d = readDB(); const i = d.findIndex(x => String(x.id) === String(req.params.id));
   if (i < 0) return res.status(404).json({ error: 'Data tidak ditemukan' });
   if (req.user.peran !== 'admin' && norm(d[i].email) !== req.user.email) return res.status(403).json({ error: 'Tidak boleh mengubah data perusahaan lain' });
-  d[i] = mergeRecord(d[i], req.body || {}, req.user.peran === 'admin'); writeDB(d); res.json({ ok: true, item: d[i] });
+  d[i] = mergeRecord(d[i], req.body || {}, req.user.peran === 'admin'); writeDB(d); res.json({ ok: true, item: safeRec(d[i]) });
 });
-function removeRecordFiles(rec) { (rec && rec.docs || []).forEach(dc => removeFile(fileNameOf(dc))); }
+function removeRecordFiles(rec) { const m = readFiles(); (rec && rec.docs || []).forEach(dc => { const fn = fileNameOf(dc); if (fn && (!m[fn] || norm(m[fn]) === norm(rec.email))) removeFile(fn); }); }
 app.delete('/api/perusahaan/:id', adminOnly, (req, res) => {
   const d = readDB(); const rec = d.find(x => String(x.id) === String(req.params.id));
   if (!rec) return res.status(404).json({ error: 'Data tidak ditemukan' });
@@ -286,7 +319,7 @@ app.delete('/api/admin/dokumen', adminOnly, (req, res) => {
   const doc = (rec.docs || []).find(x => x.key === key);
   rec.deletedDocs = rec.deletedDocs || {};
   rec.deletedDocs[key] = { at: Date.now(), file: fileNameOf(doc) };
-  if (doc) removeFile(fileNameOf(doc));
+  if (doc) { const fn = fileNameOf(doc), m = readFiles(); if (fn && (!m[fn] || norm(m[fn]) === norm(rec.email))) removeFile(fn); }
   rec.docs = (rec.docs || []).filter(x => x.key !== key);
   rec.updatedAt = new Date().toISOString();
   let out = d;
@@ -350,7 +383,7 @@ app.get('/api/users', adminOnly, (req, res) => {
   const out = users.map(u => { const r = recs.find(x => norm(x.email) === norm(u.email)); return Object.assign({}, u, { npp: (r && r.npp) || u.npp || '', namaPerusahaan: (r && r.nama) || '' }); });
   // Data perusahaan lama yang belum punya akun di server tetap ditampilkan agar bisa dihapus
   recs.forEach(r => { if (!users.some(u => norm(u.email) === norm(r.email))) out.push({ id: 'rec:' + r.id, nama: txt(r.nama || r.namaPerusahaan), namaPerusahaan: txt(r.nama || r.namaPerusahaan), email: txt(r.email) || '(tanpa email)', npp: txt(r.npp), peran: 'perusahaan', metode: 'Data lama', tanggal: r.createdAt ? new Date(r.createdAt).toLocaleDateString('id-ID') : '-', status: 'Aktif' }); });
-  res.json(out);
+  res.json(out.map(u => deep(u, 0)));
 });
 app.patch('/api/users/:id', adminOnly, (req, res) => {
   const users = readUsers(); let u = users.find(x => String(x.id) === String(req.params.id));
@@ -380,11 +413,16 @@ app.delete('/api/users/:id', adminOnly, (req, res) => {
 
 /* ---------- Rekap Laporan (Excel .xlsx, admin) ---------- */
 const DOCKEYS = ['pp', 'pkb', 'lks', 'upah', 'bpjs', 'wlkp'];
+/* v8.12.2: LAYAK = 5 syarat terverifikasi: PP atau PKB (cukup salah satu), LKS, Skala Upah, BPJS, WLKP */
+function syaratOf(p) {
+  const d = p.docs || [], v = k => d.some(x => x.key === k && x.status === 'Terverifikasi');
+  return (v('pp') || v('pkb') ? 1 : 0) + ['lks', 'upah', 'bpjs', 'wlkp'].filter(v).length;
+}
 function statusOf(p) {
+  if (syaratOf(p) === 5) return 'LAYAK';
   const d = p.docs || [];
   if (d.some(x => x.status === 'Ditolak' || x.status === 'Perlu Perbaikan')) return 'DITOLAK - PERLU REVISI';
-  const ok = DOCKEYS.filter(k => d.some(x => x.key === k && x.status === 'Terverifikasi')).length;
-  return ok === 6 ? 'LAYAK' : 'BELUM LENGKAP';
+  return 'BELUM LENGKAP';
 }
 /* Pembuat file .xlsx kecil tanpa library tambahan (zip + XML standar Office Open XML) */
 const CRC_T = (() => { const t = new Int32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c; } return t; })();
@@ -456,8 +494,8 @@ app.get('/api/rekap.xlsx', adminOnly, (req, res) => {
     let list = readDB().filter(p => f('prov', p.provinsi) && f('kab', p.kabupaten) && f('kec', p.kecamatan) && f('desa', p.desa));
     if (q.cari) { const c = String(q.cari).toLowerCase(); list = list.filter(p => (txt(p.nama) + ' ' + txt(p.jalan)).toLowerCase().includes(c)); }
     if (q.status) list = list.filter(p => statusOf(p).startsWith(String(q.status)));
-    const head = ['No.', 'Nama Perusahaan', 'Alamat', 'Kecamatan', 'TKI L', 'TKI P', 'TKA L', 'TKA P', 'Bidang Usaha', 'PP SK Pengesahan', 'PP Tgl SK', 'PKB SK Pendaftaran', 'PKB Tgl SK', 'LKS Nomor', 'LKS Tanggal', 'SK Penetapan Upah', 'Tgl SK Penerapan', 'Upah Min (Rp)', 'Upah Maks (Rp)', 'NPP', 'JKK', 'JKM', 'JHT', 'JP', 'JKP', 'Total BPJS', 'Dokumen Terverifikasi', 'Status'];
-    const W = [5, 30, 40, 16, 8, 8, 8, 8, 22, 22, 12, 22, 12, 18, 12, 22, 12, 15, 15, 14, 7, 7, 7, 7, 7, 11, 13, 24];
+    const head = ['No.', 'Nama Perusahaan', 'Alamat', 'Kecamatan', 'TKI L', 'TKI P', 'TKA L', 'TKA P', 'Bidang Usaha', 'PP SK Pengesahan', 'PP Tgl SK', 'PKB SK Pendaftaran', 'PKB Tgl SK', 'LKS Nomor', 'LKS Tanggal', 'SK Penetapan Upah', 'Tgl SK Penerapan', 'Upah Min (Rp)', 'Upah Maks (Rp)', 'NPP', 'JKK', 'JKM', 'JHT', 'JP', 'JKP', 'Total BPJS', 'WLKP Nomor', 'WLKP Tanggal', 'Syarat Terpenuhi', 'Status'];
+    const W = [5, 30, 40, 16, 8, 8, 8, 8, 22, 22, 12, 22, 12, 18, 12, 22, 12, 15, 15, 14, 7, 7, 7, 7, 7, 11, 20, 12, 13, 24];
     const last = colName(head.length - 1);
     const filt = ['prov', 'kab', 'kec', 'desa', 'status', 'cari'].filter(k => q[k]).map(k => ({ prov: 'Provinsi', kab: 'Kabupaten', kec: 'Kecamatan', desa: 'Desa', status: 'Status', cari: 'Cari' }[k] + ': ' + String(q[k]).slice(0, 60))).join(' • ');
     const rows = [
@@ -471,20 +509,20 @@ app.get('/api/rekap.xlsx', adminOnly, (req, res) => {
     list.forEach((p, i) => {
       const doc = k => (p.docs || []).find(x => x.key === k) || {};
       const b = p.bpjsPrograms || {};
-      const ok = DOCKEYS.filter(k => doc(k).status === 'Terverifikasi').length;
+      const ok = syaratOf(p);
       const alamat = [p.jalan, p.desa, p.kecamatan ? 'Kec. ' + p.kecamatan : '', p.kabupaten ? 'Kab. ' + p.kabupaten : '', p.provinsi].map(txt).filter(Boolean).join(', ');
       const st = statusOf(p); if (st === 'LAYAK') tot.layak++;
       ['tkiL', 'tkiP', 'tkaL', 'tkaP'].forEach(k => { tot[k] += num(p[k]); });
       const T = v => ({ v: txt(v), s: 5 }), C = v => ({ v, s: 6 }), N = v => ({ v: (v === '' || v === undefined || v === null) ? '' : num(v), s: 7 });
       rows.push({ cells: [C(i + 1), T(p.nama || p.namaPerusahaan), T(alamat), T(p.kecamatan), C(num(p.tkiL)), C(num(p.tkiP)), C(num(p.tkaL)), C(num(p.tkaP)), T(p.bidang),
         T(doc('pp').nomor), C(txt(doc('pp').tanggal)), T(doc('pkb').nomor), C(txt(doc('pkb').tanggal)), T(doc('lks').nomor), C(txt(doc('lks').tanggal)), T(doc('upah').nomor), C(txt(doc('upah').tanggal)),
-        N(p.upahMin || ''), N(p.upahMax || ''), T(p.npp), C(b.JKK ?? ''), C(b.JKM ?? ''), C(b.JHT ?? ''), C(b.JP ?? ''), C(b.JKP ?? ''), C((b.JKK || b.JKM) ? Math.max(num(b.JKK), num(b.JKM)) : ''), C(ok + '/6'),
+        N(p.upahMin || ''), N(p.upahMax || ''), T(p.npp), C(b.JKK ?? ''), C(b.JKM ?? ''), C(b.JHT ?? ''), C(b.JP ?? ''), C(b.JKP ?? ''), C((b.JKK || b.JKM) ? Math.max(num(b.JKK), num(b.JKM)) : ''), T(doc('wlkp').nomor), C(txt(doc('wlkp').tanggal)), C(ok + '/5'),
         { v: st, s: st === 'LAYAK' ? 9 : (st.startsWith('DITOLAK') ? 10 : 6) }] });
     });
     rows.push({ h: 20, cells: [{ v: '', s: 8 }, { v: 'JUMLAH', s: 8 }, { v: list.length + ' perusahaan', s: 8 }, { v: '', s: 8 }, { v: tot.tkiL, s: 8 }, { v: tot.tkiP, s: 8 }, { v: tot.tkaL, s: 8 }, { v: tot.tkaP, s: 8 }] });
     rows.push({ cells: [] });
     rows.push({ cells: [null, { v: 'Total perusahaan terdaftar', s: 11 }, { v: list.length, s: 11 }] });
-    rows.push({ cells: [null, { v: 'Perusahaan LAYAK (6 dari 6 dokumen terverifikasi)', s: 11 }, { v: tot.layak, s: 11 }] });
+    rows.push({ cells: [null, { v: 'Perusahaan LAYAK (5 syarat terverifikasi: PP/PKB, LKS, Skala Upah, BPJS, WLKP)', s: 11 }, { v: tot.layak, s: 11 }] });
     rows.push({ cells: [null, { v: 'Total TKI (L + P)', s: 11 }, { v: tot.tkiL + tot.tkiP, s: 11 }] });
     rows.push({ cells: [null, { v: 'Total TKA (L + P)', s: 11 }, { v: tot.tkaL + tot.tkaP, s: 11 }] });
     const buf = buildXlsx({ cols: W, rows, merges: ['A1:' + last + '1', 'A2:' + last + '2', 'A3:' + last + '3'], freeze: 5, filter: 'A5:' + last + (5 + list.length) });
@@ -503,9 +541,12 @@ app.get('/api/publik/kecamatan', limiter('publik', 120, 60e3), (req, res) => {
 });
 
 /* ---------- Lainnya ---------- */
-app.get('/api/config', (req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json({ googleClientId: GOOGLE_CLIENT_ID }); });
-app.get('/api/health', (req, res) => res.json({ ok: true, app: 'DATA PENERAPAN TATA KELOLA', versi: '8.12.1' }));
+app.get('/api/config', (req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json({ googleClientId: GOOGLE_CLIENT_ID, kontak: { telp: clean(process.env.KONTAK_TELP || ''), wa: clean(process.env.KONTAK_WA || ''), email: clean(process.env.KONTAK_EMAIL || ''), alamat: clean(process.env.KONTAK_ALAMAT || '') } }); });
+app.get('/api/health', (req, res) => res.json({ ok: true, app: 'DATA PENERAPAN TATA KELOLA', versi: '8.12.2' }));
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
+
+/* ---------- Halaman lama (versi sebelum login server) tidak boleh dibuka lagi ---------- */
+app.get(/^\/(index_\d+|index-v\d+)\.html$/i, (req, res) => res.status(404).send('Tidak ditemukan'));
 
 /* ---------- Halaman (index.html tidak di-cache: versi baru langsung tampil) ---------- */
 app.use(express.static(path.join(__dirname, 'public'), {
@@ -521,4 +562,4 @@ app.use((err, req, res, next) => {
   if (err instanceof SyntaxError) return res.status(400).json({ error: 'Format data tidak valid' });
   res.status(500).json({ error: 'Terjadi kesalahan di server' });
 });
-app.listen(PORT, () => console.log('SISDATIN v8.12.1 jalan di port ' + PORT));
+app.listen(PORT, () => console.log('SISDATIN v8.12.2 jalan di port ' + PORT));
