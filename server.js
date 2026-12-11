@@ -1,5 +1,5 @@
 'use strict';
-/* SISDATIN v8.12.2 — server dengan login & hak akses yang dicek di server.
+/* SISDATIN v8.12.7 — server dengan login & hak akses yang dicek di server.
    Variabel Railway:
      ADMIN_PASSWORD   (wajib, minimal 10 karakter) password admin
      ADMIN_EMAIL      (opsional, default admin@disnaker.go.id)
@@ -61,7 +61,7 @@ function safeRec(r) { // dipakai saat membaca: data lama yang belum bersih tetap
   if (!r || typeof r !== 'object') return r;
   const o = deep(r, 0) || {};
   o.email = txt(r.email);
-  o.docs = (Array.isArray(r.docs) ? r.docs : []).filter(dc => dc && DOCNAMES[dc.key]).map(dc => {
+  o.docs = (Array.isArray(r.docs) ? r.docs : []).filter(dc => dc && Object.prototype.hasOwnProperty.call(DOCNAMES, dc.key)).map(dc => {
     const x = deep(dc, 0) || {}; x.jenis = DOCNAMES[dc.key];
     if (dc.file && typeof dc.file === 'object') { const fn = fileNameOf(dc); x.file = Object.assign({}, x.file, { serverFile: fn, url: fn ? '/uploads/' + fn : '#' }); if (!fn) { delete x.file.serverFile; } }
     return x;
@@ -225,7 +225,7 @@ function mergeRecord(oldR, incoming, isAdmin) {
   let docs = Array.isArray(out.docs) ? out.docs.slice() : [];
   const tomb = out.deletedDocs || {};
   (Array.isArray(incoming.docs) ? incoming.docs : []).forEach(raw => {
-    if (!raw || !raw.key || typeof raw.key !== 'string' || !DOCNAMES[raw.key]) return; // hanya 6 jenis dokumen resmi
+    if (!raw || !raw.key || typeof raw.key !== 'string' || !Object.prototype.hasOwnProperty.call(DOCNAMES, raw.key)) return; // hanya 6 jenis dokumen resmi
     const nd = cleanDoc(raw);
     nd.jenis = DOCNAMES[nd.key];
     if (nd.file) { // file hanya boleh milik perusahaan ini (bukan file perusahaan lain)
@@ -247,7 +247,8 @@ function mergeRecord(oldR, incoming, isAdmin) {
       if (nd.nomor) ex.nomor = nd.nomor; if (nd.tanggal) ex.tanggal = nd.tanggal;
       if (nd.file && (nd.file.originalName || nd.file.url)) {
         // jangan timpa alamat file asli dengan '#' dari salinan lokal yang belum tahu alamatnya
-        const keep = fileNameOf(ex) && !fileNameOf(nd) && (!nd.file.originalName || nd.file.originalName === (ex.file || {}).originalName);
+        // v8.12.7: file yang sudah ada di server TIDAK PERNAH diganti salinan tanpa file (url '#')
+        const keep = fileNameOf(ex) && !fileNameOf(nd);
         if (!keep) ex.file = nd.file;
       }
       if (nd.uploadedAt) ex.uploadedAt = nd.uploadedAt;
@@ -353,7 +354,28 @@ app.post('/api/upload', auth, limiter('upload', 60, 10 * 60e3), (req, res) => {
     if (err) return res.status(400).json({ error: err.code === 'LIMIT_FILE_SIZE' ? 'Ukuran file maksimal 10 MB' : (err.message || 'Upload gagal') });
     if (!req.file) return res.status(400).json({ error: 'Tidak ada file' });
     const m = readFiles(); m[req.file.filename] = req.user.email; writeFiles(m);
-    res.json({ ok: true, filename: req.file.filename, originalName: String(req.file.originalname).slice(0, 200), size: req.file.size, mimetype: req.file.mimetype, url: '/uploads/' + req.file.filename });
+    const fn = req.file.filename, url = '/uploads/' + fn;
+    const info = { originalName: clean(String(req.file.originalname || 'dokumen').slice(0, 200)), size: req.file.size, url, serverFile: fn, mimetype: req.file.mimetype };
+    // v8.12.7: file langsung ditempel ke dokumen perusahaan di server (tidak menunggu sinkron dari browser)
+    const key = String((req.body && req.body.key) || '');
+    let attached = false;
+    if (req.user.peran !== 'admin' && Object.prototype.hasOwnProperty.call(DOCNAMES, key)) {
+      try {
+        const d = readDB(); const em = req.user.email;
+        let rec = d.find(x => norm(x.email) === em);
+        if (!rec) { rec = { id: crypto.randomUUID(), email: em, nama: clean(req.user.nama || ''), createdAt: new Date().toISOString(), docs: [] }; d.push(rec); }
+        rec.docs = Array.isArray(rec.docs) ? rec.docs : [];
+        let dc = rec.docs.find(x => x && x.key === key);
+        const oldFn = fileNameOf(dc);
+        if (!dc) { dc = { key, jenis: DOCNAMES[key], nomor: '', tanggal: '' }; rec.docs.push(dc); }
+        dc.jenis = DOCNAMES[key]; dc.file = info; dc.uploadedAt = Date.now(); dc.status = 'Menunggu Verifikasi'; delete dc.alasan;
+        if (rec.deletedDocs) delete rec.deletedDocs[key];
+        rec.updatedAt = new Date().toISOString();
+        writeDB(d); attached = true;
+        if (oldFn && oldFn !== fn && norm(readFiles()[oldFn] || em) === em) removeFile(oldFn); // file lama milik sendiri dibuang
+      } catch (e) { console.error('attach upload gagal', e); }
+    }
+    res.json({ ok: true, attached, key: attached ? key : '', filename: fn, originalName: info.originalName, size: info.size, mimetype: info.mimetype, url });
   });
 });
 app.delete('/api/upload/:filename', auth, (req, res) => {
@@ -542,7 +564,7 @@ app.get('/api/publik/kecamatan', limiter('publik', 120, 60e3), (req, res) => {
 
 /* ---------- Lainnya ---------- */
 app.get('/api/config', (req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json({ googleClientId: GOOGLE_CLIENT_ID, kontak: { telp: clean(process.env.KONTAK_TELP || ''), wa: clean(process.env.KONTAK_WA || ''), email: clean(process.env.KONTAK_EMAIL || ''), alamat: clean(process.env.KONTAK_ALAMAT || '') } }); });
-app.get('/api/health', (req, res) => res.json({ ok: true, app: 'DATA PENERAPAN TATA KELOLA', versi: '8.12.2' }));
+app.get('/api/health', (req, res) => res.json({ ok: true, app: 'DATA PENERAPAN TATA KELOLA', versi: '8.12.7' }));
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 
 /* ---------- Halaman lama (versi sebelum login server) tidak boleh dibuka lagi ---------- */
@@ -562,4 +584,4 @@ app.use((err, req, res, next) => {
   if (err instanceof SyntaxError) return res.status(400).json({ error: 'Format data tidak valid' });
   res.status(500).json({ error: 'Terjadi kesalahan di server' });
 });
-app.listen(PORT, () => console.log('SISDATIN v8.12.2 jalan di port ' + PORT));
+app.listen(PORT, () => console.log('SISDATIN v8.12.7 jalan di port ' + PORT));
