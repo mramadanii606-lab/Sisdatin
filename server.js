@@ -1,12 +1,13 @@
 'use strict';
-/* SISDATIN v8.12.7 — server dengan login & hak akses yang dicek di server.
+/* Data Penerapan Tata Kelola Kerja v9.1 — server dengan login & hak akses yang dicek di server.
    Variabel Railway:
      ADMIN_PASSWORD   (wajib, minimal 10 karakter) password admin
      ADMIN_EMAIL      (opsional, default admin@disnaker.go.id)
      GOOGLE_CLIENT_ID (wajib untuk login Google)
      ADMIN_GOOGLE_EMAILS (opsional) email Google yang boleh jadi admin, pisahkan dengan koma
      SESSION_SECRET   (opsional) kalau kosong dibuat otomatis dan disimpan di folder data
-     KONTAK_TELP, KONTAK_EMAIL, KONTAK_ALAMAT, KONTAK_WA (opsional) kontak Disnaker untuk tombol "Hubungi Kami" */
+     KONTAK_TELP, KONTAK_EMAIL, KONTAK_ALAMAT, KONTAK_WA (opsional) kontak Disnaker untuk tombol "Hubungi Kami"
+     WA_TOKEN, WA_PHONE_ID, WA_APP_SECRET, WA_VERIFY_TOKEN, WA_ADMIN_NUMBERS (opsional) bot WhatsApp admin, lihat wa.js */
 const express = require('express');
 const multer = require('multer');
 const fs = require('fs');
@@ -82,7 +83,7 @@ const SECRET = (() => {
   try { fs.writeFileSync(f, s, { mode: 0o600 }); } catch (e) {}
   return s;
 })();
-const COOKIE = 'sisdatin_sid';
+const COOKIE = 'datapenerapan_sid';
 const b64u = b => Buffer.from(b).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 function sign(payload) { const body = b64u(JSON.stringify(payload)); const mac = b64u(crypto.createHmac('sha256', SECRET).update(body).digest()); return body + '.' + mac; }
 function verify(tok) {
@@ -110,6 +111,9 @@ function setSession(req, res, user, remember) {
   res.setHeader('Set-Cookie', parts.join('; '));
 }
 function clearSession(req, res) { res.setHeader('Set-Cookie', COOKIE + '=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0' + (req.secure ? '; Secure' : '')); }
+
+/* v9.1: kompres teks/JS/model 3D agar halaman lebih cepat terbuka */
+app.use(require('compression')({ threshold: 1024 }));
 
 /* ---------- Header keamanan & cache ---------- */
 app.use((req, res, next) => {
@@ -144,6 +148,8 @@ app.use('/api', (req, res, next) => {
   next();
 });
 app.use('/api', limiter('api', 600, 60e3));
+/* v8.13: Bot WhatsApp admin (route /api/wa/webhook butuh body mentah, jadi dipasang sebelum express.json) */
+const WA = require('./wa')(app, { readDB: () => readDB(), writeDB: d => writeDB(d), DOCNAMES, fileNameOf: d => fileNameOf(d), UPLOAD_DIR, DATA_DIR, clean: v => clean(v), buildRekap: q => buildRekap(q), statusOf: p => statusOf(p) });
 app.use(express.json({ limit: '8mb' }));
 
 /* ---------- Siapa yang sedang login ---------- */
@@ -372,6 +378,7 @@ app.post('/api/upload', auth, limiter('upload', 60, 10 * 60e3), (req, res) => {
         if (rec.deletedDocs) delete rec.deletedDocs[key];
         rec.updatedAt = new Date().toISOString();
         writeDB(d); attached = true;
+        try { WA.notifyUpload(rec.id); } catch (e) {} // v8.13: kabari admin lewat WhatsApp
         if (oldFn && oldFn !== fn && norm(readFiles()[oldFn] || em) === em) removeFile(oldFn); // file lama milik sendiri dibuang
       } catch (e) { console.error('attach upload gagal', e); }
     }
@@ -509,9 +516,8 @@ function buildXlsx(o) { // o: {cols:[w], rows:[{h, cells:[{v,s}]}], merges:['A1:
     { name: 'xl/worksheets/sheet1.xml', data: sheet }
   ]);
 }
-app.get('/api/rekap.xlsx', adminOnly, (req, res) => {
-  try {
-    const q = req.query || {};
+function buildRekap(q) { // v8.13: dipakai web (/api/rekap.xlsx) dan bot WhatsApp
+    q = q || {};
     const f = (v, x) => !q[v] || txt(x).toLowerCase() === String(q[v]).toLowerCase();
     let list = readDB().filter(p => f('prov', p.provinsi) && f('kab', p.kabupaten) && f('kec', p.kecamatan) && f('desa', p.desa));
     if (q.cari) { const c = String(q.cari).toLowerCase(); list = list.filter(p => (txt(p.nama) + ' ' + txt(p.jalan)).toLowerCase().includes(c)); }
@@ -549,6 +555,11 @@ app.get('/api/rekap.xlsx', adminOnly, (req, res) => {
     rows.push({ cells: [null, { v: 'Total TKA (L + P)', s: 11 }, { v: tot.tkaL + tot.tkaP, s: 11 }] });
     const buf = buildXlsx({ cols: W, rows, merges: ['A1:' + last + '1', 'A2:' + last + '2', 'A3:' + last + '3'], freeze: 5, filter: 'A5:' + last + (5 + list.length) });
     const fn = 'Rekap-Laporan-Disnaker-Tanjab-Barat-' + new Date().toISOString().slice(0, 10) + '.xlsx';
+    return { buf, fn };
+}
+app.get('/api/rekap.xlsx', adminOnly, (req, res) => {
+  try {
+    const { buf, fn } = buildRekap(req.query);
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     res.setHeader('Content-Disposition', 'attachment; filename="' + fn + '"');
     res.setHeader('Cache-Control', 'no-store');
@@ -564,7 +575,7 @@ app.get('/api/publik/kecamatan', limiter('publik', 120, 60e3), (req, res) => {
 
 /* ---------- Lainnya ---------- */
 app.get('/api/config', (req, res) => { res.setHeader('Cache-Control', 'no-store'); res.json({ googleClientId: GOOGLE_CLIENT_ID, kontak: { telp: clean(process.env.KONTAK_TELP || ''), wa: clean(process.env.KONTAK_WA || ''), email: clean(process.env.KONTAK_EMAIL || ''), alamat: clean(process.env.KONTAK_ALAMAT || '') } }); });
-app.get('/api/health', (req, res) => res.json({ ok: true, app: 'DATA PENERAPAN TATA KELOLA', versi: '8.12.7' }));
+app.get('/api/health', (req, res) => res.json({ ok: true, app: 'DATA PENERAPAN TATA KELOLA', versi: '8.13.0' }));
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 
 /* ---------- Halaman lama (versi sebelum login server) tidak boleh dibuka lagi ---------- */
@@ -584,4 +595,4 @@ app.use((err, req, res, next) => {
   if (err instanceof SyntaxError) return res.status(400).json({ error: 'Format data tidak valid' });
   res.status(500).json({ error: 'Terjadi kesalahan di server' });
 });
-app.listen(PORT, () => console.log('SISDATIN v8.12.7 jalan di port ' + PORT));
+app.listen(PORT, () => console.log('Data Penerapan v9.1 jalan di port ' + PORT));
