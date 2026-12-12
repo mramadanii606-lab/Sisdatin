@@ -69,14 +69,15 @@ addEventListener('message', e => { if (e.origin !== location.origin || !e.data |
   if ('pause' in d) { const was = paused; paused = !!d.pause; if (was && !paused) { clk.getDelta(); loop(); } } });
 const mobile = innerWidth < 900 || /Android|iPhone|iPad/i.test(navigator.userAgent);
 const weak = mobile || (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4;
+const PHONE = (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (matchMedia('(pointer:coarse)').matches && Math.min(innerWidth, innerHeight) < 820)); let lastF = 0;
 setLow(weak);
 
 make3D(document.getElementById('h1'), 10);
 const cv = document.getElementById('cv');
 const R = new THREE.WebGLRenderer({ canvas: cv, antialias: !mobile, powerPreference: 'high-performance' });
-let DPR = Math.min(devicePixelRatio, weak ? 1.25 : 1.75); R.setPixelRatio(DPR);
+let DPR = Math.min(devicePixelRatio, PHONE ? 1 : weak ? 1.25 : 1.75); R.setPixelRatio(DPR);
 R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1;
-R.shadowMap.enabled = true; R.shadowMap.type = weak ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+R.shadowMap.enabled = !PHONE; R.shadowMap.type = weak ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 const S = new THREE.Scene();
 S.background = new THREE.Color(0x0e0a1a); S.fog = new THREE.Fog(0x0e0a1a, 14, 30);
 S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
@@ -201,6 +202,7 @@ let ft = 0, fn = 0, tuned = false;
 const clk = new THREE.Clock(), v = new THREE.Vector3();
 function loop() {
   if (!visible || paused) return;
+  if (PHONE) { const nw = performance.now(); if (nw - lastF < 32) { requestAnimationFrame(loop); return; } lastF = nw; }
   const dt = Math.min(clk.getDelta(), .1), t = clk.elapsedTime, kf = 1 - Math.exp(-dt * 2.6);
   if (!tuned) { ft += dt; fn++; if (fn > 90) { tuned = true; if (ft / fn > 1 / 40 && DPR > .8) { DPR = Math.max(.75, DPR * .7); R.setPixelRatio(DPR); size(); } } }
   ray.setFromCamera(ptr, C);

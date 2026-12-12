@@ -246,8 +246,10 @@ let visible = true, paused = false; document.addEventListener('visibilitychange'
 addEventListener('message', e => { if (e.origin !== location.origin || !e.data || !e.data.s90 || !('pause' in e.data)) return; const was = paused; paused = !!e.data.pause; if (was && !paused && visible) { clk.getDelta(); loop(); } });
 // gambar awal tampil instan; kota 3D hidup muncul halus setelah siap
 let frames = 0; const POS = document.getElementById('poster');
+const PHONE = Q.phone; let lastF = 0;
 function loop() {
   if (!visible || paused) return;
+  if (PHONE) { const nw = performance.now(); if (nw - lastF < 32) { requestAnimationFrame(loop); return; } lastF = nw; }
   const dt = Math.min(clk.getDelta(), .1), t = clk.elapsedTime; tune(dt);
   const s = window.UI.stage(), i = Math.min(K.length - 2, Math.floor(s)), f = window.UI.ease(Math.min(1, s - i));
   const ok = OFF[i] + (OFF[i + 1] - OFF[i]) * f; if (Math.abs(ok - offK) > .001) { offK += (ok - offK) * Math.min(1, dt * 3); view(); }

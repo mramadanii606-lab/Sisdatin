@@ -4976,7 +4976,7 @@ function shown(el){ return !!(el && el.getClientRects().length); }
 function post(fr,m){ try{ if(fr && fr.contentWindow) fr.contentWindow.postMessage(Object.assign({s90:1},m), location.origin); }catch(e){} }
 
 /* ---------- 1. Landing: iframe dibuat sekali, dijeda saat beranda disembunyikan (tidak dimuat ulang) ---------- */
-var land=document.getElementById('landing'), lf=null, lPaused=false;
+var land=document.getElementById('landing'), lf=null, lPaused=false, PHL=(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<820));
 if(land){
   land.classList.add('l90');
   try{ var h=new Date().getHours(), ph=h>=5&&h<10?0:h>=10&&h<15?1:h>=15&&h<18?2:3; land.style.setProperty('background','#0a1230 url(/3d/poster/kota-'+ph+'-'+(innerWidth<innerHeight?'m':'d')+'.webp?v=91) center/cover no-repeat','important'); }catch(e){}
@@ -4984,7 +4984,7 @@ if(land){
     if(shown(land)){
       if(!lf){ lf=document.createElement('iframe'); lf.id='l90fr'; lf.title='Beranda'; lf.src='/3d/beranda.html?v='+V; land.appendChild(lf); lPaused=false; }
       else if(lPaused){ lPaused=false; post(lf,{pause:false}); }
-    } else if(lf && !lPaused){ lPaused=true; post(lf,{pause:true}); }
+    } else if(lf && !lPaused){ lPaused=true; post(lf,{pause:true}); if(PHL){ var old=lf; setTimeout(function(){ if(lf===old && lPaused){ old.remove(); lf=null; } }, 1500); } }
   }
   setInterval(landTick, 300); landTick();
 }
@@ -5059,11 +5059,13 @@ window.addEventListener('message',function(e){
   if(d.go){ var adm=!!(desks.dashAdmin && e.source===desks.dashAdmin.fr.contentWindow); var t=GO[adm?'adm':'pt'][d.go]; if(!t) return;
     try{ if(t[1] && typeof window.v63form==='function') window.v63form(t[1]); else showPage(t[0]); }catch(x){ try{ showPage(t[0]); }catch(y){} } }
 });
+var PH90=(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<820));
+function inView90(el){ if(!el) return true; var r=el.getBoundingClientRect(); return r.bottom>0 && r.top<innerHeight; }
 function deskTick(){
   var app=document.getElementById('app'), on=shown(app);
   ['dashAdmin','dashPerusahaan'].forEach(function(id){
     var pg=document.getElementById(id); if(!pg) return;
-    var dk=desks[id], vis=on && shown(pg), adm=id==='dashAdmin';
+    var dk=desks[id], vis=on && shown(pg) && (!PH90 || !dk || inView90(dk.box)), adm=id==='dashAdmin';
     if(vis){
       if(!dk || !dk.box.isConnected){
         var box=document.createElement('div'); box.className='d90';
@@ -5235,10 +5237,16 @@ html body #auth.login .lp-back{color:#e6f1ff !important;background:rgba(15,52,96
 html body #auth.login .sound-toggle{background:rgba(15,52,96,.8) !important;color:#e6f1ff !important;border:1px solid rgba(125,211,252,.3) !important}
 html body #authMsg{color:#fde68a !important}
 html body #app .sidebar-logo img{object-fit:contain !important;border-radius:0 !important;background:none !important;padding:0 !important;box-shadow:none !important}
+
+/* HP: tanpa blur kaca (berat di GPU HP) */
+html.hp91 body *{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html.hp91 body #app aside.sidebar,html.hp91 body #app .topbar,html.hp91 body main.main{will-change:auto !important}
 </style>
 <script id="layer91">
 (function(){
 var V='91', IK='/3d/ikon/';
+var PH91=(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<820));
+if(PH91) document.documentElement.classList.add('hp91');
 var $=function(s,r){return (r||document).querySelector(s);}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
 function shown(el){ return !!(el && el.getClientRects().length); }
 var app=document.getElementById('app'); if(!app) return;
@@ -5326,7 +5334,7 @@ addEventListener('resize',function(){ if(open) post(side()); });
 var warmT=0;
 setInterval(function(){
   var on=shown(app); document.documentElement.classList.toggle('h91',on);
-  if(on && !bg && !warmT) warmT=setTimeout(function(){ if(shown(app)) ensureBg(); warmT=0; }, 2500);
+  if(on && !bg && !warmT) warmT=setTimeout(function(){ if(shown(app)) ensureBg(); warmT=0; }, PH91?7000:2500);
   sync();
 }, 200);
 ['showPage','v63form'].forEach(function(fn){ var o=window[fn]; if(typeof o!=='function'||o.__l91) return; var w=function(){ var r=o.apply(this,arguments); try{ sync(); }catch(e){} return r; }; w.__l91=1; window[fn]=w; });
@@ -5350,6 +5358,7 @@ setInterval(function(){
 })();
 })();
 </script>
+
 
 
 

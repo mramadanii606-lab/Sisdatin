@@ -11,14 +11,15 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 export const Q = (() => {
   const mobile = innerWidth < 900 || /Android|iPhone|iPad/i.test(navigator.userAgent);
+  const phone = (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (matchMedia('(pointer:coarse)').matches && Math.min(innerWidth, innerHeight) < 820));
   const weak = mobile || (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4;
-  return { mobile, weak, dpr: Math.min(devicePixelRatio, weak ? 1.25 : 1.75), shadow: weak ? 1024 : 2048, crowd: mobile ? 9 : weak ? 12 : 18 };
+  return { mobile, weak, phone, dpr: Math.min(devicePixelRatio, phone ? 1 : weak ? 1.25 : 1.75), shadow: phone ? 512 : weak ? 1024 : 2048, crowd: phone ? 6 : mobile ? 9 : weak ? 12 : 18 };
 })();
 
 export function renderer(cv) {
   const R = new THREE.WebGLRenderer({ canvas: cv, antialias: !Q.mobile, powerPreference: 'high-performance' });
   R.setPixelRatio(Q.dpr); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1;
-  R.shadowMap.enabled = true; R.shadowMap.type = Q.weak ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+  R.shadowMap.enabled = !Q.phone; R.shadowMap.type = Q.weak ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   return R;
 }
 // bloom on capable machines only
