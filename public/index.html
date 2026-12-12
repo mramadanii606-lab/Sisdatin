@@ -793,7 +793,7 @@ document.addEventListener("click", function(e){ var m=document.getElementById("p
 <button class="sound-toggle" type="button" id="soundToggle" onclick="toggleSound();return false;" title="Suara klik">🔊 Suara: Hidup</button><div class="login-right"><div style="width:100%;max-width:480px"><div class="glass-card" style="position:relative"><div class="login-brand-mini"><img src="/logo_D_A.png" alt="Logo"> DINAS TENAGA KERJA • TANJAB BARAT</div><div class="glass-avatar">👤</div><h2 id="authTitle" class="auth-title">Selamat Datang</h2><p class="small auth-sub" id="authSub">Silakan masuk untuk mengakses<br>dashboard Anda.</p>
 <div id="registerBox" style="display:none"><div class="field"><span class="f-ico">🏢</span><input id="regNama" placeholder="Nama perusahaan" value="" autocomplete="off"></div><div class="field"><span class="f-ico">✉️</span><input id="regEmail" placeholder="Email" value="" autocomplete="off"></div><div class="field"><span class="f-ico">🔒</span><input id="regPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass');return false;">👁️</button></div><div class="field"><span class="f-ico">🔒</span><input id="regPass2" type="password" placeholder="Ulangi password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('regPass2');return false;">👁️</button></div><p class="small">Pendaftaran hanya untuk Perusahaan. Akun Admin dibuat otomatis oleh sistem.</p><button class="btn-masuk" type="button" onclick="doRegister()">Daftar <span class="arr">→</span></button><p class="glass-foot">Sudah punya akun? <a href="#" onclick="showLogin();return false">Masuk</a></p></div>
 <div id="loginBox"><div><button class="google-btn" type="button" onclick="loginGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.4 0 10.2-2.1 13.7-5.4l-6.3-5.3C29.4 34.8 26.9 36 24 36c-5.1 0-9.4-3.3-10.9-8l-6.5 5C9.9 39.6 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.4 4.3-4.8 5.3l6.3 5.3C40.2 35.4 44 30.4 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Continue with Google</button></div><div class="div-atau">atau</div><div class="field"><span class="f-ico">✉️</span><input id="loginEmail" placeholder="Email" value="" autocomplete="off"><span class="f-search">🔍</span></div><div class="field"><span class="f-ico">🔒</span><input id="loginPass" type="password" placeholder="Password" value="" autocomplete="new-password"><button class="f-eye" type="button" onclick="toggleEye('loginPass');return false;" title="Lihat / sembunyikan password">👁️</button></div><div class="row-remember"><label><input type="checkbox" id="rememberMe" checked> Ingat saya</label><a href="#" onclick="forgotPass();return false">Lupa password?</a></div><button class="btn-masuk" id="btnMasuk" type="button" onclick="doLogin();return false;">Masuk <span class="arr">→</span></button><p class="glass-foot">Belum memiliki akun? <a href="#" onclick="showRegister();return false">Hubungi Admin</a></p></div>
-<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 8.12.7</p></div><button class="lp-back" type="button" id="btnBackLanding" onclick="goLanding();return false;">← Kembali ke Beranda</button><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
+<p id="authMsg" style="font-weight:600;text-align:center"></p><p class="version-badge" style="text-align:center;color:#64748b;font-size:12px">Versi 9.0</p></div><button class="lp-back" type="button" id="btnBackLanding" onclick="goLanding();return false;">← Kembali ke Beranda</button><p class="glass-note">🛡️ Akses terbatas untuk pengguna terdaftar</p></div></div></div>
 <div id="sidebarOverlay" onclick="closeSidebarMobile();return false;"></div><div id="app"
 
  class="app" style="display:none"><aside class="sidebar"><div style="display:flex;gap:10px;align-items:center;padding:18px 18px 10px"><div class="sidebar-logo"><img src="/logo_D_A.png" alt="Logo"></div><div><b>DATA PENERAPAN</b><br><span class="small" style="color:#cbd5e1">Tata Kelola Kerja Yang Layak</span></div></div><p class="small" style="color:#94a3b8;padding:0 18px">Dinas Tenaga Kerja - Kabupaten Tanjung Jabung Barat</p><div class="side-menu" id="sideMenu"><div id="sidePill" style="opacity:0"></div><div class="side-label">MENU UTAMA</div><div id="menuAdmin" style="display:none"><button data-page="dashAdmin" data-keywords="dashboard admin beranda" onclick="showPage('dashAdmin')"><span class="ico">⊞</span> Dashboard</button><button data-page="users" data-keywords="pengguna terdaftar perusahaan akun" onclick="showPage('users')"><span class="ico">👥</span> Pengguna Terdaftar</button><button data-page="rekap" data-keywords="rekap otomatis laporan excel" onclick="showPage('rekap')"><span class="ico">📊</span> Rekap Otomatis</button><button data-page="verif" data-keywords="verifikasi dokumen cek" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi Dokumen</button></div><div id="menuPerusahaan" style="display:none"><button data-page="dashPerusahaan" data-keywords="dashboard saya beranda" onclick="showPage('dashPerusahaan')"><span class="ico">⊞</span> Dashboard</button><button data-page="form" data-keywords="form upload dokumen profil perusahaan pp pkb lks" onclick="showPage('form')"><span class="ico">🏢</span> Profil Perusahaan</button><button data-page="form" data-keywords="dokumen upload pp pkb lks skala upah bpjs" onclick="showPage('form')"><span class="ico">📄</span> Dokumen</button><button data-page="verif" data-keywords="verifikasi status" onclick="showPage('verif')"><span class="ico">🛡️</span> Verifikasi</button><button data-page="status" data-keywords="status saya layak progress" onclick="showPage('status')"><span class="ico">📊</span> Status Saya</button></div></div><div class="help-card"><h4>Butuh Bantuan?</h4><p>Tim kami siap membantu Anda setiap hari kerja.</p><button class="btn-help" type="button" onclick="contactHelp()">Hubungi Kami →</button></div><p class="help-foot">Senin - Jumat<br>08.00 - 17.00 WIB<br>Disnaker Kabupaten Tanjung Jabung Barat</p></aside>
@@ -4929,6 +4929,162 @@ function warnCompany(){
   }catch(e){}
 }
 setInterval(tick, 800); setTimeout(tick, 300);
+})();
+</script>
+<style id="style90">
+/* ===== v9.0: Landing 3D (K1), Login L3, Dashboard meja 3D (D2 v2) =====
+   Untuk kembali ke tampilan v8.13: hapus blok <style id="style90"> dan <script id="layer90"> ini. */
+/* --- landing: halaman 3D di /3d/beranda.html, tampil penuh layar --- */
+html body #landing.l90{background:#120c22 !important;min-height:100vh;height:100vh;overflow:hidden !important}
+#landing.l90 > .lv-page,#landing.l90 ~ #lvCurtain{display:none !important}
+#landing.l90 #l90fr{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#120c22;z-index:5}
+body.show-landing{overflow:hidden !important}
+/* --- login: panel kiri L3 Lorong Dokumentasi --- */
+html body #auth .login-left.l12.l90{background:#0d0819 !important;transform:none !important;border-color:rgba(196,181,253,.22) !important;color:#f5f1ff !important}
+#auth .l90 .l90st{position:absolute;inset:0;overflow:hidden;perspective:700px;perspective-origin:50% 42%;border-radius:inherit}
+#auth .l90 .l90tun{position:absolute;left:50%;top:42%;transform-style:preserve-3d}
+#auth .l90 .l90w{position:absolute;width:300px;height:200px;margin:-100px 0 0 -150px;border-radius:10px;background-size:cover;background-position:center;box-shadow:0 0 0 3px rgba(245,241,255,.85),0 0 40px rgba(167,139,250,.35)}
+#auth .l90 .l90fl{position:absolute;width:900px;height:3400px;margin:-1700px 0 0 -450px;transform:translateY(190px) rotateX(90deg);background:linear-gradient(transparent,rgba(124,58,237,.35) 70%,rgba(196,181,253,.5)),repeating-linear-gradient(0deg,transparent 0 98px,rgba(196,181,253,.25) 98px 100px),repeating-linear-gradient(90deg,transparent 0 148px,rgba(196,181,253,.18) 148px 150px)}
+#auth .l90 .l90fog{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34% 28% at 50% 42%,#0d0819 0%,rgba(13,8,25,.85) 40%,transparent 80%),linear-gradient(0deg,rgba(13,8,25,.85),transparent 35%)}
+#auth .l90 .l90big{position:absolute;left:50%;top:17%;transform:translateX(-50%);perspective:800px;z-index:2;text-align:center;pointer-events:none}
+#auth .l90 .l90big h1{margin:0 auto;font:900 clamp(48px,7vw,120px)/.95 Archivo,system-ui,sans-serif;letter-spacing:-.02em}
+#auth .l90 .l90big h1+h1{margin-top:-4px}
+#auth .l90 .l90wk{position:absolute;z-index:3;left:50%;bottom:-2%;height:60%;transform:translateX(-50%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.7)) drop-shadow(0 0 30px rgba(167,139,250,.35));pointer-events:none}
+#auth .l90 .l90top{position:absolute;z-index:5;left:26px;top:24px;display:flex;align-items:center;gap:12px}
+#auth .l90 .l90top img{width:48px;height:48px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 0 0 2px rgba(233,197,107,.5),0 8px 24px rgba(0,0,0,.4)}
+#auth .l90 .l90top b{display:block;font:800 13px Archivo,system-ui,sans-serif;letter-spacing:.06em;color:#fff}
+#auth .l90 .l90top small{display:block;color:#c9bfe6;font-size:12px}
+#auth .l90 .l90sub{position:absolute;z-index:5;left:26px;bottom:22px;max-width:min(300px,40%);font-size:13px !important;text-shadow:0 2px 12px #000;color:#d8cfee;font-size:14px;line-height:1.5}
+#auth .l90 .l90sub b{display:block;color:#fff;font-size:18px;margin-bottom:4px}
+#auth .l90 .t3d{position:relative;display:block;width:max-content;max-width:100%;transform-style:preserve-3d;white-space:nowrap}
+#auth .l90 .t3d .ly{position:absolute;left:0;top:0;pointer-events:none}
+#auth .l90 .t3d .fr{position:relative;background:linear-gradient(100deg,#fff 0%,#e9e1ff 35%,#fff 45%,#c4b5fd 60%,#f4efff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:l90shine 6s ease-in-out infinite}
+#auth .l90 .t3d .sh{position:absolute;left:0;top:0;color:rgba(0,0,0,.55);filter:blur(10px);transform:translateZ(-40px) translateY(14px);pointer-events:none}
+@keyframes l90shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+/* --- dashboard: meja kerja 3D di Beranda --- */
+html.d90on #dashAdmin[style*="block"],html.d90on #dashPerusahaan[style*="block"]{display:flex !important;flex-direction:column}
+#dashAdmin > .d90,#dashPerusahaan > .d90{order:-1;position:relative;height:min(64vh,600px);min-height:380px;margin:0 0 18px;border-radius:24px;overflow:hidden;background:#0e0a1a;border:1px solid rgba(124,92,214,.25);box-shadow:0 18px 50px rgba(27,16,53,.25) !important}
+#dashAdmin > .d90 iframe,#dashPerusahaan > .d90 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+html.d90on #dashAdmin > .v63hero,html.d90on #dashPerusahaan > .v63hero{display:none !important}
+@media(max-width:820px){#dashAdmin > .d90,#dashPerusahaan > .d90{height:62vh;min-height:360px;border-radius:18px}}
+@media(prefers-reduced-motion:reduce){#auth .l90 .t3d .fr{animation:none}}
+</style>
+<script id="layer90">
+(function(){
+var V='90';
+function shown(el){ return !!(el && el.getClientRects().length); }
+function post(fr,m){ try{ if(fr && fr.contentWindow) fr.contentWindow.postMessage(Object.assign({s90:1},m), location.origin); }catch(e){} }
+
+/* ---------- 1. Landing K1: iframe dimuat hanya saat beranda tampil ---------- */
+var land=document.getElementById('landing'), lf=null, lOff=0;
+if(land){
+  land.classList.add('l90');
+  function landTick(){
+    if(shown(land)){
+      if(lOff){ clearTimeout(lOff); lOff=0; }
+      if(!lf){ lf=document.createElement('iframe'); lf.id='l90fr'; lf.title='Beranda Sisdatin'; lf.src='/3d/beranda.html?v='+V; land.appendChild(lf); }
+    } else if(lf && !lOff){
+      lOff=setTimeout(function(){ if(lf && !shown(land)){ lf.remove(); lf=null; } lOff=0; }, 1500);
+    }
+  }
+  setInterval(landTick, 300); landTick();
+}
+
+/* ---------- 2. Login L3: lorong foto dokumentasi di panel kiri ---------- */
+var L=document.querySelector('#auth .login-left');
+function t3d(el, depth){
+  var t=el.textContent.trim(); el.textContent=''; el.classList.add('t3d');
+  var sh=document.createElement('span'); sh.className='sh'; sh.textContent=t; el.appendChild(sh);
+  for(var i=depth;i>0;i--){ var s=document.createElement('span'); s.className='ly'; s.textContent=t; var k=i/depth; s.style.transform='translateZ('+(-i*1.6)+'px)'; s.style.color='hsl(258,'+(45-k*10)+'%,'+(34-k*18)+'%)'; el.appendChild(s); }
+  var f=document.createElement('span'); f.className='fr'; f.textContent=t; el.appendChild(f);
+}
+if(L && !L.classList.contains('l90')){
+  L.classList.add('l90');
+  L.innerHTML='<div class="l90st" aria-hidden="true"><div class="l90tun" id="l90tun"><div class="l90fl"></div></div><div class="l90fog"></div>'
+    +'<div class="l90big" id="l90big"><h1>TATA</h1><h1>KELOLA</h1></div><img class="l90wk" id="l90wk" src="/lp/pekerja.webp" alt="" decoding="async"></div>'
+    +'<div class="l90top"><img src="/logo_D_A.png" alt="Logo Disnaker"><div><b>DINAS TENAGA KERJA</b><small>Kabupaten Tanjung Jabung Barat</small></div></div>'
+    +'<div class="l90sub"><b>Data Penerapan Tata Kelola Kerja yang Layak</b>Pemantauan penerapan tata kelola kerja yang layak pada perusahaan di Kabupaten Tanjung Jabung Barat.</div>';
+  L.querySelectorAll('.l90big h1').forEach(function(h){ t3d(h, 20); });
+  var tun=document.getElementById('l90tun'), wk=document.getElementById('l90wk'), big=document.getElementById('l90big');
+  var GAP=380, ROWS=9, items=[];
+  for(var r=0;r<ROWS;r++) [-1,1].forEach(function(side){
+    var d=document.createElement('div'); d.className='l90w'; var n=((r*2+(side>0?1:0))%18)+1;
+    d.style.backgroundImage='url(/lp/dok/f'+(n<10?'0':'')+n+'.webp)'; tun.appendChild(d); items.push({d:d,r:r,side:side});
+  });
+  var z=0, mx=0, my=0, cx=0, cy=0, last=performance.now(), reduce=false;
+  try{ reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  L.addEventListener('pointermove',function(e){ var b=L.getBoundingClientRect(); mx=(e.clientX-b.left)/b.width-.5; my=(e.clientY-b.top)/b.height-.5; });
+  L.addEventListener('pointerleave',function(){ mx=0; my=0; });
+  (function lp(now){
+    var dt=Math.min(now-last,50); last=now;
+    if(shown(L)){
+      if(!reduce) z+=dt*.09;
+      cx+=(mx-cx)*.05; cy+=(my-cy)*.05;
+      for(var i=0;i<items.length;i++){ var it=items[i];
+        var zz=((it.r*GAP+z)%(ROWS*GAP))-(ROWS-1)*GAP+200;
+        var op=Math.min(1,(zz+(ROWS-1)*GAP)/900)*Math.min(1,(420-zz)/220);
+        it.d.style.transform='translate3d('+it.side*330+'px,0,'+zz+'px) rotateY('+(-it.side*72)+'deg)';
+        it.d.style.opacity=Math.max(0,op); }
+      tun.style.transform='rotateY('+cx*8+'deg) rotateX('+(-cy*5)+'deg)';
+      big.style.transform='translateX(-50%) translate('+cx*-24+'px,'+cy*-12+'px) rotateY('+cx*10+'deg)';
+      wk.style.transform='translateX(-50%) translate('+cx*40+'px,'+cy*10+'px)';
+    }
+    requestAnimationFrame(lp);
+  })(last);
+}
+
+/* ---------- 3. Dashboard: meja kerja 3D di halaman Beranda (Admin & Perusahaan) ---------- */
+document.documentElement.classList.add('d90on');
+var desks={};
+function ne(s){ return String(s||'').trim().toLowerCase(); }
+function num(v){ v=parseInt(v,10); return isNaN(v)?0:v; }
+function meU(){ try{ if(typeof currentUser!=='undefined' && currentUser) return currentUser; }catch(e){} return window.currentUser||{}; }
+function rows(){ try{ if(typeof data!=='undefined' && Array.isArray(data) && data.length) return data; }catch(e){} return Array.isArray(window.data)?window.data:[]; }
+function syarat(ds){ try{ return window.syarat8122(ds||[]); }catch(e){ return 0; } }
+function chips(adm){
+  if(adm){ var co={}; rows().forEach(function(r){ if(r && ne(r.email)) co[ne(r.email)]=r; });
+    var k=Object.keys(co), wait=0, lay=0; k.forEach(function(e){ var ds=co[e].docs||[]; ds.forEach(function(d){ if(d && d.status!=='Terverifikasi' && d.status!=='Ditolak' && d.status!=='Perlu Perbaikan') wait++; }); if(syarat(ds)===5) lay++; });
+    return {name:(meU().nama||'Admin Disnaker'), chips:[[k.length,'Perusahaan terdata'],[wait,'Menunggu verifikasi'],[(k.length?Math.round(lay/k.length*100):0)+'%','Perusahaan LAYAK']]};
+  }
+  var docs=[]; try{ docs=(typeof window.myDocs82==='function')?window.myDocs82():[]; }catch(e){}
+  var u=meU(), rec={}; rows().forEach(function(r){ if(r && ne(r.email)===ne(u.email)) rec=r; });
+  var ok=syarat(docs), nama=(rec.nama && rec.nama!=='perusahaan')?rec.nama:(u.nama||'Perusahaan');
+  return {name:nama, chips:[[ok+'/5','Syarat terpenuhi'],[docs.length,'Dokumen diunggah'],[ok===5?'LAYAK':'BELUM LENGKAP','Status']]};
+}
+var GO={ adm:{profil:['rekap'],dokumen:['verif'],verifikasi:['users'],statistik:['v63stat'],panduan:['v63guide'],pengaturan:['v63set']},
+         pt:{profil:['form','prof'],dokumen:['form','doc'],verifikasi:['status'],panduan:['v63guide'],pengaturan:['v63set']} };
+window.addEventListener('message',function(e){
+  if(e.origin!==location.origin || !e.data || !e.data.s90) return;
+  var d=e.data;
+  if(d.s90==='login'){ try{ goLogin(); }catch(x){ location.href='/login'; } return; }
+  if(d.go){ var adm=!!(desks.dashAdmin && e.source===desks.dashAdmin.fr.contentWindow); var t=GO[adm?'adm':'pt'][d.go]; if(!t) return;
+    try{ if(t[1] && typeof window.v63form==='function') window.v63form(t[1]); else showPage(t[0]); }catch(x){ try{ showPage(t[0]); }catch(y){} } }
+});
+function deskTick(){
+  var app=document.getElementById('app'), on=shown(app);
+  ['dashAdmin','dashPerusahaan'].forEach(function(id){
+    var pg=document.getElementById(id); if(!pg) return;
+    var dk=desks[id], vis=on && shown(pg), adm=id==='dashAdmin';
+    if(vis){
+      if(!dk || !dk.box.isConnected){
+        var box=document.createElement('div'); box.className='d90';
+        var info=chips(adm), fr=document.createElement('iframe'); fr.title='Meja kerja 3D';
+        fr.src='/3d/meja.html?v='+V+'&r='+(adm?'adm':'pt')+'&n='+encodeURIComponent(info.name);
+        fr.addEventListener('load',function(){ dk.sig=''; });
+        box.appendChild(fr); pg.insertBefore(box, pg.firstChild);
+        dk=desks[id]={box:box, fr:fr, sig:'', paused:false};
+      }
+      var c=chips(adm), sig=JSON.stringify(c);
+      if(dk.sig!==sig){ dk.sig=sig; post(dk.fr, c); }
+      if(dk.paused){ dk.paused=false; post(dk.fr,{pause:false}); }
+      dk.hid=0;
+    } else if(dk){
+      if(!dk.paused){ dk.paused=true; post(dk.fr,{pause:true}); }
+      if(!on){ dk.hid=(dk.hid||0)+1; if(dk.hid>6){ dk.box.remove(); delete desks[id]; } }
+    }
+  });
+}
+setInterval(deskTick, 500); deskTick();
 })();
 </script>
 </body></html>

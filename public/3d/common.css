@@ -1,0 +1,59 @@
+:root{--bg:#120c22;--bg2:#1b1431;--bg3:#251b42;--lav:#c4b5fd;--lav2:#a78bfa;--vio:#7c3aed;--ink:#f5f1ff;--mute:#b4aacf;--gold:#e9c56b;--line:rgba(196,181,253,.16);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Archivo",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit}
+/* ---------- 3D extruded text (real layers in Z) ---------- */
+.t3d{position:relative;display:inline-block;transform-style:preserve-3d;font-weight:900;letter-spacing:-.02em;line-height:.95;white-space:nowrap}
+h1.t3d,h2.t3d{display:block;width:max-content;max-width:100%}
+.t3d .ly{position:absolute;left:0;top:0;color:#3b2a6b;pointer-events:none}
+.t3d .fr{position:relative;background:linear-gradient(100deg,#fff 0%,#e9e1ff 35%,#fff 45%,#c4b5fd 60%,#f4efff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
+.t3d .sh{position:absolute;left:0;top:0;color:rgba(0,0,0,.55);filter:blur(10px);transform:translateZ(-40px) translateY(14px);pointer-events:none}
+@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+/* ---------- brand row ---------- */
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:44px;height:44px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 0 0 2px rgba(233,197,107,.5),0 8px 24px rgba(0,0,0,.4)}
+.brand b{display:block;font-size:13px;letter-spacing:.06em}
+.brand small{display:block;color:var(--mute);font-size:12px}
+.pill{display:inline-block;background:var(--lav2);color:#1b1035;font-weight:800;font-size:12px;letter-spacing:.12em;padding:6px 14px;border-radius:99px}
+/* ---------- sidebar (beranda concepts) ---------- */
+.side{position:absolute;z-index:20;left:14px;top:14px;bottom:14px;width:232px;padding:18px 14px;border-radius:22px;background:linear-gradient(180deg,rgba(37,27,66,.72),rgba(20,14,38,.72));backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.side .brand{margin-bottom:14px}
+.side .brand img{width:38px;height:38px}
+.side .grp{font-size:11px;color:var(--mute);margin:10px 10px 4px}
+.side button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:9px 10px;color:#ddd5f5;font-size:14px;transition:background .25s,transform .25s,color .25s}
+.side button svg{width:18px;height:18px;flex:none;opacity:.85}
+.side button:hover{background:rgba(196,181,253,.08);transform:translateX(3px)}
+.side button.on{background:linear-gradient(90deg,rgba(167,139,250,.35),rgba(167,139,250,.08));color:#fff;box-shadow:inset 2px 0 0 var(--lav)}
+.side .me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;background:rgba(255,255,255,.04)}
+.side .me i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--lav),var(--vio));display:grid;place-items:center;font-style:normal;font-weight:800;color:#1b1035}
+.side .me small{display:block;color:var(--mute);font-size:11px}
+/* ---------- login card (login concepts) ---------- */
+.card{width:min(420px,100%);padding:30px 30px 24px;border-radius:26px;background:linear-gradient(160deg,rgba(43,32,76,.78),rgba(18,12,34,.82));border:1px solid rgba(196,181,253,.22);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 40px 80px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12);text-align:center;transform-style:preserve-3d;position:relative}
+.card .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.14),transparent 45%)}
+.card .brand{justify-content:center;margin-bottom:16px}
+.card .brand b{font-size:12px;letter-spacing:.14em}
+.card .ava{width:66px;height:66px;margin:4px auto 12px;border-radius:18px;background:linear-gradient(150deg,#e3d9ff,#a78bfa);display:grid;place-items:center;box-shadow:0 18px 30px -10px rgba(124,58,237,.8);transform:translateZ(40px)}
+.card .ava svg{width:34px;height:34px;fill:#2a1b55}
+.card h2{margin:0 0 4px;font-size:30px;font-weight:900;letter-spacing:-.02em;transform:translateZ(30px)}
+.card p{margin:0 0 16px;color:var(--mute);font-size:14px}
+.gbtn{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border-radius:14px;border:0;background:#fff;color:#1f1f1f;font-weight:600;font-size:14px;transform:translateZ(20px);transition:transform .25s}
+.gbtn:hover{transform:translateZ(34px) scale(1.02)}
+.gbtn svg{width:20px;height:20px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px;margin:14px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.fld{display:flex;align-items:center;gap:10px;padding:0 14px;height:50px;border-radius:14px;background:rgba(10,6,20,.45);border:1px solid var(--line);margin-bottom:10px;transition:border-color .25s,box-shadow .25s}
+.fld:focus-within{border-color:var(--lav2);box-shadow:0 0 0 4px rgba(167,139,250,.18)}
+.fld svg{width:18px;height:18px;fill:var(--lav)}
+.fld input{flex:1;background:none;border:0;outline:0;color:var(--ink);font-size:16px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin:4px 0 14px}
+.row a{color:var(--lav);text-decoration:none;font-weight:700}
+.masuk{width:100%;height:52px;border:0;border-radius:99px;background:linear-gradient(180deg,#d9ccff,#b39dfa);color:#1b1035;font-weight:900;letter-spacing:.12em;box-shadow:0 14px 30px -10px rgba(167,139,250,.9),inset 0 -3px 0 rgba(0,0,0,.15);transform:translateZ(26px);transition:transform .2s,box-shadow .2s}
+.masuk:hover{transform:translateZ(36px) translateY(-1px)}
+.masuk:active{transform:translateZ(16px) translateY(1px)}
+.foot{margin-top:14px;font-size:13px;color:var(--mute)}
+.foot a{color:var(--lav);font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#fff;color:#1b1035;font-weight:700;padding:10px 18px;border-radius:99px;transition:.4s;z-index:99;font-size:14px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

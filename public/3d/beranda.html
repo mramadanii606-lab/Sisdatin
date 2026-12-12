@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beranda 3D Sisdatin</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kota.css?v=90">
+<style>
+.s90wk{position:fixed;z-index:6;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(18,12,34,.55);color:#fff;border-radius:99px;padding:8px 14px;font:800 12px Archivo,system-ui,sans-serif;letter-spacing:.08em;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer}
+.s90wk svg{width:16px;height:16px}
+.s90wk:hover{background:rgba(43,32,76,.75)}
+.s90dl{display:inline-block;margin-top:12px;color:#1b1035;background:var(--lav);font-weight:900;font-size:13px;letter-spacing:.06em;text-decoration:none;padding:11px 18px;border-radius:99px}
+.kec{margin-top:12px;max-height:min(210px,26vh);overflow:auto;padding-right:4px;display:grid;gap:6px}
+.kec div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12px;color:#e8e1f8}
+.kec i{grid-column:1/-1;display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.kec i b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--lav2),#e9c56b)}
+.kec em{font-style:normal;color:var(--mute)}
+.card .nt{font-size:12px;color:var(--mute)}
+@media(max-width:900px){.s90wk{bottom:auto;top:70px;right:12px;padding:7px 12px}}
+</style>
+</head><body>
+<canvas id="cv"></canvas><div class="shade"></div><div id="tags"></div>
+<nav class="top"><div class="lk"><a href="#s0" class="on">BERANDA</a><a href="#s1">FITUR</a><a href="#s4">PANDUAN</a><a href="#s5">STATISTIK</a></div>
+  <div class="brand"><img src="/logo_D_A.png" alt="Logo Disnaker" style="background:#fff;padding:2px"><div><b>DINAS TENAGA KERJA</b><small>Kabupaten Tanjung Jabung Barat</small></div></div><button class="ms" data-login>MASUK</button></nav>
+<section id="s0" class="hero"><div class="blk"><div class="pill">SISTEM DATA TENAGA KERJA</div>
+  <p class="lead">Platform resmi pengelolaan data ketenagakerjaan perusahaan di Kabupaten Tanjung Jabung Barat. Transparan, terintegrasi, dan berdaya saing.</p>
+  <div class="cta"><button class="a" data-login>MASUK DASHBOARD</button><button class="b" data-go="#s4">LIHAT PANDUAN</button></div></div></section>
+<section id="s1"><div class="blk card"><small>FITUR 1 · UNTUK PERUSAHAAN</small><p>Perusahaan mengisi profil dan mengunggah dokumen sendiri, kapan saja, dari kantor atau dari HP.</p></div></section>
+<section id="s2"><div class="blk card"><small>FITUR 2 · AMAN</small><p>Masuk dengan Google. Dokumen hanya bisa dibuka pemiliknya dan petugas Dinas.</p></div></section>
+<section id="s3"><div class="blk card"><small>FITUR 3 · TERINTEGRASI</small><p>Semua data perusahaan terhubung dalam satu sistem dan bisa direkap ke Excel oleh Dinas.</p></div></section>
+<section id="s4"><div class="blk card"><small>PANDUAN · 4 LANGKAH</small><div class="steps" id="steps"></div>
+  <a class="s90dl" href="/unduh/Buku-Panduan-Sisdatin-Perusahaan.pdf?v=8125" download="Buku-Panduan-Sisdatin-Perusahaan.pdf" target="_blank" rel="noopener">UNDUH BUKU PANDUAN (PDF)</a></div></section>
+<section id="s5"><div class="blk card"><small>STATISTIK</small><div class="stats"><div><b id="stP">–</b><span>Perusahaan terdata</span></div><div><b id="stK">–</b><span>Kecamatan</span></div><div><b id="stV">–</b><span>Dokumen terverifikasi</span></div></div>
+  <div class="kec" id="stRows"></div><p class="nt" id="stNote">Memuat data…</p>
+  <div class="cta" style="margin-top:12px"><button class="a" data-login>MASUK DASHBOARD</button></div></div></section>
+<button class="s90wk" id="wk" type="button" title="Ganti suasana"><span id="wkI"></span><span id="wkT">SORE</span></button>
+<div class="hint" id="hint">Gulir ke bawah · sentuh huruf dan orang</div>
+<div id="load">Membangun kota 3D…<i><b id="lb"></b></i></div>
+<script src="kota-ui.js?v=90"></script>
+<script>
+// Statistik dari data asli (/api/publik/kecamatan): jumlah perusahaan, kecamatan, persentase dokumen terverifikasi
+(function () {
+  const KEC = ['Tungkal Ilir', 'Tungkal Ulu', 'Pengabuan', 'Betara', 'Merlung', 'Batang Asam', 'Tebing Tinggi', 'Renah Mendaluh', 'Muara Papalik', 'Senyerang', 'Kuala Betara', 'Seberang Kota', 'Bram Itam'];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  fetch('/api/publik/kecamatan', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : Promise.reject()).then(rows => {
+    const by = {}; let docs = 0, ok = 0;
+    (Array.isArray(rows) ? rows : []).forEach(r => { const k = String(r.kecamatan || '').trim() || 'Belum diisi'; const o = by[k] || (by[k] = { n: 0, d: 0, ok: 0 }); o.n++;
+      (r.docs || []).forEach(d => { o.d++; docs++; if (d && d.status === 'Terverifikasi') { o.ok++; ok++; } }); });
+    const list = Object.keys(by).map(k => [k, by[k]]).sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]));
+    document.getElementById('stP').textContent = rows.length;
+    document.getElementById('stK').textContent = KEC.length;
+    document.getElementById('stV').textContent = (docs ? Math.round(ok / docs * 100) : 0) + '%';
+    document.getElementById('stRows').innerHTML = list.map(([k, o]) => { const p = o.d ? Math.round(o.ok / o.d * 100) : 0;
+      return '<div><span>' + esc(k) + '</span><em>' + o.n + ' perusahaan · ' + p + '%</em><i><b style="width:' + p + '%"></b></i></div>'; }).join('');
+    document.getElementById('stNote').textContent = list.length ? 'Persentase dokumen terverifikasi per kecamatan. Dihitung langsung dari data di sistem.' : 'Belum ada data perusahaan.';
+  }).catch(() => { document.getElementById('stNote').textContent = 'Data statistik belum bisa dimuat.'; });
+})();
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { Q, renderer, post, autoTune, sky, sunLight, towers, cityLayout, clouds, paving, palms, cars, font, text3D, letterMats, animText, textTouch, hash } from './kota.js?v=90';
+import { loadCrowd } from './people.js?v=90';
+
+const cv = document.getElementById('cv'), R = renderer(cv), S = new THREE.Scene();
+const C = new THREE.PerspectiveCamera(42, 1, .3, 6000);
+S.fog = new THREE.Fog(0x6a4f86, 160, 700);
+const SKY = sky(S, R, { elevation: 5, azimuth: 200 }); const { sun } = SKY; let GOVG = null, BULB = null;
+const SUN = sunLight(S, sun, { size: 70, intensity: 2.2, color: 0xffb98a });
+const HEMI = new THREE.HemisphereLight(0x8f7fd0, 0x1a1428, .55); S.add(HEMI);
+
+// ground, plaza and roads
+paving(S, { size: 900 });
+const road = new THREE.MeshStandardMaterial({ color: 0x2a2830, roughness: .6, metalness: .1 });
+const ring = new THREE.Mesh(new THREE.RingGeometry(46, 56, 96), road); ring.rotation.x = -Math.PI / 2; ring.position.set(0, .02, -14); ring.receiveShadow = true; S.add(ring);
+const lane = new THREE.Mesh(new THREE.RingGeometry(50.8, 51.2, 96), new THREE.MeshBasicMaterial({ color: 0xe9e3c8 })); lane.rotation.x = -Math.PI / 2; lane.position.set(0, .03, -14); S.add(lane);
+// fountain pool in front of the monument
+{ const pool = new THREE.Mesh(new THREE.CylinderGeometry(7, 7.3, .6, 64), new THREE.MeshStandardMaterial({ color: 0xbab4c6, roughness: .6 })); pool.position.set(0, .3, 4); pool.receiveShadow = pool.castShadow = true; S.add(pool);
+  const water = new THREE.Mesh(new THREE.CircleGeometry(6.6, 64), new THREE.MeshPhysicalMaterial({ color: 0x5d6fa8, roughness: .05, metalness: .2, transmission: 0, clearcoat: 1, envMapIntensity: 1.6 })); water.rotation.x = -Math.PI / 2; water.position.set(0, .55, 4); S.add(water);
+  var JET = []; for (let i = 0; i < 6; i++) { const j = new THREE.Mesh(new THREE.CylinderGeometry(.05, .14, 3, 8, 1, true), new THREE.MeshBasicMaterial({ color: 0xe8f1ff, transparent: true, opacity: .55, depthWrite: false })); const a = i / 6 * Math.PI * 2; j.position.set(Math.cos(a) * 3.5, 2, 4 + Math.sin(a) * 3.5); S.add(j); JET.push(j); } }
+
+// government office with colonnade at the back of the plaza
+{ const g = new THREE.Group(); g.position.set(0, 0, -32);
+  const wall = new THREE.MeshStandardMaterial({ color: 0xe8e2d6, roughness: .7 }), glassM = new THREE.MeshPhysicalMaterial({ color: 0x51648f, roughness: .05, metalness: .5, emissive: 0xffc98a, emissiveIntensity: .35 }); GOVG = glassM;
+  const base = new THREE.Mesh(new THREE.BoxGeometry(44, 1.2, 16), wall); base.position.y = .6; g.add(base);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(38, 9, 12), glassM); body.position.y = 5.7; g.add(body);
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(46, 1.4, 18), wall); roof.position.y = 10.9; g.add(roof);
+  for (let i = 0; i < 16; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.45, .5, 9.4, 16), wall); c.position.set(-21 + i * 2.8, 5.9, 7.5); g.add(c); }
+  const steps = new THREE.Mesh(new THREE.BoxGeometry(20, .6, 3), wall); steps.position.set(0, .3, 9.4); g.add(steps);
+  g.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); S.add(g); }
+
+// city around
+const city = towers(S, cityLayout({ seed: 7, n: Q.weak ? 90 : 150, clear: 62 }).concat([[-34, -44, 14, 14, 58], [34, -46, 16, 12, 72], [-58, -30, 12, 18, 44], [60, -24, 14, 14, 50], [22, -70, 18, 16, 90], [-24, -74, 14, 14, 80]]), { lit: .16, nightGlow: 1 });
+const sky3 = clouds(S, { count: 16, y: 110, spread: 420 });
+const trees = palms(S, [[-14, 10, 9], [14, 10, 10], [-22, -2, 8], [22, -2, 9], [-30, -14, 10], [30, -14, 8], [-12, -20, 9], [12, -20, 10], [-38, 6, 9], [38, 6, 9]]);
+const traffic = cars(S, [{ curve: new THREE.CatmullRomCurve3(Array.from({ length: 24 }, (_, i) => new THREE.Vector3(Math.cos(i / 24 * Math.PI * 2) * 49, 0, -14 + Math.sin(i / 24 * Math.PI * 2) * 49)), true), n: Q.weak ? 5 : 9, speed: 11 },
+  { curve: new THREE.CatmullRomCurve3(Array.from({ length: 24 }, (_, i) => new THREE.Vector3(Math.cos(-i / 24 * Math.PI * 2) * 53, 0, -14 + Math.sin(-i / 24 * Math.PI * 2) * 53)), true), n: Q.weak ? 4 : 8, speed: 9 }]);
+// benches and lamp posts
+{ const lm = new THREE.MeshStandardMaterial({ color: 0x2b2733, metalness: .7, roughness: .4 }), bulb = new THREE.MeshBasicMaterial({ color: 0xffe2b0 }); BULB = bulb;
+  [[-18, 16], [18, 16], [-26, 4], [26, 4], [-18, -10], [18, -10]].forEach(([x, z]) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(.08, .12, 6, 8), lm); p.position.set(x, 3, z); p.castShadow = true; S.add(p); const b = new THREE.Mesh(new THREE.SphereGeometry(.35, 12, 8), bulb); b.position.set(x, 6.1, z); S.add(b); }); }
+
+// ---- 3D letters ----
+const F = await font();
+const matsA = letterMats(0xf1ecff, 0x4b3a8f), matsB = letterMats(0xffe7b0, 0x7a5a20);
+const T = {};
+const title1 = text3D(F, 'DATA PENERAPAN', { size: 2.6, depth: 1.1, mats: matsA, align: 'center' }); title1.position.set(0, 6.4, -6); S.add(title1);
+const title2 = text3D(F, 'TATA KELOLA KERJA', { size: 2.6, depth: 1.1, mats: matsB, align: 'center' }); title2.position.set(0, 2.6, -6); S.add(title2);
+const plinth = new THREE.Mesh(new RoundedBoxGeometry(34, 1.6, 3.4, 2, .2), new THREE.MeshStandardMaterial({ color: 0x3a2f5c, roughness: .3, metalness: .6 })); plinth.position.set(0, .8, -6); plinth.castShadow = plinth.receiveShadow = true; S.add(plinth);
+// headings for the other sections stand in the city where the camera goes
+const HEAD = [null, ['UNTUK', 'PERUSAHAAN', [10, 1.2, 14], -.6], ['AMAN &', 'TERVERIFIKASI', [-16, 1.2, -18], .7], ['DATA', 'TERINTEGRASI', [0, 40, -40], 0], ['4 LANGKAH', 'MUDAH', [-10, 1.2, 22], .3], ['TERCATAT', 'HARI INI', [26, 1.2, 0], -1.1]];
+const heads = HEAD.map((h, i) => { if (!h) return null; const g = new THREE.Group(); const sz = i === 3 ? 3 : 1.25; const a = text3D(F, h[0], { size: sz, depth: sz * .4, mats: matsA }), b = text3D(F, h[1], { size: sz, depth: sz * .4, mats: matsB }); a.position.y = sz * 1.35; g.add(a, b); S.add(g); g.userData.parts = [a, b]; g.userData.sz = sz; return g; });
+if (innerWidth < innerHeight) { title1.scale.setScalar(0.6); title2.scale.setScalar(0.6); heads.forEach(g => g && g.scale.setScalar(0.62)); }
+const allText = () => [title1, title2, ...heads.filter(Boolean).flatMap(h => h.userData.parts)];
+
+// ---- camera path, one keyframe per section: [pos, look] ----
+const KD = [[[-6, 7, 34], [0, 6, -6]], [[24, 4, 26], [8, 3, 12]], [[-6, 7, -2], [-16, 3.5, -18]], [[70, 95, 90], [0, 30, -40]], [[-24, 5, 34], [-8, 3, 20]], [[44, 12, 14], [24, 4, 0]]];
+const KM = [[[0, 8, 46], [0, 5, -6]], [[16, 5, 30], [10, 3, 14]], [[-10, 7, 6], [-16, 4, -18]], [[40, 100, 90], [0, 32, -40]], [[-12, 5, 38], [-8, 3, 22]], [[36, 12, 16], [26, 4, 0]]];
+const K = (Q.mobile && innerWidth < innerHeight ? KM : KD).map(k => k.map(v => new THREE.Vector3(...v)));
+
+// stand each heading on the ground left of the view, turned to face that section's camera
+heads.forEach((g, k) => { if (!g) return; const [cp, lk] = K[k]; const fwd = lk.clone().sub(cp); fwd.y = 0; fwd.normalize(); const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
+  const p = cp.clone().addScaledVector(fwd, k === 3 ? 60 : 13).addScaledVector(right, k === 3 ? -14 : (Q.mobile && innerWidth < innerHeight ? -2.6 : -5.5)); p.y = k === 3 ? lk.y - 4 : .02; g.position.copy(p);
+  g.lookAt(cp.x, p.y, cp.z); });
+let crowd = null; const ppl = [];
+const lb = document.getElementById('lb');
+const L = window.UI.loader;
+loadCrowd(p => lb.style.width = (30 + p * 70) + '%').then(Cw => { crowd = Cw;
+  const N = Q.crowd;
+  for (let i = 0; i < N; i++) {
+    const talk = i % 5 === 4;
+    const x = (hash(i, 1) - .5) * 44, z = -4 + (hash(i, 2) - .5) * 34;
+    const p = Cw.spawn(S, { outfit: i, x, z, ry: hash(i, 3) * 6.28, s: 1.85, anim: talk ? 'idle' : 'walk' });
+    ppl.push({ p, talk, tgt: new THREE.Vector3(x, 0, z), wait: 0, sp: 1.35 + hash(i, 4) * .3 });
+  }
+  // two pairs talking near the fountain
+  [[-9, 9, 1.2], [-7.6, 9.4, -2], [9, 11, -1.2], [10.4, 10.6, 2]].forEach(([x, z, ry], i) => { const p = Cw.spawn(S, { outfit: i + 2, x, z, ry, s: 1.85, anim: 'idle' }); ppl.push({ p, talk: true, chat: 1 }); });
+  L.done();
+}).catch(e => { console.error(e); L.done(); });
+L.step(30);
+
+// ---- interaction: tap a person to make them nod; tap letters to make them ripple ----
+const hoverText = textTouch(C, cv, allText, () => clk.elapsedTime);
+const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
+cv.addEventListener('click', e => { pt.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(pt, C);
+  const hit = ray.intersectObjects(ppl.map(o => o.p.root), true)[0]; if (!hit) return;
+  const o = ppl.find(o => { let r = hit.object; while (r) { if (r === o.p.root) return true; r = r.parent; } });
+  if (o) { o.p.play(hash(o.p.root.position.x, 1) > .5 ? 'agree' : 'headShake', .3, true); o.wait = 3; window.UI.toast(['Admin HRD, PT Contoh Sejahtera', 'Staf Personalia, CV Maju Bersama', 'Manajer, PT Sawit Jaya', 'Pemilik usaha, UD Sumber Rezeki'][Math.floor(hash(o.p.root.position.z, 2) * 4)]); } });
+
+
+// ---- suasana berganti: pagi, siang, sore, malam (otomatis, atau klik tombol) ----
+const c = v => new THREE.Color(v);
+const PH = [
+  { n: 'PAGI', el: 9, az: 115, top: c(0x3a5d9c), mid: c(0x9ab3dc), hor: c(0xffb98a), glow: c(0xffd6a0), sunC: c(0xffc890), sunI: 2.6, hs: c(0xf2d6c6), hg: c(0x3a3444), hi: .75, fog: c(0xd2b6b2), exp: 1, lit: .06, glowW: .35, bulb: c(0x8a8478), gov: .1, star: 0 },
+  { n: 'SIANG', el: 58, az: 165, top: c(0x2a64c4), mid: c(0x78aaea), hor: c(0xd6e6fb), glow: c(0xfff6e0), sunC: c(0xfff3e2), sunI: 3, hs: c(0xcfe0ff), hg: c(0x4c4654), hi: 1, fog: c(0xb4c8e6), exp: .92, lit: .03, glowW: .15, bulb: c(0x9a978f), gov: .04, star: 0 },
+  { n: 'SORE', el: 5, az: 200, top: c(0x0f0a26), mid: c(0x3a2a6e), hor: c(0xe39a74), glow: c(0xffc38a), sunC: c(0xffb98a), sunI: 2.2, hs: c(0x8f7fd0), hg: c(0x1a1428), hi: .55, fog: c(0x6a4f86), exp: 1, lit: .16, glowW: 1, bulb: c(0xffe2b0), gov: .35, star: 0 },
+  { n: 'MALAM', el: 32, az: 60, top: c(0x02030b), mid: c(0x080c24), hor: c(0x1c1f46), glow: c(0x9aa6ff), sunC: c(0x9fb0ff), sunI: .4, hs: c(0x34407a), hg: c(0x07060d), hi: .28, fog: c(0x0c1026), exp: 1, lit: .5, glowW: 1.7, bulb: c(0xfff0c8), gov: .8, star: 1 }
+];
+PH.forEach(p => p.dir = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - p.el), THREE.MathUtils.degToRad(p.az)));
+const ICON = ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 4v3M4.9 9.9l1.4 1.4M19.1 9.9l-1.4 1.4"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 7v4M9 9l3 3 3-3M3 21h18"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'];
+// bintang untuk malam
+const stars = (() => { const n = Q.weak ? 500 : 1200, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const v = new THREE.Vector3().setFromSphericalCoords(2500, Math.acos(Math.random() * .92 + .06), Math.random() * Math.PI * 2); p.set([v.x, v.y, v.z], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  const m = new THREE.PointsMaterial({ color: 0xffffff, size: Q.mobile ? 1.6 : 2, sizeAttenuation: false, transparent: true, opacity: 0, depthWrite: false, fog: false });
+  const pts = new THREE.Points(g, m); pts.frustumCulled = false; pts.renderOrder = -1; S.add(pts); return pts; })();
+const hr = new Date().getHours();
+let phA = hr >= 5 && hr < 10 ? 0 : hr >= 10 && hr < 15 ? 1 : hr >= 15 && hr < 18 ? 2 : 3, phB = phA, blend = 1, hold = 0, envT = 0;
+const HOLD = 24, BLEND = 5, U = SKY.sky.material.uniforms;
+const wkI = document.getElementById('wkI'), wkT = document.getElementById('wkT');
+const lbl = () => { wkI.innerHTML = ICON[phB]; wkT.textContent = PH[phB].n; };
+const next = () => { phA = phB; phB = (phB + 1) % 4; blend = 0; hold = 0; lbl(); };
+document.getElementById('wk').onclick = next;
+const L1 = (a, b, k) => a + (b - a) * k;
+function applyPhase(k) {
+  const a = PH[phA], b = PH[phB];
+  U.top.value.copy(a.top).lerp(b.top, k); U.mid.value.copy(a.mid).lerp(b.mid, k); U.hor.value.copy(a.hor).lerp(b.hor, k); U.glowC.value.copy(a.glow).lerp(b.glow, k);
+  sun.copy(a.dir).lerp(b.dir, k).normalize();
+  SUN.color.copy(a.sunC).lerp(b.sunC, k); SUN.intensity = L1(a.sunI, b.sunI, k);
+  HEMI.color.copy(a.hs).lerp(b.hs, k); HEMI.groundColor.copy(a.hg).lerp(b.hg, k); HEMI.intensity = L1(a.hi, b.hi, k);
+  S.fog.color.copy(a.fog).lerp(b.fog, k); R.toneMappingExposure = L1(a.exp, b.exp, k);
+  city.U.litP.value = L1(a.lit, b.lit, k); city.U.glow.value = L1(a.glowW, b.glowW, k);
+  if (BULB) BULB.color.copy(a.bulb).lerp(b.bulb, k); if (GOVG) GOVG.emissiveIntensity = L1(a.gov, b.gov, k);
+  stars.material.opacity = L1(a.star, b.star, k) * .9;
+}
+lbl(); applyPhase(1); SKY.refresh();
+function dayTick(dt) {
+  if (blend < 1) { blend = Math.min(1, blend + dt / BLEND); applyPhase(window.UI.ease(blend)); envT += dt; if (envT > (Q.weak ? 1.2 : .5) || blend === 1) { envT = 0; SKY.refresh(); } }
+  else if ((hold += dt) > HOLD) next();
+}
+const PP = post(R, S, C);
+function size() { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); PP.size(w, h); C.aspect = w / h; C.fov = w < h ? 58 : 42; C.updateProjectionMatrix(); }
+addEventListener('resize', size); size();
+const tune = autoTune(R, size);
+const clk = new THREE.Clock(), cam = K[0][0].clone().add(new THREE.Vector3(0, 30, 60)), look = K[0][1].clone(), P = new THREE.Vector3(), Tg = new THREE.Vector3(), v = new THREE.Vector3();
+let visible = true; document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) { clk.getDelta(); loop(); } });
+function loop() {
+  if (!visible) return;
+  const dt = Math.min(clk.getDelta(), .1), t = clk.elapsedTime; tune(dt);
+  const s = window.UI.stage(), i = Math.min(K.length - 2, Math.floor(s)), f = window.UI.ease(Math.min(1, s - i));
+  P.lerpVectors(K[i][0], K[i + 1][0], f); Tg.lerpVectors(K[i][1], K[i + 1][1], f);
+  P.x += window.UI.mx * 3; P.y -= window.UI.my * 1.5;
+  cam.lerp(P, 1 - Math.exp(-dt * 2.2)); look.lerp(Tg, 1 - Math.exp(-dt * 2.4)); C.position.copy(cam); C.lookAt(look);
+  SUN.target.position.copy(look); SUN.position.copy(look).addScaledVector(sun, 120);
+  const near = Math.round(s);
+  animText(title1, t, dt, near === 0 ? 1 : 0); animText(title2, t - .35, dt, near === 0 ? 1 : 0);
+  heads.forEach((h, k) => { if (!h) return; animText(h.userData.parts[0], t, dt, near === k ? 1 : 0); animText(h.userData.parts[1], t - .25, dt, near === k ? 1 : 0); });
+  hoverText();
+  dayTick(dt); city.update(t, Math.min(1, t / 3.2)); sky3.update(dt); trees.update(t); traffic.update(dt);
+  JET.forEach((j, k) => { j.scale.y = .8 + Math.sin(t * 3 + k) * .2; });
+  if (crowd) { crowd.update(dt);
+    ppl.forEach((o, k) => { if (o.chat) { if (Math.random() < dt * .15) o.p.play('agree', .3, true); return; }
+      const r = o.p.root;
+      if (o.wait > 0) { o.wait -= dt; if (o.wait <= 0) o.p.play('walk', .4); return; }
+      v.copy(o.tgt).sub(r.position); v.y = 0; const d = v.length();
+      if (d < 1.2) { o.tgt.set((hash(k, t) - .5) * 52, 0, -6 + (hash(t, k) - .5) * 40); if (Math.abs(o.tgt.x) < 8 && Math.abs(o.tgt.z - 4) < 8) o.tgt.x += 16; if (Math.random() < .25) { o.wait = 2 + Math.random() * 3; o.p.play('idle', .4); } return; }
+      const yaw = Math.atan2(v.x, v.z); let dy = yaw - r.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); r.rotation.y += dy * Math.min(1, dt * 3);
+      r.position.x += Math.sin(r.rotation.y) * o.sp * dt; r.position.z += Math.cos(r.rotation.y) * o.sp * dt;
+    }); }
+  PP.render();
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body></html>

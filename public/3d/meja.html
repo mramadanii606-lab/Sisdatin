@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meja Kerja 3D Sisdatin</title>
+<link rel="preconnect" href="https://fonts.gstatic.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css?v=90">
+<style>
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.main{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
+html,body{background:#0e0a1a}
+.hello{position:absolute;left:28px;top:24px;perspective:900px;max-width:calc(100% - 56px)}
+.hello small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hello small{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
+.hello h1{margin:0;font-size:clamp(38px,5vw,72px)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;pointer-events:auto}
+.chip{padding:10px 14px;border-radius:14px;background:rgba(27,20,49,.6);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.chip b{display:block;font-size:22px;font-weight:900}
+.chip span{font-size:12px;color:var(--mute)}
+.note{position:absolute;right:20px;top:22px;font-size:12px;color:var(--mute)}
+.lbl{position:absolute;left:0;top:0;transform:translate(-50%,0);text-align:center;pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.lbl b{display:block;font-size:14px;font-weight:800;text-shadow:0 2px 10px #000}
+.lbl span{font-size:11px;color:var(--mute)}
+.x-panel{position:absolute;z-index:30;right:22px;top:22px;bottom:22px;width:min(440px,calc(100% - 300px));padding:26px;border-radius:24px;background:linear-gradient(160deg,rgba(43,32,76,.82),rgba(18,12,34,.86));border:1px solid rgba(196,181,253,.25);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transform-origin:100% 50%;transform:perspective(1200px) rotateY(-38deg) translateX(80px);opacity:0;pointer-events:none;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;overflow:auto;perspective:900px}
+.panel.on{transform:none;opacity:1;pointer-events:auto}
+.panel h2{margin:14px 0 6px;font-size:34px}
+.panel p{color:var(--mute);margin:12px 0 18px}
+.panel .it{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);margin-bottom:8px;font-size:14px;opacity:0;transform:translateY(16px) rotateX(-30deg);transition:.6s}
+.panel.on .it{opacity:1;transform:none}
+.panel .it em{font-style:normal;font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(167,139,250,.2);color:var(--lav)}
+.panel .it em.ok{background:rgba(74,222,128,.15);color:#86efac}
+.back{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:99px;padding:8px 16px;font-size:13px}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:12px;color:var(--mute);background:rgba(0,0,0,.3);padding:6px 12px;border-radius:99px}
+#load{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);z-index:50;transition:opacity .8s;font-size:14px;color:var(--mute)}
+@media(max-width:820px){.hello{left:16px;top:16px}.hello h1{font-size:36px}.chips{gap:6px;margin-top:12px}.chip{padding:7px 10px}.chip b{font-size:17px}.note{display:none}}
+@media(max-width:520px){.chips{flex-wrap:nowrap}.chip{padding:6px 8px;border-radius:10px}.chip b{font-size:14px}.chip span{font-size:10px;line-height:1.2;display:block}.hello h1{font-size:30px}.hint{font-size:11px;white-space:nowrap}}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div class="main" id="main">
+  <div class="hello"><small id="hi">Selamat datang</small><h1 id="h1">BERANDA</h1>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div id="lbls"></div>
+  <div class="hint" id="hint">Arahkan ke benda di meja, klik untuk membuka menu</div>
+</div>
+<div id="load">Menyiapkan meja kerja 3D…</div>
+<script src="common.js?v=90"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { P, setLow } from './props2.js?v=90';
+// peran dari halaman induk: adm = Admin Disnaker, selain itu Perusahaan
+const QS = new URLSearchParams(location.search), ADM = QS.get('r') === 'adm';
+const NAMES = ADM ? { profil: 'Data Perusahaan', dokumen: 'Verifikasi Dokumen', verifikasi: 'Akun Pengguna', statistik: 'Statistik', panduan: 'Panduan', pengaturan: 'Settings' }
+  : { profil: 'Profil Perusahaan', dokumen: 'Dokumen Saya', verifikasi: 'Status Verifikasi', panduan: 'Panduan', pengaturan: 'Settings' };
+document.getElementById('hi').textContent = 'Selamat datang, ' + (QS.get('n') || (ADM ? 'Admin Disnaker' : 'Perusahaan'));
+const send = m => { try { parent.postMessage(Object.assign({ s90: 1 }, m), location.origin); } catch (e) {} };
+let paused = false;
+addEventListener('message', e => { if (e.origin !== location.origin || !e.data || !e.data.s90) return; const d = e.data;
+  if (d.chips) document.getElementById('chips').innerHTML = d.chips.map(c => '<div class="chip"><b>' + String(c[0]).replace(/[<>&]/g, '') + '</b><span>' + String(c[1]).replace(/[<>&]/g, '') + '</span></div>').join('');
+  if (d.name) document.getElementById('hi').textContent = 'Selamat datang, ' + d.name;
+  if ('pause' in d) { const was = paused; paused = !!d.pause; if (was && !paused) { clk.getDelta(); loop(); } } });
+const mobile = innerWidth < 900 || /Android|iPhone|iPad/i.test(navigator.userAgent);
+const weak = mobile || (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4;
+setLow(weak);
+
+make3D(document.getElementById('h1'), 16);
+const cv = document.getElementById('cv');
+const R = new THREE.WebGLRenderer({ canvas: cv, antialias: !mobile, powerPreference: 'high-performance' });
+let DPR = Math.min(devicePixelRatio, weak ? 1.25 : 1.75); R.setPixelRatio(DPR);
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1;
+R.shadowMap.enabled = true; R.shadowMap.type = weak ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+const S = new THREE.Scene();
+S.background = new THREE.Color(0x0e0a1a); S.fog = new THREE.Fog(0x0e0a1a, 14, 30);
+S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+S.environmentIntensity = .45;
+const C = new THREE.PerspectiveCamera(36, 1, .1, 100);
+const cnv = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const mk = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; return o; };
+
+// lights: warm desk lamp + cool window light
+S.add(new THREE.HemisphereLight(0xb9a6ff, 0x120c22, .35));
+const win = new THREE.DirectionalLight(0xc9d6ff, 1.6); win.position.set(5, 8, -6); win.castShadow = true;
+win.shadow.mapSize.set(weak ? 1024 : 2048, weak ? 1024 : 2048); Object.assign(win.shadow.camera, { left: -8, right: 8, top: 6, bottom: -6 }); win.shadow.bias = -.0004; S.add(win);
+const lamp = new THREE.SpotLight(0xffd59a, 90, 18, .62, .55, 1.6); lamp.position.set(-4.3, 3.6, -.9); lamp.target.position.set(-1.2, 0, .2);
+lamp.castShadow = true; lamp.shadow.mapSize.set(weak ? 512 : 1024, weak ? 512 : 1024); lamp.shadow.bias = -.0004; S.add(lamp, lamp.target);
+const fill = new THREE.PointLight(0xa78bfa, 14, 14); fill.position.set(4, 2.5, 3); S.add(fill);
+
+// desk: wood top with grain, steel legs, felt mat
+const grain = cnv(weak ? 1024 : 2048, weak ? 512 : 1024, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#5a3a24'); g.addColorStop(1, '#3e2717'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < 260; i++) { const y = Math.random() * h; x.strokeStyle = 'rgba(' + (Math.random() < .5 ? '30,16,8' : '140,96,60') + ',' + (.08 + Math.random() * .18) + ')'; x.lineWidth = 1 + Math.random() * 3; x.beginPath(); x.moveTo(0, y); for (let X = 0; X <= w; X += 64) x.lineTo(X, y + Math.sin(X * .004 + i) * 8 + Math.sin(X * .02 + i * 3) * 2); x.stroke(); } });
+const deskM = new THREE.MeshPhysicalMaterial({ map: grain, roughness: .42, clearcoat: .6, clearcoatRoughness: .25 });
+const desk = mk(new RoundedBoxGeometry(12, .3, 5.6, 4, .08), deskM, 0, -.15, -.2); S.add(desk);
+const legM = new THREE.MeshStandardMaterial({ color: 0x23202e, metalness: .9, roughness: .35 });
+for (const x of [-5.6, 5.6]) for (const z of [-2.6, 2.2]) S.add(mk(new THREE.BoxGeometry(.16, 4, .16), legM, x, -2.3, z));
+const mat = mk(new RoundedBoxGeometry(8.6, .03, 3.9, 2, .015), new THREE.MeshStandardMaterial({ color: 0x241a3e, roughness: .95 }), .2, .015, -.15); S.add(mat);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x140f22, roughness: .9 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -4.3; floor.receiveShadow = true; S.add(floor);
+
+// back wall with a glowing window and blinds
+{
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 16), new THREE.MeshStandardMaterial({ color: 0x1d1533, roughness: .95 })); wall.position.set(0, 2, -6); wall.receiveShadow = true; S.add(wall);
+  const sky = cnv(512, 512, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#2b2b6a'); g.addColorStop(.6, '#8a6fd8'); g.addColorStop(1, '#f0b98a'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = '#16122b'; for (let i = 0; i < 18; i++) { const bw = 20 + Math.random() * 30, bh = 60 + Math.random() * 160; x.fillRect(i * 30 - 10, h - bh, bw, bh); } });
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 4), new THREE.MeshBasicMaterial({ map: sky, color: 0x8f86b0 })); glass.position.set(2.5, 3.2, -5.98); S.add(glass);
+  const fr = new THREE.MeshStandardMaterial({ color: 0x2c2442, roughness: .5, metalness: .4 });
+  S.add(mk(new THREE.BoxGeometry(6.8, .15, .15), fr, 2.5, 5.25, -5.9), mk(new THREE.BoxGeometry(6.8, .15, .15), fr, 2.5, 1.15, -5.9), mk(new THREE.BoxGeometry(.12, 4.2, .12), fr, 2.5, 3.2, -5.9));
+  for (let i = 0; i < 12; i++) { const sl = mk(new THREE.BoxGeometry(6.6, .07, .2), new THREE.MeshStandardMaterial({ color: 0xd7d0ea, roughness: .6 }), 2.5, 5 - i * .2, -5.75); sl.rotation.x = .9; S.add(sl); }
+  // shelf with binders on the left wall
+  S.add(mk(new RoundedBoxGeometry(4, .12, .7, 2, .03), fr, -4.2, 3.2, -5.6));
+  const cols = [0x7c5cd6, 0xe9c56b, 0x4b2f9e, 0xa78bfa, 0x3d2a78, 0xd9d5e4, 0x7c5cd6];
+  cols.forEach((c, i) => { const b = mk(new RoundedBoxGeometry(.32, .9 + (i % 3) * .1, .6, 2, .03), new THREE.MeshStandardMaterial({ color: c, roughness: .5 }), -5.7 + i * .38, 3.72 + (i % 3) * .05, -5.55); b.rotation.z = i === 6 ? -.25 : 0; S.add(b); });
+}
+
+// desk lamp model
+{
+  const lm = new THREE.MeshStandardMaterial({ color: 0x2a2140, metalness: .7, roughness: .3 });
+  const g = new THREE.Group(); g.position.set(-4.9, 0, -1.4);
+  g.add(mk(new THREE.CylinderGeometry(.45, .5, .1, 40), lm, 0, .05, 0));
+  const a1 = mk(new THREE.CylinderGeometry(.05, .05, 2.2, 12), lm, .25, 1.1, 0); a1.rotation.z = -.25; g.add(a1);
+  const a2 = mk(new THREE.CylinderGeometry(.05, .05, 1.6, 12), lm, .9, 2.45, .25); a2.rotation.set(.3, 0, -1.15); g.add(a2);
+  const head = mk(new THREE.ConeGeometry(.42, .6, 40, 1, true), new THREE.MeshStandardMaterial({ color: 0xe9c56b, metalness: 1, roughness: .25, side: THREE.DoubleSide }), .6, 3.55, .5); head.rotation.set(.35, 0, -.7); g.add(head);
+  g.add(mk(new THREE.SphereGeometry(.14, 20, 12), new THREE.MeshBasicMaterial({ color: 0xfff2d0 }), .62, 3.5, .52));
+  S.add(g);
+}
+// beam dust
+const dust = (() => { const n = weak ? 150 : 400, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const k = Math.random(); p[i * 3] = -4.3 + (3.1) * k + (Math.random() - .5) * 2.4 * k; p[i * 3 + 1] = 3.6 - 3.4 * k; p[i * 3 + 2] = -.9 + 1.1 * k + (Math.random() - .5) * 2 * k; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); const d = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffe2b0, size: .025, transparent: true, opacity: .7, depthWrite: false })); S.add(d); return d; })();
+
+// menu objects placed on the desk, each on a steel coaster
+const LAY = ADM ? { profil: [-2.7, -1.35], statistik: [0, -1.5], panduan: [2.7, -1.35], dokumen: [-2.25, 1.0], verifikasi: [0, 1.05], pengaturan: [2.25, 1.0] }
+  : { profil: [-2.25, -1.35], panduan: [2.25, -1.35], dokumen: [-2.25, 1.0], verifikasi: [0, 1.05], pengaturan: [2.25, 1.0] };
+const keys = Object.keys(LAY), objs = {}, lblHost = document.getElementById('lbls');
+const coasterM = new THREE.MeshStandardMaterial({ color: 0x3a3352, metalness: .9, roughness: .25 });
+const ringM = new THREE.MeshBasicMaterial({ color: 0xc4b5fd, transparent: true, opacity: 0 });
+keys.forEach((k, i) => {
+  const [x, z] = LAY[k], sc = .78, o = P[k]();
+  const base = new THREE.Vector3(x, .9 * sc + .1, z);
+  const coaster = mk(new THREE.CylinderGeometry(.6, .64, .07, 48), coasterM, x, .065, z); S.add(coaster);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.66, .025, 8, 64), ringM.clone()); ring.rotation.x = -Math.PI / 2; ring.position.set(x, .11, z); S.add(ring);
+  const ry = -x * .06;
+  o.position.copy(base); o.rotation.y = ry; o.scale.setScalar(sc);
+  o.userData = Object.assign(o.userData, { k, base, ry, sc, rx: o.rotation.x, hov: 0, sel: 0, ph: i * .9, ring });
+  S.add(o); objs[k] = o;
+  const l = document.createElement('div'); l.className = 'lbl'; l.innerHTML = '<b>' + NAMES[k] + '</b>'; lblHost.appendChild(l); o.userData.lbl = l;
+});
+// desk extras
+{ const h = P.hat(); h.position.set(-4.3, .02, 1.75); h.rotation.set(0, .6, 0); h.scale.setScalar(.75); S.add(h);
+  const mg = P.mug(); mg.position.set(4.85, .24, -.6); S.add(mg);
+  const pl = P.plant(); pl.position.set(5.1, .15, -1.9); pl.scale.setScalar(1.6); S.add(pl);
+  // name plate
+  const np = cnv(1024, 160, (x, w, h) => { x.fillStyle = '#1b1035'; x.fillRect(0, 0, w, h); x.fillStyle = '#e9c56b'; x.fillRect(0, h - 10, w, 10); x.fillStyle = '#fff'; x.font = '900 64px Archivo, Arial'; x.fillText(ADM ? 'DINAS TENAGA KERJA' : 'SISDATIN', 40, 100); });
+  const plate = new THREE.Group(); plate.position.set(0, .17, 2.48); plate.rotation.x = -.35;
+  plate.add(mk(new THREE.BoxGeometry(2.6, .4, .08), new THREE.MeshStandardMaterial({ color: 0x1b1035, metalness: .5, roughness: .3 })));
+  plate.add(mk(new THREE.PlaneGeometry(2.5, .38), new THREE.MeshBasicMaterial({ map: np }), 0, 0, .041)); S.add(plate);
+  // pen + sticky notes
+  const pen = mk(new THREE.CylinderGeometry(.03, .03, 1, 12), new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 1, roughness: .3 }), 1.8, .05, 2.0); pen.rotation.set(Math.PI / 2, 0, .9); S.add(pen);
+  [0, 1].forEach(i => { const n = mk(new THREE.BoxGeometry(.5, .01, .5), new THREE.MeshStandardMaterial({ color: i ? 0xc4b5fd : 0xffe48a, roughness: .9 }), -2.1 + i * .15, .035 + i * .01, 2.0 + i * .05); n.rotation.y = .2 - i * .3; S.add(n); });
+}
+
+const comp = new EffectComposer(R); comp.addPass(new RenderPass(S, C));
+if (!weak) comp.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), .22, .4, .97)); comp.addPass(new OutputPass());
+function size() {
+  const w = innerWidth, h = innerHeight; R.setSize(w, h, false); comp.setPixelRatio(R.getPixelRatio()); comp.setSize(w, h); C.aspect = w / h;
+  C.fov = w < h ? 50 : 36; C.updateProjectionMatrix(); if (window.__fit) fitHome();
+}
+addEventListener('resize', size); size();
+
+const HOME = innerWidth < innerHeight ? { p: new THREE.Vector3(0, 15.5, 9.5), t: new THREE.Vector3(0, 2.2, -.6) } : { p: new THREE.Vector3(0, 7.2, 12.4), t: new THREE.Vector3(0, .3, -.4) };
+// jarak kamera menyesuaikan lebar kotak: semua benda di meja selalu masuk bingkai
+const HDIR = HOME.p.clone().sub(HOME.t), HLEN = HDIR.length(); HDIR.normalize();
+function fitHome() { const hf = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(C.fov) / 2) * C.aspect); const d = Math.max(HLEN * .82, 5.2 / Math.tan(hf / 2));
+  HOME.p.copy(HOME.t).addScaledVector(HDIR, d); try { if (!cur) cam.P = HOME.p.clone(); } catch (e) {} }
+window.__fit = 1; fitHome();
+const INTRO = { p: new THREE.Vector3(-3, 11, 4), t: new THREE.Vector3(0, 0, -.4) };
+const cam = { p: INTRO.p.clone(), t: INTRO.t.clone(), P: HOME.p.clone(), T: HOME.t.clone() };
+let mx = 0, my = 0, cur = null;
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+// klik benda: kamera mendekat, lalu menu aslinya dibuka di halaman induk
+let goT = 0;
+function focus(k) {
+  const o = objs[k]; cur = k;
+  const port = innerWidth < innerHeight;
+  cam.P = o.userData.base.clone().add(port ? new THREE.Vector3(0, 2.6, 5.4) : new THREE.Vector3(0, 1.7, 4.3));
+  cam.T = o.userData.base.clone().add(port ? new THREE.Vector3(0, -1.5, 0) : new THREE.Vector3(0, .35, 0));
+  document.querySelector('.hello').style.cssText = 'opacity:0;transform:translateY(-20px);transition:.6s';
+  clearTimeout(goT); goT = setTimeout(() => { send({ go: k }); setTimeout(home, 900); }, 650);
+}
+function home() {
+  cur = null; cam.P = HOME.p.clone(); cam.T = HOME.t.clone();
+  document.querySelector('.hello').style.cssText = 'opacity:1;transition:.8s .3s';
+}
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(-9, -9); let hov = null;
+cv.addEventListener('pointermove', e => { ptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); });
+cv.addEventListener('click', () => { if (hov && !cur) focus(hov); });
+const L = document.getElementById('load'); L.style.opacity = 0; setTimeout(() => L.remove(), 900);
+let visible = true; document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible && !paused) { clk.getDelta(); loop(); } });
+let ft = 0, fn = 0, tuned = false;
+
+const clk = new THREE.Clock(), v = new THREE.Vector3();
+function loop() {
+  if (!visible || paused) return;
+  const dt = Math.min(clk.getDelta(), .1), t = clk.elapsedTime, kf = 1 - Math.exp(-dt * 2.6);
+  if (!tuned) { ft += dt; fn++; if (fn > 90) { tuned = true; if (ft / fn > 1 / 40 && DPR > .8) { DPR = Math.max(.75, DPR * .7); R.setPixelRatio(DPR); size(); } } }
+  ray.setFromCamera(ptr, C);
+  const hit = ray.intersectObjects(Object.values(objs), true)[0];
+  let h = null; if (hit) { let p = hit.object; while (p && !p.userData.k) p = p.parent; h = p && p.userData.k; }
+  hov = h; cv.style.cursor = h ? 'pointer' : 'default';
+  keys.forEach((k, i) => {
+    const o = objs[k], u = o.userData, intro = Math.min(1, Math.max(0, (t - .6 - i * .14) / .9)), e = intro < 1 ? 1 - Math.pow(1 - intro, 3) * Math.cos(intro * 9) : 1;
+    u.hov += ((h === k || cur === k ? 1 : 0) - u.hov) * .1;
+    u.sel += ((cur === k ? 1 : 0) - u.sel) * .06;
+    o.position.set(u.base.x, u.base.y + (1 - e) * 3 + u.hov * .45 + Math.sin(t * 1.6 + u.ph) * .04 * u.hov, u.base.z);
+    o.rotation.y = u.ry + u.sel * Math.sin(t * .5) * .5 + u.hov * Math.sin(t * 1.2 + u.ph) * .12;
+    o.rotation.x = u.rx * (1 - u.hov * .6);
+    o.scale.setScalar(u.sc * (1 + u.hov * .12) * Math.max(.001, Math.min(1, intro * 1.4)));
+    u.ring.material.opacity = u.hov * .9; u.ring.scale.setScalar(1 + Math.sin(t * 3) * .03 * u.hov);
+    if (u.tick) u.tick(t);
+    v.copy(u.base); v.y = .12; v.z += .66; v.project(C);
+    u.lbl.style.transform = 'translate(-50%,0) translate(' + ((v.x * .5 + .5) * innerWidth) + 'px,' + ((-v.y * .5 + .5) * innerHeight) + 'px)';
+    u.lbl.style.opacity = cur ? 0 : Math.min(1, intro) * (.6 + u.hov * .4);
+  });
+  dust.material.opacity = .45 + Math.sin(t * 1.3) * .15; dust.rotation.y = Math.sin(t * .2) * .02;
+  lamp.intensity = 90 + Math.sin(t * 13) * .8;
+  cam.p.lerp(cam.P, kf); cam.t.lerp(cam.T, kf * 1.1);
+  C.position.set(cam.p.x + mx * (cur ? .3 : 1.1), cam.p.y - my * (cur ? .2 : .5), cam.p.z); C.lookAt(cam.t);
+  comp.render(); requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body></html>
