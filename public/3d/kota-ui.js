@@ -19,7 +19,7 @@
   setTimeout(UI.loader.done, 20000);
   addEventListener('error', e => { if (/WebGL|import|module/i.test(String(e.message))) { const L = document.getElementById('load'); if (L) L.textContent = 'Tampilan 3D tidak bisa dimuat di perangkat ini.'; } });
   let tt; UI.toast = m => { let el = document.querySelector('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); } el.textContent = m; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200); };
-  // Sisdatin: tombol masuk membuka halaman login di halaman induk
+  // tombol masuk membuka halaman login di halaman induk
   const toLogin = () => { try { if (parent !== window) parent.postMessage({ s90: 'login' }, location.origin); else location.href = '/login'; } catch (e) { location.href = '/login'; } };
   document.querySelectorAll('[data-login],.ms').forEach(b => b.onclick = e => { e.preventDefault(); toLogin(); });
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = e => { e.preventDefault(); const t = document.querySelector(b.getAttribute('data-go')); if (t) t.scrollIntoView({ behavior: 'smooth' }); });

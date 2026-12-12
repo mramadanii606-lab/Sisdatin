@@ -67,7 +67,7 @@ window.MENU = [
 ];
 
 window.sidebar = function (host, onPick) {
-  host.innerHTML = '<div class="brand"><img src="img/logo.png" alt=""><div><b>SISDATIN</b><small>Disnaker Tanjab Barat</small></div></div>' +
+  host.innerHTML = '<div class="brand"><img src="img/logo.png" alt=""><div><b>DISNAKER</b><small>Tanjab Barat</small></div></div>' +
     '<div class="grp">Menu</div>' +
     MENU.map((m, i) => '<button data-k="' + m.k + '"' + (i ? '' : ' class="on"') + '>' + ICON[m.k] + m.n + '</button>').join('') +
     '<div class="me"><i>PT</i><div><b style="font-size:13px">PT Contoh Sejahtera</b><small>Akun perusahaan</small></div></div>';

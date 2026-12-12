@@ -15,7 +15,7 @@ export const OUTFITS = [
 ];
 
 export async function loadCrowd(onProgress) {
-  const res = await fetch('models/xbot.glb?v=90');
+  const res = await fetch('models/xbot.glb?v=91');
   const total = +res.headers.get('content-length') || 2930032; const rd = res.body.getReader(); const parts = []; let got = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onProgress && onProgress(Math.min(1, got / total)); }
   const bin = await new Blob(parts).arrayBuffer();

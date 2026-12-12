@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meja Kerja 3D Sisdatin</title>
-<link rel="preconnect" href="https://fonts.gstatic.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=90">
+<title>Meja Kerja 3D</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="common.css?v=91">
 <style>
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.main{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
+.main{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:2}
 html,body{background:#0e0a1a}
 .hello{position:absolute;left:28px;top:24px;perspective:900px;max-width:calc(100% - 56px)}
 .hello small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hello small{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
-.hello h1{margin:0;font-size:clamp(38px,5vw,72px)}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;pointer-events:auto}
-.chip{padding:10px 14px;border-radius:14px;background:rgba(27,20,49,.6);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.chip b{display:block;font-size:22px;font-weight:900}
-.chip span{font-size:12px;color:var(--mute)}
+.hello small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.hello h1{margin:0;font-size:clamp(26px,2.9vw,44px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;pointer-events:auto}
+.chip{padding:7px 11px;border-radius:12px;background:rgba(27,20,49,.6);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.chip b{display:block;font-size:17px;font-weight:900}
+.chip span{font-size:11px;color:var(--mute)}
 .note{position:absolute;right:20px;top:22px;font-size:12px;color:var(--mute)}
 .lbl{position:absolute;left:0;top:0;transform:translate(-50%,0);text-align:center;pointer-events:none;transition:opacity .4s;white-space:nowrap}
 .lbl b{display:block;font-size:14px;font-weight:800;text-shadow:0 2px 10px #000}
@@ -29,9 +29,9 @@ html,body{background:#0e0a1a}
 .panel .it em.ok{background:rgba(74,222,128,.15);color:#86efac}
 .back{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:99px;padding:8px 16px;font-size:13px}
 .hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:12px;color:var(--mute);background:rgba(0,0,0,.3);padding:6px 12px;border-radius:99px}
-#load{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);z-index:50;transition:opacity .8s;font-size:14px;color:var(--mute)}
-@media(max-width:820px){.hello{left:16px;top:16px}.hello h1{font-size:36px}.chips{gap:6px;margin-top:12px}.chip{padding:7px 10px}.chip b{font-size:17px}.note{display:none}}
-@media(max-width:520px){.chips{flex-wrap:nowrap}.chip{padding:6px 8px;border-radius:10px}.chip b{font-size:14px}.chip span{font-size:10px;line-height:1.2;display:block}.hello h1{font-size:30px}.hint{font-size:11px;white-space:nowrap}}
+#load{position:absolute;inset:0;z-index:1;background:#0e0a1a center/cover no-repeat;transition:opacity 1s;pointer-events:none}
+@media(max-width:820px){.hello{left:16px;top:16px}.hello h1{font-size:26px}.chips{gap:6px;margin-top:12px}.chip{padding:7px 10px}.chip b{font-size:17px}.note{display:none}}
+@media(max-width:520px){.chips{flex-wrap:nowrap}.chip{padding:6px 8px;border-radius:10px}.chip b{font-size:14px}.chip span{font-size:10px;line-height:1.2;display:block}.hello h1{font-size:22px}.hint{font-size:11px;white-space:nowrap}}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div class="main" id="main">
@@ -41,8 +41,9 @@ html,body{background:#0e0a1a}
   <div id="lbls"></div>
   <div class="hint" id="hint">Arahkan ke benda di meja, klik untuk membuka menu</div>
 </div>
-<div id="load">Menyiapkan meja kerja 3D…</div>
-<script src="common.js?v=90"></script>
+<div id="load" aria-hidden="true"></div>
+<script>(function(){var r=/[?&]r=adm/.test(location.search)?"adm":"pt",m=innerWidth<innerHeight*0.9?"m":"d";document.getElementById("load").style.backgroundImage="url(poster/meja-"+r+"-"+m+".webp?v=91)";})();</script>
+<script src="common.js?v=91"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -52,9 +53,9 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { P, setLow } from './props2.js?v=90';
+import { P, setLow } from './props2.js?v=91';
 // peran dari halaman induk: adm = Admin Disnaker, selain itu Perusahaan
-const QS = new URLSearchParams(location.search), ADM = QS.get('r') === 'adm';
+const QS = new URLSearchParams(location.search), ADM = QS.get('r') === 'adm', HOLD = QS.get('hold') === '1'; let side = 0;
 const NAMES = ADM ? { profil: 'Data Perusahaan', dokumen: 'Verifikasi Dokumen', verifikasi: 'Akun Pengguna', statistik: 'Statistik', panduan: 'Panduan', pengaturan: 'Settings' }
   : { profil: 'Profil Perusahaan', dokumen: 'Dokumen Saya', verifikasi: 'Status Verifikasi', panduan: 'Panduan', pengaturan: 'Settings' };
 document.getElementById('hi').textContent = 'Selamat datang, ' + (QS.get('n') || (ADM ? 'Admin Disnaker' : 'Perusahaan'));
@@ -63,12 +64,14 @@ let paused = false;
 addEventListener('message', e => { if (e.origin !== location.origin || !e.data || !e.data.s90) return; const d = e.data;
   if (d.chips) document.getElementById('chips').innerHTML = d.chips.map(c => '<div class="chip"><b>' + String(c[0]).replace(/[<>&]/g, '') + '</b><span>' + String(c[1]).replace(/[<>&]/g, '') + '</span></div>').join('');
   if (d.name) document.getElementById('hi').textContent = 'Selamat datang, ' + d.name;
+  if (d.focus && objs[d.focus]) { side = d.side || 0; view(); focus(d.focus, true); }
+  if (d.home) { side = 0; view(); if (cur) home(); }
   if ('pause' in d) { const was = paused; paused = !!d.pause; if (was && !paused) { clk.getDelta(); loop(); } } });
 const mobile = innerWidth < 900 || /Android|iPhone|iPad/i.test(navigator.userAgent);
 const weak = mobile || (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4;
 setLow(weak);
 
-make3D(document.getElementById('h1'), 16);
+make3D(document.getElementById('h1'), 10);
 const cv = document.getElementById('cv');
 const R = new THREE.WebGLRenderer({ canvas: cv, antialias: !mobile, powerPreference: 'high-performance' });
 let DPR = Math.min(devicePixelRatio, weak ? 1.25 : 1.75); R.setPixelRatio(DPR);
@@ -86,7 +89,7 @@ const mk = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.po
 S.add(new THREE.HemisphereLight(0xb9a6ff, 0x120c22, .35));
 const win = new THREE.DirectionalLight(0xc9d6ff, 1.6); win.position.set(5, 8, -6); win.castShadow = true;
 win.shadow.mapSize.set(weak ? 1024 : 2048, weak ? 1024 : 2048); Object.assign(win.shadow.camera, { left: -8, right: 8, top: 6, bottom: -6 }); win.shadow.bias = -.0004; S.add(win);
-const lamp = new THREE.SpotLight(0xffd59a, 90, 18, .62, .55, 1.6); lamp.position.set(-4.3, 3.6, -.9); lamp.target.position.set(-1.2, 0, .2);
+const lamp = new THREE.SpotLight(0xffd59a, 90, 18, .62, .55, 1.6); lamp.position.set(-4.25, 1.8, -.1); lamp.target.position.set(-1.2, 0, .2);
 lamp.castShadow = true; lamp.shadow.mapSize.set(weak ? 512 : 1024, weak ? 512 : 1024); lamp.shadow.bias = -.0004; S.add(lamp, lamp.target);
 const fill = new THREE.PointLight(0xa78bfa, 14, 14); fill.position.set(4, 2.5, 3); S.add(fill);
 
@@ -117,12 +120,12 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStan
 // desk lamp model
 {
   const lm = new THREE.MeshStandardMaterial({ color: 0x2a2140, metalness: .7, roughness: .3 });
-  const g = new THREE.Group(); g.position.set(-4.9, 0, -1.4);
+  const g = new THREE.Group(); g.position.set(-5.4, 0, -.3); g.scale.setScalar(.74);
   g.add(mk(new THREE.CylinderGeometry(.45, .5, .1, 40), lm, 0, .05, 0));
   const a1 = mk(new THREE.CylinderGeometry(.05, .05, 2.2, 12), lm, .25, 1.1, 0); a1.rotation.z = -.25; g.add(a1);
   const a2 = mk(new THREE.CylinderGeometry(.05, .05, 1.6, 12), lm, .9, 2.45, .25); a2.rotation.set(.3, 0, -1.15); g.add(a2);
-  const head = mk(new THREE.ConeGeometry(.42, .6, 40, 1, true), new THREE.MeshStandardMaterial({ color: 0xe9c56b, metalness: 1, roughness: .25, side: THREE.DoubleSide }), .6, 3.55, .5); head.rotation.set(.35, 0, -.7); g.add(head);
-  g.add(mk(new THREE.SphereGeometry(.14, 20, 12), new THREE.MeshBasicMaterial({ color: 0xfff2d0 }), .62, 3.5, .52));
+  const head = mk(new THREE.ConeGeometry(.42, .6, 40, 1, true), new THREE.MeshStandardMaterial({ color: 0xe9c56b, metalness: 1, roughness: .25, side: THREE.DoubleSide }), 1.72, 2.62, .28); head.rotation.set(.15, 0, .55); g.add(head);
+  g.add(mk(new THREE.SphereGeometry(.14, 20, 12), new THREE.MeshBasicMaterial({ color: 0xfff2d0 }), 1.6, 2.44, .28));
   S.add(g);
 }
 // beam dust
@@ -149,11 +152,6 @@ keys.forEach((k, i) => {
 { const h = P.hat(); h.position.set(-4.3, .02, 1.75); h.rotation.set(0, .6, 0); h.scale.setScalar(.75); S.add(h);
   const mg = P.mug(); mg.position.set(4.85, .24, -.6); S.add(mg);
   const pl = P.plant(); pl.position.set(5.1, .15, -1.9); pl.scale.setScalar(1.6); S.add(pl);
-  // name plate
-  const np = cnv(1024, 160, (x, w, h) => { x.fillStyle = '#1b1035'; x.fillRect(0, 0, w, h); x.fillStyle = '#e9c56b'; x.fillRect(0, h - 10, w, 10); x.fillStyle = '#fff'; x.font = '900 64px Archivo, Arial'; x.fillText(ADM ? 'DINAS TENAGA KERJA' : 'SISDATIN', 40, 100); });
-  const plate = new THREE.Group(); plate.position.set(0, .17, 2.48); plate.rotation.x = -.35;
-  plate.add(mk(new THREE.BoxGeometry(2.6, .4, .08), new THREE.MeshStandardMaterial({ color: 0x1b1035, metalness: .5, roughness: .3 })));
-  plate.add(mk(new THREE.PlaneGeometry(2.5, .38), new THREE.MeshBasicMaterial({ map: np }), 0, 0, .041)); S.add(plate);
   // pen + sticky notes
   const pen = mk(new THREE.CylinderGeometry(.03, .03, 1, 12), new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 1, roughness: .3 }), 1.8, .05, 2.0); pen.rotation.set(Math.PI / 2, 0, .9); S.add(pen);
   [0, 1].forEach(i => { const n = mk(new THREE.BoxGeometry(.5, .01, .5), new THREE.MeshStandardMaterial({ color: i ? 0xc4b5fd : 0xffe48a, roughness: .9 }), -2.1 + i * .15, .035 + i * .01, 2.0 + i * .05); n.rotation.y = .2 - i * .3; S.add(n); });
@@ -163,7 +161,7 @@ const comp = new EffectComposer(R); comp.addPass(new RenderPass(S, C));
 if (!weak) comp.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), .22, .4, .97)); comp.addPass(new OutputPass());
 function size() {
   const w = innerWidth, h = innerHeight; R.setSize(w, h, false); comp.setPixelRatio(R.getPixelRatio()); comp.setSize(w, h); C.aspect = w / h;
-  C.fov = w < h ? 50 : 36; C.updateProjectionMatrix(); if (window.__fit) fitHome();
+  C.fov = w < h ? 50 : 36; view(); if (window.__fit) fitHome();
 }
 addEventListener('resize', size); size();
 
@@ -180,13 +178,14 @@ addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.
 
 // klik benda: kamera mendekat, lalu menu aslinya dibuka di halaman induk
 let goT = 0;
-function focus(k) {
+function view() { const w = innerWidth, h = innerHeight; if (side) C.setViewOffset(w, h, w * side, 0, w, h); else C.clearViewOffset(); C.updateProjectionMatrix(); }
+function focus(k, silent) {
   const o = objs[k]; cur = k;
   const port = innerWidth < innerHeight;
   cam.P = o.userData.base.clone().add(port ? new THREE.Vector3(0, 2.6, 5.4) : new THREE.Vector3(0, 1.7, 4.3));
   cam.T = o.userData.base.clone().add(port ? new THREE.Vector3(0, -1.5, 0) : new THREE.Vector3(0, .35, 0));
   document.querySelector('.hello').style.cssText = 'opacity:0;transform:translateY(-20px);transition:.6s';
-  clearTimeout(goT); goT = setTimeout(() => { send({ go: k }); setTimeout(home, 900); }, 650);
+  clearTimeout(goT); if (!silent) goT = setTimeout(() => { send({ go: k }); if (!HOLD) setTimeout(home, 900); }, 650);
 }
 function home() {
   cur = null; cam.P = HOME.p.clone(); cam.T = HOME.t.clone();
@@ -195,7 +194,7 @@ function home() {
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(-9, -9); let hov = null;
 cv.addEventListener('pointermove', e => { ptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); });
 cv.addEventListener('click', () => { if (hov && !cur) focus(hov); });
-const L = document.getElementById('load'); L.style.opacity = 0; setTimeout(() => L.remove(), 900);
+const L = document.getElementById('load'); let lf = 0;
 let visible = true; document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible && !paused) { clk.getDelta(); loop(); } });
 let ft = 0, fn = 0, tuned = false;
 
@@ -226,7 +225,7 @@ function loop() {
   lamp.intensity = 90 + Math.sin(t * 13) * .8;
   cam.p.lerp(cam.P, kf); cam.t.lerp(cam.T, kf * 1.1);
   C.position.set(cam.p.x + mx * (cur ? .3 : 1.1), cam.p.y - my * (cur ? .2 : .5), cam.p.z); C.lookAt(cam.t);
-  comp.render(); requestAnimationFrame(loop);
+  comp.render(); if (L && ++lf === 30) { L.style.opacity = 0; setTimeout(() => L.remove(), 1100); } requestAnimationFrame(loop);
 }
 loop();
 </script>

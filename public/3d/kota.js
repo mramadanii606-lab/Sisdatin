@@ -24,7 +24,7 @@ export function renderer(cv) {
 // bloom on capable machines only
 export function post(R, S, C) {
   if (Q.weak) return { render: () => R.render(S, C), size: () => {} };
-  const c = new EffectComposer(R); c.addPass(new RenderPass(S, C)); c.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), .55, .5, .82)); c.addPass(new OutputPass());
+  const c = new EffectComposer(R); c.addPass(new RenderPass(S, C)); c.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), .38, .45, .93)); c.addPass(new OutputPass());
   return { render: () => c.render(), size: (w, h) => { c.setPixelRatio(R.getPixelRatio()); c.setSize(w, h); } };
 }
 // lowers resolution once if the first seconds run slowly
@@ -42,7 +42,7 @@ export function sky(S, R, { elevation = 6, azimuth = 200, top = 0x0f0a26, mid = 
     vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_Position = p.xyww; }',
     fragmentShader: `uniform vec3 top, mid, hor, glowC, sun; varying vec3 vD;
       void main(){ float y = vD.y; vec3 c = mix(hor, mid, smoothstep(-.02, .22, y)); c = mix(c, top, smoothstep(.2, .75, y));
-        float s = max(dot(vD, normalize(sun)), 0.); c += glowC * (pow(s, 8.) * .55 + pow(s, 200.) * 2.5) * smoothstep(-.1, .05, y);
+        float s = max(dot(vD, normalize(sun)), 0.); c += glowC * (pow(s, 8.) * .3 + pow(s, 300.) * .9) * smoothstep(-.1, .05, y);
         c = mix(c, hor * .55, smoothstep(.0, -.2, y));
         gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
