@@ -248,7 +248,8 @@ module.exports = function setupWA(app, h) {
     let j; try { j = JSON.parse(raw.toString('utf8')); } catch (e) { return; }
     (j.entry || []).forEach(en => (en.changes || []).forEach(ch => {
       const v = ch.value || {};
-      if (v.metadata && v.metadata.phone_number_id && String(v.metadata.phone_number_id) !== PHONE_ID) return;
+      console.log('[WA] webhook masuk. phone_number_id Meta:', v.metadata && v.metadata.phone_number_id, 'WA_PHONE_ID Railway:', PHONE_ID, 'jumlah pesan:', (v.messages || []).length);
+      if (v.metadata && v.metadata.phone_number_id && String(v.metadata.phone_number_id) !== PHONE_ID) { console.log('[WA] DIBUANG karena WA_PHONE_ID beda. Samakan WA_PHONE_ID di Railway dengan Phone number ID di Meta.'); return; }
       (v.messages || []).forEach(m => {
         const from = normNo(m.from);
         console.log('[WA] masuk dari', from, 'tipe:', m.type, 'isi:', (m.text && m.text.body) || '-');
