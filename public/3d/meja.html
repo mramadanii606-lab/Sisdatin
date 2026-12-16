@@ -198,7 +198,7 @@ function home() {
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(-9, -9); let hov = null;
 cv.addEventListener('pointermove', e => { ptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); });
 cv.addEventListener('click', () => { if (hov && !cur) focus(hov); });
-const L = document.getElementById('load'); let lf = 0;
+let L = document.getElementById('load'), lf = 0, lS = 0, lT = performance.now();
 let visible = true; document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible && !paused) { clk.getDelta(); loop(); } });
 const SH = shadowPacer(R, MUTU.tier === 2 ? 1 : 2), tune = governor({ R, resize: size, bloom: BL, onLow: () => { SH.every = 3; } }), tick = pacer();
 let pmx = 9, pmy = 9, started = false;
@@ -233,7 +233,7 @@ function loop() {
   lamp.intensity = 90 + Math.sin(t * 13) * .8;
   cam.p.lerp(cam.P, kf); cam.t.lerp(cam.T, kf * 1.1);
   C.position.set(cam.p.x + mx * (cur ? .3 : 1.1), cam.p.y - my * (cur ? .2 : .5), cam.p.z); C.lookAt(cam.t);
-  SH.tick(); draw(); if (L && ++lf === 2) { L.style.transition = 'opacity .6s'; L.style.opacity = 0; setTimeout(() => L.remove(), 700); } requestAnimationFrame(loop);
+  SH.tick(); draw(); if (L) { const n = performance.now(), d = n - lT; lT = n; lS = d < 50 ? lS + 1 : 0; if (lS >= 12 || ++lf > 240) { L.style.transition = 'opacity 1.1s ease'; L.style.opacity = 0; const L0 = L; L = null; setTimeout(() => L0.remove(), 1200); } } requestAnimationFrame(loop);
 }
 // tunggu shader siap di latar (gambar awal tetap tampil), lalu langsung bergerak
 siap(R, S, C).then(() => { started = true; clk.getDelta(); loop(); });

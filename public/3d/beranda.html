@@ -18,8 +18,12 @@
 @media(max-width:900px){.s90wk{bottom:auto;top:70px;right:12px;padding:7px 12px}}
 #poster{position:fixed;inset:-3%;z-index:0;background:#0a1230 center/cover no-repeat;pointer-events:none;animation:pst92 9s ease-in-out infinite alternate;will-change:transform;transition:opacity .7s ease}
 @keyframes pst92{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.06) translate3d(-1.2%,-.8%,0)}}
-#cv{opacity:0;transition:opacity .6s ease}
-@media (prefers-reduced-motion:reduce){#poster{animation:none}}
+#cv{opacity:0;transition:opacity 1.3s ease}
+#poster::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,236,190,.16) 48%,rgba(255,255,255,.22) 50%,rgba(255,236,190,.16) 52%,transparent 65%);transform:translate3d(-120%,0,0);animation:sw92 3.2s ease-in-out .4s infinite;will-change:transform}
+@keyframes sw92{0%{transform:translate3d(-120%,0,0)}60%,100%{transform:translate3d(120%,0,0)}}
+#poster.out{opacity:0;transition:opacity 1.3s ease}
+#poster.out::after{animation:none;opacity:0}
+@media (prefers-reduced-motion:reduce){#poster,#poster::after{animation:none}}
 </style>
 </head><body class="g-b">
 <div id="poster" aria-hidden="true"></div>
@@ -260,6 +264,8 @@ let visible = true, paused = false; document.addEventListener('visibilitychange'
 addEventListener('message', e => { if (e.origin !== location.origin || !e.data || !e.data.s90 || !('pause' in e.data)) return; const was = paused; paused = !!e.data.pause; if (was && !paused && visible) { clk.getDelta(); loop(); } });
 // gambar awal tampil instan; kota 3D hidup muncul halus setelah siap
 let frames = 0; const POS = document.getElementById('poster');
+let built = false, shown = false, smooth = 0, lastT = performance.now(), t0 = performance.now(); const LIMIT = Q.phone ? 10000 : 8000;
+function reveal() { if (shown) return; shown = true; window.__dpRev = Math.round(performance.now()); cv.style.opacity = 1; POS.classList.add('out'); setTimeout(() => POS.remove(), 1500); try { parent.postMessage({ s90: 1, kotaTampil: 1 }, location.origin); } catch (e) {} }
 let started = false;
 function loop() {
   if (!visible || paused || !started) return;
@@ -294,18 +300,20 @@ function loop() {
       r.position.x += Math.sin(r.rotation.y) * o.sp * dt; r.position.z += Math.cos(r.rotation.y) * o.sp * dt;
     }); }
   SH.tick(); PP.render();
-  // v9.2: kota 3D tampil sejak bingkai ke-2 (dulu menunggu 40 bingkai, terasa macet beberapa detik)
-  if (POS && ++frames === 2) { cv.style.opacity = 1; const P0 = POS; setTimeout(() => { P0.style.opacity = 0; setTimeout(() => P0.remove(), 800); }, 450); }
+  // v9.3: kota 3D dipanaskan di balik gambar awal; baru ditampilkan (transisi halus) setelah semua benda dibangun dan gerakannya mulus
+  if (POS && !shown) { const now = performance.now(), d = now - lastT; lastT = now; smooth = d < 50 ? smooth + 1 : 0; frames++;
+    if ((built && smooth >= 15) || now - t0 > LIMIT) reveal(); }
   requestAnimationFrame(loop);
 }
 // mulai: tunggu shader siap di latar (gambar awal tetap bergerak halus), lalu jalan; sisanya dibangun bertahap sesudahnya
 const idle = (ms = 60) => new Promise(r => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 400 }) : setTimeout(r, ms)));
-Promise.race([logoP, new Promise(r => setTimeout(r, 1500))]).then(() => siap(R, S, C)).then(async () => { started = true; clk.getDelta(); loop();
-  startCrowd();
+Promise.race([logoP, new Promise(r => setTimeout(r, 1500))]).then(() => siap(R, S, C)).then(async () => { started = true; t0 = lastT = performance.now(); clk.getDelta(); loop();
+  const crowdP = startCrowd().catch(() => {});
   await idle(); heads = makeHeads(); placeHeads(heads); { const HG = new THREE.Group(); heads.forEach(h => h && HG.add(h)); await siapBenda(R, HG, C, S); S.add(HG); }
   await idle(); await makeIcons();
   await idle(); await makePod();
   await idle(); await makeBook();
+  await crowdP; built = true;
 });
 </script>
 </body></html>
