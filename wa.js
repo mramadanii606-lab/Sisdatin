@@ -1,16 +1,19 @@
 'use strict';
-/* Data Penerapan Tata Kelola Kerja v9.1 — Bot WhatsApp untuk Admin (WhatsApp Cloud API resmi Meta)
+/* Data Penerapan Tata Kelola Kerja v9.2 — Bot WhatsApp QR (Baileys / WhatsApp Web)
+   TIDAK PAKAI Meta Cloud API lagi. Tidak perlu WA_TOKEN / WA_PHONE_ID / WA_APP_SECRET / WA_VERIFY_TOKEN.
+   Cara pakai: deploy, buka /api/wa/qr, scan QR pakai WA admin. Setelah tersambung, bot balas.
+   Variabel Railway yang masih dipakai:
+     WA_ADMIN_NUMBERS  nomor admin, pisahkan koma. Contoh: 62895391097480
+   Package yang wajib ada di package.json: @whiskeysockets/baileys, qrcode
    Variabel Railway (semua wajib agar bot aktif; kalau ada yang kosong bot mati, web tetap normal):
      WA_TOKEN          token permanen (System User) dari Meta
      WA_PHONE_ID       Phone Number ID nomor bot
-     WA_APP_SECRET     App Secret aplikasi Meta (cek tanda tangan webhook)
-     WA_VERIFY_TOKEN   kata rahasia bebas, sama dengan yang diisi saat daftar webhook
      WA_ADMIN_NUMBERS  nomor admin, pisahkan koma. Contoh: 6281234567890,6281311112222
    Opsional:
      WA_TEMPLATE       nama template notifikasi (default: dokumen_baru_disnaker)
      WA_TEMPLATE_LANG  bahasa template (default: id)
      WA_API_VERSION    versi Graph API (default: v24.0)
-   Webhook: https://<domain>/api/wa/webhook  (field: messages) */
+   QR: buka https://<domain>/api/wa/qr, scan pakai WA admin. */
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -19,7 +22,7 @@ const express = require('express');
 module.exports = function setupWA(app, h) {
   const E = process.env;
   const TOKEN = String(E.WA_TOKEN || '').trim();
-  const PHONE_ID = String(E.WA_PHONE_ID || '').replace(/\D/g, '');
+  const PHONE_ID = String(E.WA_PHONE_ID || '').trim();
   const APP_SECRET = String(E.WA_APP_SECRET || '').trim();
   const VERIFY = String(E.WA_VERIFY_TOKEN || '').trim();
   const TEMPLATE = String(E.WA_TEMPLATE || 'dokumen_baru_disnaker').trim();
@@ -27,7 +30,7 @@ module.exports = function setupWA(app, h) {
   const API = 'https://graph.facebook.com/' + String(E.WA_API_VERSION || 'v24.0').trim() + '/';
   const normNo = s => { let d = String(s || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '62' + d.slice(1); return d; };
   const ADMINS = String(E.WA_ADMIN_NUMBERS || '').split(',').map(normNo).filter(x => x.length >= 9);
-  const ON = !!(TOKEN && PHONE_ID && APP_SECRET && VERIFY && ADMINS.length);
+  const ON = !!(ADMINS.length); // QR: tidak butuh token Meta lagi
   const { readDB, writeDB, DOCNAMES, fileNameOf, UPLOAD_DIR, DATA_DIR, clean, buildRekap, statusOf } = h;
   const LOG = path.join(DATA_DIR, 'wa-log.json');
   const T = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
@@ -35,7 +38,6 @@ module.exports = function setupWA(app, h) {
   const tgl = ms => ms ? new Date(ms).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '-';
   const umur = ms => { if (!ms) return ''; const d = Math.floor((Date.now() - ms) / 864e5); return d <= 0 ? 'hari ini' : d + ' hari'; };
 
-  app.get('/api/wa/status', (req, res) => res.json({ aktif: ON }));
   if (!ON) { console.log('Bot WhatsApp: nonaktif (variabel WA_ belum lengkap)'); return { notifyUpload() {} }; }
   console.log('Bot WhatsApp: aktif untuk ' + ADMINS.length + ' nomor admin');
 
@@ -44,23 +46,30 @@ module.exports = function setupWA(app, h) {
     catch (e) { try { fs.writeFileSync(LOG, JSON.stringify([{ at: new Date().toISOString(), no, aksi, info }])); } catch (e2) {} }
   }
 
-  /* ---------- Kirim ke WhatsApp ---------- */
-  async function graph(p, body, isForm) {
-    const r = await fetch(API + p, { method: 'POST', headers: Object.assign({ Authorization: 'Bearer ' + TOKEN }, isForm ? {} : { 'Content-Type': 'application/json' }), body: isForm ? body : JSON.stringify(body) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) { const e = new Error((j.error && j.error.message) || ('HTTP ' + r.status)); e.code = j.error && j.error.code; throw e; }
-    return j;
-  }
-  const send = (to, m) => graph(PHONE_ID + '/messages', Object.assign({ messaging_product: 'whatsapp', recipient_type: 'individual', to }, m));
-  const text = (to, body) => send(to, { type: 'text', text: { preview_url: false, body: String(body || '-').slice(0, 4000) } });
-  const buttons = (to, body, btns, footer) => send(to, { type: 'interactive', interactive: { type: 'button', body: { text: String(body).slice(0, 1024) }, footer: footer ? { text: T(footer, 60) } : undefined, action: { buttons: btns.slice(0, 3).map(b => ({ type: 'reply', reply: { id: b.id.slice(0, 256), title: T(b.t, 20) } })) } } });
-  const list = (to, body, label, rows, header) => send(to, { type: 'interactive', interactive: { type: 'list', header: header ? { type: 'text', text: T(header, 60) } : undefined, body: { text: String(body).slice(0, 1024) }, action: { button: T(label, 20), sections: [{ title: 'Daftar', rows: rows.slice(0, 10).map(r => ({ id: r.id.slice(0, 200), title: T(r.t, 24) || '-', description: T(r.d, 72) || undefined })) }] } } });
+  /* ---------- Kirim via Baileys (WhatsApp Web) ---------- */
+  let sock = null, connected = false, lastQR = '', lastQRAt = 0;
+  const toJid = no => String(no).replace(/\D/g, '') + '@s.whatsapp.net';
+  // Baileys tidak punya tombol/list interaktif seperti Cloud API.
+  // Jadi tombol/list diubah jadi teks bernomor, admin balas angka / ketik perintah.
+  // Mapping: tombol yang dikirim dicatat, supaya balasan angka bisa diterjemahkan ke id tombol lama.
+  const lastButtons = new Map(); // nomor -> [{n, id, t}]
+  const text = async (to, body) => {
+    if (!sock || !connected) throw new Error('WhatsApp belum tersambung, scan QR dulu di /api/wa/qr');
+    await sock.sendMessage(toJid(to), { text: String(body || '-').slice(0, 4000) });
+  };
+  const buttons = async (to, body, btns, footer) => {
+    const rows = btns.slice(0, 3).map((b, i) => (i + 1) + '. ' + T(b.t, 20));
+    lastButtons.set(String(to), btns.slice(0, 3).map((b, i) => ({ n: String(i + 1), id: b.id, t: b.t })));
+    return text(to, String(body) + '\n\n' + rows.join('\n') + (footer ? '\n\n' + T(footer, 60) : '') + '\n\nBalas angka 1-' + rows.length + ' atau ketik MENU.');
+  };
+  const list = async (to, body, label, rows, header) => {
+    const items = rows.slice(0, 10).map((r, i) => (i + 1) + '. ' + T(r.t, 24) + (r.d ? ' - ' + T(r.d, 72) : ''));
+    lastButtons.set(String(to), rows.slice(0, 10).map((r, i) => ({ n: String(i + 1), id: r.id, t: r.t })));
+    return text(to, (header ? T(header, 60) + '\n' : '') + String(body) + '\n\n' + items.join('\n') + '\n\nBalas angka 1-' + items.length + ' atau ketik MENU.');
+  };
   async function sendFile(to, buf, filename, mime, caption) {
-    const fd = new FormData();
-    fd.append('messaging_product', 'whatsapp'); fd.append('type', mime);
-    fd.append('file', new Blob([buf], { type: mime }), filename);
-    const up = await graph(PHONE_ID + '/media', fd, true);
-    return send(to, { type: 'document', document: { id: up.id, filename: T(filename, 200), caption: caption ? T(caption, 1000) : undefined } });
+    if (!sock || !connected) throw new Error('WhatsApp belum tersambung, scan QR dulu di /api/wa/qr');
+    await sock.sendMessage(toJid(to), { document: buf, fileName: filename, mimetype: mime, caption: caption ? T(caption, 1000) : undefined });
   }
   const MIME = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
 
@@ -170,6 +179,12 @@ module.exports = function setupWA(app, h) {
   async function handle(from, m) {
     lastIn.set(from, Date.now());
     let id = '', body = '';
+    // QR: balasan angka 1..10 diterjemahkan ke id tombol/list terakhir yang dikirim ke nomor ini
+    if (m.type === 'text' && m.text && /^\d{1,2}$/.test(String(m.text.body || '').trim())) {
+      const map = lastButtons.get(String(from)) || [];
+      const hit = map.find(x => x.n === String(m.text.body || '').trim());
+      if (hit) id = hit.id;
+    }
     if (m.type === 'interactive' && m.interactive) { const it = m.interactive.button_reply || m.interactive.list_reply || {}; id = String(it.id || ''); }
     else if (m.type === 'button' && m.button) body = String(m.button.payload || m.button.text || '');
     else if (m.type === 'text' && m.text) body = String(m.text.body || '');
@@ -221,8 +236,8 @@ module.exports = function setupWA(app, h) {
           if (docs.length === 1) { await text(to, '📄 Dokumen baru masuk'); await kartuDok(to, r, docs[0]); }
           else await list(to, '📄 Dokumen baru masuk\n' + namaOf(r) + '\n' + docs.length + ' dokumen: ' + jenis + '\nTotal antrian: ' + total, 'Buka dokumen', docs.map(d => ({ id: 'd|' + docRef(r, d), t: pendek(d.key), d: tgl(d.uploadedAt) })));
         } else {
-          // di luar jendela 24 jam WhatsApp mewajibkan template yang sudah disetujui Meta
-          await send(to, { type: 'template', template: { name: TEMPLATE, language: { code: TLANG }, components: [{ type: 'body', parameters: [{ type: 'text', text: T(namaOf(r), 60) }, { type: 'text', text: T(jenis, 60) }, { type: 'text', text: String(total) }] }] } });
+          // QR tidak pakai template, langsung kirim teks biasa
+          await text(to, '📄 Dokumen baru masuk\n' + namaOf(r) + '\n' + docs.length + ' dokumen: ' + jenis + '\nTotal antrian: ' + total + '\n\nKetik ANTRIAN untuk melihat.');
         }
       } catch (e) { console.error('WA notifikasi gagal ke ' + to.slice(0, 5) + '…:', e.message); }
     }
@@ -233,36 +248,56 @@ module.exports = function setupWA(app, h) {
     antre.set(rid, setTimeout(() => notifySend(rid).catch(e => console.error('WA notifikasi:', e.message)), 120e3));
   }
 
-  /* ---------- Webhook Meta ---------- */
-  app.get('/api/wa/webhook', (req, res) => {
-    const q = req.query || {};
-    if (q['hub.mode'] === 'subscribe' && VERIFY && String(q['hub.verify_token'] || '') === VERIFY) return res.status(200).send(String(q['hub.challenge'] || ''));
-    res.sendStatus(403);
+  /* ---------- Koneksi Baileys (ganti Webhook Meta) ---------- */
+  app.get('/api/wa/status', (req, res) => res.json({ aktif: ON, tersambung: connected, adaQR: !!lastQR, admin: ADMINS }));
+  // Halaman QR: buka di browser, scan pakai WA admin
+  app.get('/api/wa/qr', async (req, res) => {
+    if (connected) return res.send('<h2 style="font-family:sans-serif">WhatsApp sudah tersambung ✅<br>Bot siap. Kirim MENU dari WA admin.</h2>');
+    if (!lastQR) return res.send('<h2 style="font-family:sans-serif">QR belum siap. Tunggu 10 detik lalu refresh halaman ini.</h2><script>setTimeout(()=>location.reload(),5000)</script>');
+    try {
+      const QRCode = require('qrcode');
+      const img = await QRCode.toDataURL(lastQR);
+      res.send('<h2 style="font-family:sans-serif">Scan QR ini pakai WA admin</h2><p>WA > Pengaturan > Perangkat tertaut > Tautkan perangkat > scan gambar di bawah</p><img src="' + img + '" style="width:320px;height:320px"><p>QR ganti tiap 20 detik. Kalau kedaluwarsa, refresh halaman ini.</p><script>setTimeout(()=>location.reload(),20000)</script>');
+    } catch (e) { res.send('<pre>' + String(lastQR) + '</pre>'); }
   });
-  app.post('/api/wa/webhook', express.raw({ type: '*/*', limit: '1mb' }), (req, res) => {
-    const raw = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);
-    const sig = String(req.headers['x-hub-signature-256'] || '');
-    const exp = 'sha256=' + crypto.createHmac('sha256', APP_SECRET).update(raw).digest('hex');
-    if (sig.length !== exp.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(exp))) return res.sendStatus(401);
-    res.sendStatus(200); // balas cepat, proses di belakang
-    let j; try { j = JSON.parse(raw.toString('utf8')); } catch (e) { return; }
-    (j.entry || []).forEach(en => (en.changes || []).forEach(ch => {
-      const v = ch.value || {};
-      // PERBAIKAN 16 Des: cek WA_PHONE_ID DIMATIKAN. Di log, Meta dan Railway tampil sama
-      // tapi pesan tetap DIBUANG (kemungkinan spasi tak terlihat / tipe data beda).
-      // Cek ini tidak perlu, karena webhook sudah terverifikasi via App Secret di atas.
-      console.log('[WA] webhook masuk. phone_number_id Meta:', JSON.stringify(v.metadata && v.metadata.phone_number_id), 'WA_PHONE_ID Railway:', JSON.stringify(PHONE_ID), 'jumlah pesan:', (v.messages || []).length);
-      (v.messages || []).forEach(m => {
-        const from = normNo(m.from);
-        console.log('[WA] masuk dari', from, 'tipe:', m.type, 'isi:', (m.text && m.text.body) || '-');
-        if (v.metadata && v.metadata.phone_number_id) console.log('[WA] phone_number_id Meta:', v.metadata.phone_number_id, 'Railway WA_PHONE_ID:', PHONE_ID);
-        if (!m.id || seen.has(m.id)) return; seen.set(m.id, Date.now());
-        if (!ADMINS.includes(from)) { console.log('[WA] DITOLAK bukan admin. Dari:', from, 'Admin di Railway:', ADMINS.join(',')); log(from, 'ditolak', 'nomor bukan admin'); return; }
-        handle(from, m).catch(e => { console.error('WA balas gagal:', e.message, 'code:', e.code); text(from, 'Maaf, terjadi kesalahan. Coba lagi atau ketik MENU.').catch((e2) => console.error('WA balas teks juga gagal:', e2.message, 'code:', e2.code)); });
+  async function startBot() {
+    try {
+      const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } = require('@whiskeysockets/baileys');
+      const { state, saveCreds } = await useMultiFileAuthState(path.join(DATA_DIR, 'baileys_auth'));
+      const { version } = await fetchLatestBaileysVersion();
+      sock = makeWASocket({ version, auth: state, printQRInTerminal: false, browser: ['SISDATIN Disnaker', 'Chrome', '1.0'] });
+      sock.ev.on('creds.update', saveCreds);
+      sock.ev.on('connection.update', u => {
+        if (u.qr) { lastQR = u.qr; lastQRAt = Date.now(); console.log('[WA-QR] QR baru. Buka /api/wa/qr untuk scan.'); }
+        if (u.connection === 'open') { connected = true; lastQR = ''; console.log('[WA-QR] Tersambung ✅ Bot siap.'); }
+        if (u.connection === 'close') {
+          connected = false;
+          const code = u.lastDisconnect && u.lastDisconnect.error && u.lastDisconnect.error.output && u.lastDisconnect.error.output.statusCode;
+          console.log('[WA-QR] Terputus, kode:', code);
+          if (code !== DisconnectReason.loggedOut) setTimeout(startBot, 5000);
+          else console.log('[WA-QR] Logout. Hapus folder data/baileys_auth di Railway, redeploy, scan QR lagi.');
+        }
       });
-    }));
-  });
-  setInterval(() => { const t = Date.now() - 864e5; for (const [k, v] of seen) if (v < t) seen.delete(k); for (const [k, v] of pending) if (v.exp < Date.now()) pending.delete(k); }, 3600e3).unref();
+      sock.ev.on('messages.upsert', async ({ messages, type }) => {
+        if (type !== 'notify') return;
+        for (const m of messages || []) {
+          try {
+            if (!m.message || m.key.fromMe) continue;
+            const fromRaw = String(m.key.remoteJid || '').replace(/@.*$/, '');
+            const from = normNo(fromRaw);
+            const txtBody = (m.message.conversation || m.message.extendedTextMessage && m.message.extendedTextMessage.text || '').trim();
+            if (!txtBody) continue;
+            console.log('[WA-QR] masuk dari', from, 'isi:', txtBody);
+            if (!ADMINS.includes(from)) { console.log('[WA-QR] DITOLAK bukan admin. Dari:', from); continue; }
+            const fake = { id: m.key.id, type: 'text', text: { body: txtBody } };
+            await handle(from, fake).catch(e => { console.error('WA balas gagal:', e.message); text(from, 'Maaf, terjadi kesalahan. Coba lagi atau ketik MENU.').catch(() => {}); });
+          } catch (e) { console.error('[WA-QR] proses pesan gagal:', e.message); }
+        }
+      });
+    } catch (e) { console.error('[WA-QR] gagal start, coba lagi 5 detik:', e.message); setTimeout(startBot, 5000); }
+  }
+  // Hapus route status lama dari versi Cloud API (sudah diganti di atas)
+  startBot();
 
   return { notifyUpload };
 };
