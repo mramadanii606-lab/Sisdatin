@@ -16,13 +16,16 @@
 .kec em{font-style:normal;color:var(--mute)}
 .card .nt{font-size:12px;color:var(--mute)}
 @media(max-width:900px){.s90wk{bottom:auto;top:70px;right:12px;padding:7px 12px}}
-#poster{position:fixed;inset:-3%;z-index:0;background:#0a1230 center/cover no-repeat;pointer-events:none;animation:pst92 9s ease-in-out infinite alternate;will-change:transform;transition:opacity .7s ease}
-@keyframes pst92{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.06) translate3d(-1.2%,-.8%,0)}}
-#cv{opacity:0;transition:opacity 1.3s ease}
-#poster::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,236,190,.16) 48%,rgba(255,255,255,.22) 50%,rgba(255,236,190,.16) 52%,transparent 65%);transform:translate3d(-120%,0,0);animation:sw92 3.2s ease-in-out .4s infinite;will-change:transform}
-@keyframes sw92{0%{transform:translate3d(-120%,0,0)}60%,100%{transform:translate3d(120%,0,0)}}
-#poster.out{opacity:0;transition:opacity 1.3s ease}
+#poster{position:fixed;inset:-4%;z-index:0;background:#0a1230 center/cover no-repeat;pointer-events:none;filter:blur(9px) brightness(.8) saturate(1.15);animation:pst92 7s ease-in-out infinite alternate;will-change:transform}
+@keyframes pst92{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.08) translate3d(-1.2%,-.8%,0)}}
+#poster::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 30%,rgba(6,10,30,.55) 100%)}
+#poster::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,226,160,.22) 46%,rgba(255,250,235,.38) 50%,rgba(255,226,160,.22) 54%,transparent 70%);transform:translate3d(-130%,0,0);animation:sw92 2.6s cubic-bezier(.5,0,.3,1) .2s infinite;will-change:transform}
+@keyframes sw92{0%{transform:translate3d(-130%,0,0)}70%,100%{transform:translate3d(130%,0,0)}}
+#cv{opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.2,.7,.2,1)}
+#cv.on{opacity:1;transform:none}
+#poster.out{opacity:0;transition:opacity 1.4s ease}
 #poster.out::after{animation:none;opacity:0}
+@media (max-width:900px){#poster{filter:blur(6px) brightness(.8) saturate(1.15)}}
 @media (prefers-reduced-motion:reduce){#poster,#poster::after{animation:none}}
 </style>
 </head><body class="g-b">
@@ -265,7 +268,7 @@ addEventListener('message', e => { if (e.origin !== location.origin || !e.data |
 // gambar awal tampil instan; kota 3D hidup muncul halus setelah siap
 let frames = 0; const POS = document.getElementById('poster');
 let built = false, shown = false, smooth = 0, lastT = performance.now(), t0 = performance.now(); const LIMIT = Q.phone ? 10000 : 8000;
-function reveal() { if (shown) return; shown = true; window.__dpRev = Math.round(performance.now()); cv.style.opacity = 1; POS.classList.add('out'); setTimeout(() => POS.remove(), 1500); try { parent.postMessage({ s90: 1, kotaTampil: 1 }, location.origin); } catch (e) {} }
+function reveal() { if (shown) return; shown = true; window.__dpRev = Math.round(performance.now()); cv.classList.add('on'); POS.classList.add('out'); setTimeout(() => POS.remove(), 1500); try { parent.postMessage({ s90: 1, kotaTampil: 1 }, location.origin); } catch (e) {} }
 let started = false;
 function loop() {
   if (!visible || paused || !started) return;
