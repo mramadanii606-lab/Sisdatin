@@ -16,21 +16,45 @@
 .kec em{font-style:normal;color:var(--mute)}
 .card .nt{font-size:12px;color:var(--mute)}
 @media(max-width:900px){.s90wk{bottom:auto;top:70px;right:12px;padding:7px 12px}}
-#poster{position:fixed;inset:-4%;z-index:0;background:#0a1230 center/cover no-repeat;pointer-events:none;filter:blur(9px) brightness(.8) saturate(1.15);animation:pst92 7s ease-in-out infinite alternate;will-change:transform}
-@keyframes pst92{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.08) translate3d(-1.2%,-.8%,0)}}
-#poster::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 30%,rgba(6,10,30,.55) 100%)}
-#poster::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,226,160,.22) 46%,rgba(255,250,235,.38) 50%,rgba(255,226,160,.22) 54%,transparent 70%);transform:translate3d(-130%,0,0);animation:sw92 2.6s cubic-bezier(.5,0,.3,1) .2s infinite;will-change:transform}
-@keyframes sw92{0%{transform:translate3d(-130%,0,0)}70%,100%{transform:translate3d(130%,0,0)}}
-#cv{opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.2,.7,.2,1)}
+#cv{opacity:0;transform:scale(1.08);transition:opacity 1.2s ease .15s,transform 2s cubic-bezier(.2,.7,.2,1)}
 #cv.on{opacity:1;transform:none}
-#poster.out{opacity:0;transition:opacity 1.4s ease}
-#poster.out::after{animation:none;opacity:0}
-@media (max-width:900px){#poster{filter:blur(6px) brightness(.8) saturate(1.15)}}
-@media (prefers-reduced-motion:reduce){#poster,#poster::after{animation:none}}
+/* v9.5 loading 3D Giroskop Holo (CSS murni: tetap mulus walau 3D sedang dibangun) */
+#ld95{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;perspective:1100px;pointer-events:none;font-family:Archivo,system-ui,sans-serif}
+#ld95 .bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#15224f 0%,#070b1d 62%,#03050f 100%)}
+#ld95 .bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(95,214,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(95,214,255,.07) 1px,transparent 1px);background-size:46px 46px;-webkit-mask:radial-gradient(circle at 50% 46%,#000 0,transparent 60%);mask:radial-gradient(circle at 50% 46%,#000 0,transparent 60%)}
+#ld95 .gy{position:relative;width:260px;height:260px;transform-style:preserve-3d;margin-top:-40px}
+#ld95 .r{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;transform-style:preserve-3d}
+#ld95 .r1{border-color:rgba(95,214,255,.95) transparent rgba(95,214,255,.3) transparent;animation:ld95a 3s linear infinite;box-shadow:0 0 18px rgba(95,214,255,.35)}
+#ld95 .r2{inset:22px;border-color:#e9c56b rgba(233,197,107,.2);animation:ld95b 4s linear infinite;box-shadow:0 0 18px rgba(233,197,107,.35)}
+#ld95 .r3{inset:44px;border-color:rgba(255,255,255,.8) transparent transparent rgba(255,255,255,.2);animation:ld95c 2.4s linear infinite}
+@keyframes ld95a{from{transform:rotateX(70deg) rotateZ(0)}to{transform:rotateX(70deg) rotateZ(360deg)}}
+@keyframes ld95b{from{transform:rotateY(65deg) rotateZ(0)}to{transform:rotateY(65deg) rotateZ(-360deg)}}
+@keyframes ld95c{from{transform:rotateX(-40deg) rotateY(30deg) rotateZ(0)}to{transform:rotateX(-40deg) rotateY(30deg) rotateZ(360deg)}}
+#ld95 .dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 10px #5fd6ff,0 0 20px #5fd6ff}
+#ld95 .core{position:absolute;inset:80px;display:grid;place-items:center;animation:ld95f 3s ease-in-out infinite}
+#ld95 .core img{width:100%;filter:drop-shadow(0 0 14px rgba(95,214,255,.6))}
+@keyframes ld95f{50%{transform:translateY(-8px)}}
+#ld95 .li{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);display:grid;gap:9px;justify-items:center;text-align:center;transition:opacity .4s}
+#ld95 .lb{width:min(320px,70vw);height:3px;border-radius:9px;background:rgba(95,214,255,.15);overflow:hidden}
+#ld95 .lb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5fd6ff,#fff,#e9c56b);box-shadow:0 0 10px #5fd6ff;transition:width .3s}
+#ld95 .lp{font:900 13px Archivo,sans-serif;letter-spacing:.3em;color:#e9c56b}
+#ld95 .lm{font:600 12px Archivo,sans-serif;letter-spacing:.12em;color:#b9c4e6;text-transform:uppercase;min-height:16px;transition:opacity .3s}
+#ld95.out .r{animation-play-state:paused;transform:scale(9);opacity:0;transition:transform 1.3s cubic-bezier(.6,0,.2,1),opacity 1.1s .2s}
+#ld95.out .core{transform:scale(.2);opacity:0;transition:.6s}
+#ld95.out .li{opacity:0}
+#ld95.out .bg{opacity:0;transition:opacity 1.1s ease .35s}
+@media (max-width:600px){#ld95 .gy{width:200px;height:200px}#ld95 .core{inset:62px}}
+@media (prefers-reduced-motion:reduce){#ld95 .r,#ld95 .core{animation:none}}
 </style>
 </head><body class="g-b">
-<div id="poster" aria-hidden="true"></div>
-<script>(function(){window.GAYA_ID="b";var h=new Date().getHours(),ph=h>=5&&h<10?0:h>=10&&h<15?1:h>=15&&h<18?2:3,m=innerWidth<innerHeight?"m":"d";document.getElementById("poster").style.backgroundImage="url(poster/kota-"+ph+"-"+m+".webp?v=92)";})();</script>
+<div id="ld95" aria-label="Memuat"><div class="bg"></div>
+ <div class="gy"><div class="r r1"><i class="dot" style="transform:rotate(0deg) translateY(-130px)"></i><i class="dot" style="transform:rotate(120deg) translateY(-130px)"></i><i class="dot" style="transform:rotate(240deg) translateY(-130px)"></i></div><div class="r r2"></div><div class="r r3"></div><div class="core"><img src="img/logo-tjb.webp" alt=""></div></div>
+ <div class="li"><div class="lb"><i></i></div><div class="lp">0%</div><div class="lm">Memuat kota 3D…</div></div></div>
+<script>(function(){window.GAYA_ID="b";
+var L=document.getElementById('ld95'),bar=L.querySelector('.lb i'),pc=L.querySelector('.lp'),ms=L.querySelector('.lm'),cur=0,tgt=8,txt='';
+window.__ldp=function(v,m){if(v>tgt)tgt=v;if(m&&m!==txt){txt=m;ms.style.opacity=0;setTimeout(function(){ms.textContent=m+'\u2026';ms.style.opacity=1;},200);}};
+(function tk(){if(!L.isConnected)return;var cap=tgt>=100?100:Math.min(tgt+9,99);cur+=(cap-cur)*(tgt>=100?.25:.07)+(tgt>=100?1:0);if(cur>cap)cur=cap;var v=Math.round(cur);bar.style.width=v+'%';pc.textContent=v+'%';if(v<100||!window.__ldDone)requestAnimationFrame(tk);else window.__ldDone();})();
+})();</script>
 <canvas id="cv"></canvas><div class="shade"></div><div id="tags"></div>
 <nav class="top"><div class="lk"><a href="#s0" class="on">BERANDA</a><a href="#s1">FITUR</a><a href="#s4">PANDUAN</a><a href="#s5">STATISTIK</a></div>
 <button class="ms" data-login>MASUK</button></nav>
@@ -266,9 +290,9 @@ let visible = true, paused = false; document.addEventListener('visibilitychange'
 // halaman induk menjeda kota saat beranda disembunyikan (tidak dimuat ulang)
 addEventListener('message', e => { if (e.origin !== location.origin || !e.data || !e.data.s90 || !('pause' in e.data)) return; const was = paused; paused = !!e.data.pause; if (was && !paused && visible) { clk.getDelta(); loop(); } });
 // gambar awal tampil instan; kota 3D hidup muncul halus setelah siap
-let frames = 0; const POS = document.getElementById('poster');
-let built = false, shown = false, smooth = 0, lastT = performance.now(), t0 = performance.now(); const LIMIT = Q.phone ? 10000 : 8000;
-function reveal() { if (shown) return; shown = true; window.__dpRev = Math.round(performance.now()); cv.classList.add('on'); POS.classList.add('out'); setTimeout(() => POS.remove(), 1500); try { parent.postMessage({ s90: 1, kotaTampil: 1 }, location.origin); } catch (e) {} }
+let frames = 0; const POS = document.getElementById('ld95');
+let built = false, builtAt = 0, shown = false, smooth = 0, lastT = performance.now(), t0 = performance.now(); const LIMIT = Q.phone ? 10000 : 8000;
+function reveal() { if (shown) return; shown = true; window.__dpRev = Math.round(performance.now()); window.__ldDone = () => { window.__ldDone = null; setTimeout(() => { POS.classList.add('out'); cv.classList.add('on'); setTimeout(() => POS.remove(), 1700); }, 250); }; window.__ldp(100, 'Siap'); try { parent.postMessage({ s90: 1, kotaTampil: 1 }, location.origin); } catch (e) {} }
 let started = false;
 function loop() {
   if (!visible || paused || !started) return;
@@ -305,17 +329,18 @@ function loop() {
   SH.tick(); PP.render();
   // v9.3: kota 3D dipanaskan di balik gambar awal; baru ditampilkan (transisi halus) setelah semua benda dibangun dan gerakannya mulus
   if (POS && !shown) { const now = performance.now(), d = now - lastT; lastT = now; smooth = d < 50 ? smooth + 1 : 0; frames++;
-    if ((built && smooth >= 15) || now - t0 > LIMIT) reveal(); }
+    if (built && !builtAt) builtAt = now; if ((built && (smooth >= 15 || now - builtAt > 2500)) || now - t0 > LIMIT) reveal(); }
   requestAnimationFrame(loop);
 }
 // mulai: tunggu shader siap di latar (gambar awal tetap bergerak halus), lalu jalan; sisanya dibangun bertahap sesudahnya
 const idle = (ms = 60) => new Promise(r => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 400 }) : setTimeout(r, ms)));
-Promise.race([logoP, new Promise(r => setTimeout(r, 1500))]).then(() => siap(R, S, C)).then(async () => { started = true; t0 = lastT = performance.now(); clk.getDelta(); loop();
-  const crowdP = startCrowd().catch(() => {});
+__ldp(22, 'Menyiapkan gedung'); logoP.then(() => __ldp(35, 'Memasang lambang daerah'));
+Promise.race([logoP, new Promise(r => setTimeout(r, 1500))]).then(() => (__ldp(40, 'Menyalakan lampu kota'), siap(R, S, C))).then(async () => { __ldp(58, 'Menghadirkan warga kota'); started = true; t0 = lastT = performance.now(); clk.getDelta(); loop();
+  const crowdP = startCrowd().catch(() => {}).then(() => __ldp(72, 'Menyusun huruf 3D'));
   await idle(); heads = makeHeads(); placeHeads(heads); { const HG = new THREE.Group(); heads.forEach(h => h && HG.add(h)); await siapBenda(R, HG, C, S); S.add(HG); }
-  await idle(); await makeIcons();
-  await idle(); await makePod();
-  await idle(); await makeBook();
+  __ldp(76); await idle(); await makeIcons(); __ldp(82, 'Menata ikon fitur');
+  await idle(); await makePod(); __ldp(88, 'Menyiapkan statistik');
+  await idle(); await makeBook(); __ldp(94, 'Hampir siap');
   await crowdP; built = true;
 });
 </script>
