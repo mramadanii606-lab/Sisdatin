@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Meja Kerja 3D</title>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="common.css?v=91">
+<link rel="stylesheet" href="common.css?v=92">
 <style>
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .main{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:2}
@@ -42,8 +42,8 @@ html,body{background:#0e0a1a}
   <div class="hint" id="hint">Arahkan ke benda di meja, klik untuk membuka menu</div>
 </div>
 <div id="load" aria-hidden="true"></div>
-<script>(function(){var r=/[?&]r=adm/.test(location.search)?"adm":"pt",m=innerWidth<innerHeight*0.9?"m":"d";document.getElementById("load").style.backgroundImage="url(poster/meja-"+r+"-"+m+".webp?v=91)";})();</script>
-<script src="common.js?v=91"></script>
+<script>(function(){var r=/[?&]r=adm/.test(location.search)?"adm":"pt",m=innerWidth<innerHeight*0.9?"m":"d";document.getElementById("load").style.backgroundImage="url(poster/meja-"+r+"-"+m+".webp?v=92)";})();</script>
+<script src="common.js?v=92"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -53,7 +53,8 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { P, setLow } from './props2.js?v=91';
+import { P, setLow } from './props2.js?v=92';
+import { MUTU, PHONE, governor, shadowPacer, siap, pacer } from './mutu.js?v=92';
 // peran dari halaman induk: adm = Admin Disnaker, selain itu Perusahaan
 const QS = new URLSearchParams(location.search), ADM = QS.get('r') === 'adm', HOLD = QS.get('hold') === '1'; let side = 0;
 const NAMES = ADM ? { profil: 'Data Perusahaan', dokumen: 'Verifikasi Dokumen', verifikasi: 'Akun Pengguna', statistik: 'Statistik', panduan: 'Panduan', pengaturan: 'Settings' }
@@ -67,17 +68,16 @@ addEventListener('message', e => { if (e.origin !== location.origin || !e.data |
   if (d.focus && objs[d.focus]) { side = d.side || 0; view(); focus(d.focus, true); }
   if (d.home) { side = 0; view(); if (cur) home(); }
   if ('pause' in d) { const was = paused; paused = !!d.pause; if (was && !paused) { clk.getDelta(); loop(); } } });
-const mobile = innerWidth < 900 || /Android|iPhone|iPad/i.test(navigator.userAgent);
-const weak = mobile || (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4;
-const PHONE = (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (matchMedia('(pointer:coarse)').matches && Math.min(innerWidth, innerHeight) < 820)); let lastF = 0;
+// v9.2: mutu mengikuti perangkat (mutu.js)
+const weak = MUTU.tier < 2;
 setLow(weak);
 
 make3D(document.getElementById('h1'), 10);
 const cv = document.getElementById('cv');
-const R = new THREE.WebGLRenderer({ canvas: cv, antialias: !mobile, powerPreference: 'high-performance' });
-let DPR = Math.min(devicePixelRatio, PHONE ? 1 : weak ? 1.25 : 1.75); R.setPixelRatio(DPR);
+const R = new THREE.WebGLRenderer({ canvas: cv, antialias: MUTU.aa, powerPreference: 'high-performance', stencil: false });
+R.setPixelRatio(MUTU.dpr);
 R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1;
-R.shadowMap.enabled = !PHONE; R.shadowMap.type = weak ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+R.shadowMap.enabled = MUTU.shadow > 0; R.shadowMap.type = MUTU.tier === 2 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
 const S = new THREE.Scene();
 S.background = new THREE.Color(0x0e0a1a); S.fog = new THREE.Fog(0x0e0a1a, 14, 30);
 S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
@@ -88,10 +88,10 @@ const mk = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.po
 
 // lights: warm desk lamp + cool window light
 S.add(new THREE.HemisphereLight(0xb9a6ff, 0x120c22, .35));
-const win = new THREE.DirectionalLight(0xc9d6ff, 1.6); win.position.set(5, 8, -6); win.castShadow = true;
-win.shadow.mapSize.set(weak ? 1024 : 2048, weak ? 1024 : 2048); Object.assign(win.shadow.camera, { left: -8, right: 8, top: 6, bottom: -6 }); win.shadow.bias = -.0004; S.add(win);
+const win = new THREE.DirectionalLight(0xc9d6ff, 1.6); win.position.set(5, 8, -6); win.castShadow = MUTU.shadow > 0;
+win.shadow.mapSize.set(MUTU.shadow || 512, MUTU.shadow || 512); Object.assign(win.shadow.camera, { left: -8, right: 8, top: 6, bottom: -6 }); win.shadow.bias = -.0004; S.add(win);
 const lamp = new THREE.SpotLight(0xffd59a, 90, 18, .62, .55, 1.6); lamp.position.set(-4.25, 1.8, -.1); lamp.target.position.set(-1.2, 0, .2);
-lamp.castShadow = true; lamp.shadow.mapSize.set(weak ? 512 : 1024, weak ? 512 : 1024); lamp.shadow.bias = -.0004; S.add(lamp, lamp.target);
+lamp.castShadow = MUTU.tier === 2; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -.0004; S.add(lamp, lamp.target);
 const fill = new THREE.PointLight(0xa78bfa, 14, 14); fill.position.set(4, 2.5, 3); S.add(fill);
 
 // desk: wood top with grain, steel legs, felt mat
@@ -158,10 +158,13 @@ keys.forEach((k, i) => {
   [0, 1].forEach(i => { const n = mk(new THREE.BoxGeometry(.5, .01, .5), new THREE.MeshStandardMaterial({ color: i ? 0xc4b5fd : 0xffe48a, roughness: .9 }), -2.1 + i * .15, .035 + i * .01, 2.0 + i * .05); n.rotation.y = .2 - i * .3; S.add(n); });
 }
 
-const comp = new EffectComposer(R); comp.addPass(new RenderPass(S, C));
-if (!weak) comp.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), .22, .4, .97)); comp.addPass(new OutputPass());
+// pendar hanya di GPU kuat (dengan MSAA); perangkat lain langsung digambar tanpa composer
+const comp = MUTU.bloom ? new EffectComposer(R, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 })) : null; let bloomP = null;
+if (comp) { comp.addPass(new RenderPass(S, C)); bloomP = new UnrealBloomPass(new THREE.Vector2(1, 1), .22, .4, .97); comp.addPass(bloomP); comp.addPass(new OutputPass()); }
+const BL = comp ? { on: true, set(v) { BL.on = v; bloomP.enabled = v; } } : null;
+const draw = () => comp ? comp.render() : R.render(S, C);
 function size() {
-  const w = innerWidth, h = innerHeight; R.setSize(w, h, false); comp.setPixelRatio(R.getPixelRatio()); comp.setSize(w, h); C.aspect = w / h;
+  const w = innerWidth, h = innerHeight; R.setSize(w, h, false); if (comp) { comp.setPixelRatio(R.getPixelRatio()); comp.setSize(w, h); } C.aspect = w / h;
   C.fov = w < h ? 50 : 36; view(); if (window.__fit) fitHome();
 }
 addEventListener('resize', size); size();
@@ -197,18 +200,21 @@ cv.addEventListener('pointermove', e => { ptr.set(e.clientX / innerWidth * 2 - 1
 cv.addEventListener('click', () => { if (hov && !cur) focus(hov); });
 const L = document.getElementById('load'); let lf = 0;
 let visible = true; document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible && !paused) { clk.getDelta(); loop(); } });
-let ft = 0, fn = 0, tuned = false;
+const SH = shadowPacer(R, MUTU.tier === 2 ? 1 : 2), tune = governor({ R, resize: size, bloom: BL, onLow: () => { SH.every = 3; } }), tick = pacer();
+let pmx = 9, pmy = 9, started = false;
 
 const clk = new THREE.Clock(), v = new THREE.Vector3();
 function loop() {
-  if (!visible || paused) return;
-  if (PHONE) { const nw = performance.now(); if (nw - lastF < 32) { requestAnimationFrame(loop); return; } lastF = nw; }
+  if (!visible || paused || !started) return;
+  if (!tick()) { requestAnimationFrame(loop); return; }
   const dt = Math.min(clk.getDelta(), .1), t = clk.elapsedTime, kf = 1 - Math.exp(-dt * 2.6);
-  if (!tuned) { ft += dt; fn++; if (fn > 90) { tuned = true; if (ft / fn > 1 / 40 && DPR > .8) { DPR = Math.max(.75, DPR * .7); R.setPixelRatio(DPR); size(); } } }
-  ray.setFromCamera(ptr, C);
-  const hit = ray.intersectObjects(Object.values(objs), true)[0];
-  let h = null; if (hit) { let p = hit.object; while (p && !p.userData.k) p = p.parent; h = p && p.userData.k; }
-  hov = h; cv.style.cursor = h ? 'pointer' : 'default';
+  tune(dt);
+  // cari benda di bawah kursor hanya saat kursor bergerak atau kamera masih meluncur
+  if (ptr.x !== pmx || ptr.y !== pmy || cam.p.distanceToSquared(cam.P) > .01) { pmx = ptr.x; pmy = ptr.y; ray.setFromCamera(ptr, C);
+    const hit = ray.intersectObjects(Object.values(objs), true)[0];
+    let h0 = null; if (hit) { let p = hit.object; while (p && !p.userData.k) p = p.parent; h0 = p && p.userData.k; }
+    hov = h0; cv.style.cursor = h0 ? 'pointer' : 'default'; }
+  const h = hov;
   keys.forEach((k, i) => {
     const o = objs[k], u = o.userData, intro = Math.min(1, Math.max(0, (t - .6 - i * .14) / .9)), e = intro < 1 ? 1 - Math.pow(1 - intro, 3) * Math.cos(intro * 9) : 1;
     u.hov += ((h === k || cur === k ? 1 : 0) - u.hov) * .1;
@@ -227,8 +233,9 @@ function loop() {
   lamp.intensity = 90 + Math.sin(t * 13) * .8;
   cam.p.lerp(cam.P, kf); cam.t.lerp(cam.T, kf * 1.1);
   C.position.set(cam.p.x + mx * (cur ? .3 : 1.1), cam.p.y - my * (cur ? .2 : .5), cam.p.z); C.lookAt(cam.t);
-  comp.render(); if (L && ++lf === 30) { L.style.opacity = 0; setTimeout(() => L.remove(), 1100); } requestAnimationFrame(loop);
+  SH.tick(); draw(); if (L && ++lf === 2) { L.style.transition = 'opacity .6s'; L.style.opacity = 0; setTimeout(() => L.remove(), 700); } requestAnimationFrame(loop);
 }
-loop();
+// tunggu shader siap di latar (gambar awal tetap tampil), lalu langsung bergerak
+siap(R, S, C).then(() => { started = true; clk.getDelta(); loop(); });
 </script>
 </body></html>

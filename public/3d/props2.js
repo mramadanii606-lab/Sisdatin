@@ -14,7 +14,7 @@ export const M = {
   black: new THREE.MeshStandardMaterial({ color: 0x111116, roughness: .55 }),
   brass: new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 1, roughness: .32 }),
   wood: new THREE.MeshStandardMaterial({ color: 0x6b4426, roughness: .6 }),
-  paper: new THREE.MeshStandardMaterial({ color: 0xe9e6ee, roughness: .9 }),
+  paper: new THREE.MeshStandardMaterial({ color: 0xd8d5e0, roughness: .95 }),
   concrete: new THREE.MeshStandardMaterial({ color: 0x9a95a8, roughness: .85 }),
   glassClear: new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .14, roughness: .02, metalness: 0, clearcoat: 1, depthWrite: false })
 };
@@ -126,18 +126,28 @@ export const P = {
 
   // hardcover guidebook with a turning page and a ribbon
   panduan() { const G = new THREE.Group(), g = new THREE.Group(); G.add(g);
-    const pageT = n => cnv(256, 340, (x, w, h) => { x.fillStyle = '#f8f6fb'; x.fillRect(0, 0, w, h); x.fillStyle = '#20243a'; x.font = '900 20px ' + F; x.fillText('LANGKAH ' + n, 20, 40); x.fillStyle = '#c9cbd6'; for (let i = 0; i < 10; i++) x.fillRect(20, 66 + i * 24, 210 - (i % 3) * 30, 6); x.fillStyle = '#7c5cd6'; x.fillRect(20, 310, 70, 10); });
+    // v9.2: halaman berisi tulisan sungguhan, huruf besar dan gelap supaya terbaca walau disorot lampu
+    const STEP = { '01': ['Masuk dengan', 'Google', 'Akun perusahaan', 'dibuat otomatis.'], '02': ['Lengkapi', 'Profil', 'Nama, alamat, bidang', 'usaha, tenaga kerja.'],
+      '03': ['Unggah', 'Dokumen', 'PP/PKB, LKS, Skala', 'Upah, BPJS, WLKP.'], '04': ['Pantau', 'Status', 'Ikuti verifikasi', 'sampai LAYAK.'] };
+    const pageT = n => cnv(512, 680, (x, w, h) => { const st = STEP[n]; x.fillStyle = '#efedf4'; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#5b3fc4'; x.beginPath(); x.roundRect(36, 40, 96, 96, 22); x.fill(); x.fillStyle = '#fff'; x.font = '900 54px ' + F; x.textAlign = 'center'; x.fillText(n, 84, 108); x.textAlign = 'left';
+      x.fillStyle = '#4a4466'; x.font = '800 26px ' + F; x.fillText('LANGKAH ' + n, 156, 78);
+      x.fillStyle = '#141029'; x.font = '900 52px ' + F; x.fillText(st[0], 36, 220); x.fillText(st[1], 36, 280);
+      x.fillStyle = '#2a2540'; x.font = '700 32px ' + F; x.fillText(st[2], 36, 380); x.fillText(st[3], 36, 426);
+      x.fillStyle = '#c9c4da'; for (let i = 0; i < 4; i++) x.fillRect(36, 486 + i * 34, 420 - (i % 2) * 90, 10);
+      x.fillStyle = '#5b3fc4'; x.fillRect(36, 630, 110, 12); });
+    const pageM = (t, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ map: t, color: 0xd6d4de, roughness: .96, metalness: 0, envMapIntensity: .25, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .1 }, o));
     const cover = new THREE.MeshStandardMaterial({ color: 0x2c2f6b, roughness: .55 });
     const L = new THREE.Group(), R = new THREE.Group(); L.rotation.z = .1; R.rotation.z = -.1; g.add(L, R);
     L.add(mk(new RoundedBoxGeometry(.86, .04, 1.16, 2, .015), cover, -.43, 0, 0)); R.add(mk(new RoundedBoxGeometry(.86, .04, 1.16, 2, .015), cover, .43, 0, 0));
     L.add(mk(new THREE.BoxGeometry(.8, .1, 1.08), M.paper, -.41, .06, 0)); R.add(mk(new THREE.BoxGeometry(.8, .1, 1.08), M.paper, .41, .06, 0));
-    const pL = mk(new THREE.PlaneGeometry(.78, 1.06), new THREE.MeshStandardMaterial({ map: pageT('01') }), -.41, .111, 0); pL.rotation.x = -Math.PI / 2; L.add(pL);
-    const pR = mk(new THREE.PlaneGeometry(.78, 1.06), new THREE.MeshStandardMaterial({ map: pageT('04') }), .41, .111, 0); pR.rotation.x = -Math.PI / 2; R.add(pR);
+    const pL = mk(new THREE.PlaneGeometry(.78, 1.06), pageM(pageT('01')), -.41, .111, 0); pL.rotation.x = -Math.PI / 2; L.add(pL);
+    const pR = mk(new THREE.PlaneGeometry(.78, 1.06), pageM(pageT('04')), .41, .111, 0); pR.rotation.x = -Math.PI / 2; R.add(pR);
     const rib = mk(new THREE.BoxGeometry(.04, .005, .5), new THREE.MeshStandardMaterial({ color: 0xb3362f, roughness: .5 }), .02, .115, .72); g.add(rib);
     const leaf = new THREE.Group(); leaf.position.y = .12; g.add(leaf);
     const geo = new THREE.PlaneGeometry(.78, 1.06, seg(18, 8), 1); geo.translate(.39, 0, 0); geo.rotateX(-Math.PI / 2);
     const b3 = pageT('03'); b3.wrapS = THREE.RepeatWrapping; b3.repeat.x = -1;
-    leaf.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: pageT('02') })), new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: b3, side: THREE.BackSide })));
+    leaf.add(new THREE.Mesh(geo, pageM(pageT('02'))), new THREE.Mesh(geo, pageM(b3, { side: THREE.BackSide })));
     const base = geo.attributes.position.array.slice();
     g.userData.tick = t => { const k = (t * .4) % 1, e = k < .6 ? (1 - Math.cos(k / .6 * Math.PI)) / 2 : 1; leaf.rotation.z = -.1 + e * (Math.PI - .2);
       const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = base[i * 3]; p.setY(i, base[i * 3 + 1] + Math.sin(e * Math.PI) * x * x * .45); } p.needsUpdate = true; };

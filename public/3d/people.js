@@ -46,18 +46,22 @@ export async function loadCrowd(onProgress) {
     return geoCache[key] = g;
   }
   const surf = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .72, metalness: .02 });
+  const MC = {}, matOf = (c, r) => MC[c + '_' + r] || (MC[c + '_' + r] = new THREE.MeshStandardMaterial({ color: c, roughness: r }));
+  const TIE_G = new THREE.BoxGeometry(.035, .2, .012), CARD_G = new THREE.BoxGeometry(.055, .075, .006), HAIR_G = new THREE.SphereGeometry(.112, 16, 10, 0, Math.PI * 2, 0, Math.PI * .46);
   const joints = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .6, metalness: .05 });
 
   function spawn(scene, opt = {}) {
     const oi = (opt.outfit ?? 0) % OUTFITS.length, o = OUTFITS[oi];
     const root = SkeletonUtils.clone(gltf.scene);
-    root.traverse(m => { if (m.isSkinnedMesh) { m.geometry = regionGeo(m, oi); m.material = /Joints/i.test(m.name) ? joints : surf; m.castShadow = true; m.receiveShadow = false; m.frustumCulled = false; } });
+    // v9.2: hanya badan yang berbayang; orang di luar layar tidak digambar (frustum culling dengan bola batas yang dilonggarkan)
+    root.traverse(m => { if (m.isSkinnedMesh) { m.geometry = regionGeo(m, oi); const jt = /Joints/i.test(m.name); m.material = jt ? joints : surf; m.castShadow = !jt && !opt.noShadow; m.receiveShadow = false;
+      m.frustumCulled = true; if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); m.boundingSphere = m.geometry.boundingSphere.clone(); m.boundingSphere.radius *= 1.6; } });
     root.position.set(opt.x || 0, opt.y || 0, opt.z || 0); root.rotation.y = opt.ry || 0; root.scale.setScalar(opt.s || 1);
     scene.add(root); root.updateMatrixWorld(true);
     const bone = n => root.getObjectByName('mixamorig' + n) || root.getObjectByName('mixamorig:' + n);
     const head = bone('Head'), top = bone('HeadTop_End'), spine = bone('Spine2'), hand = bone('RightHand');
     const s = opt.s || 1, v = new THREE.Vector3(), v2 = new THREE.Vector3(), q = new THREE.Quaternion();
-    const put = (obj, b, at) => { obj.scale.multiplyScalar(s); obj.position.copy(at); root.getWorldQuaternion(q); obj.quaternion.premultiply(q); scene.add(obj); b.attach(obj); obj.traverse(m => m.isMesh && (m.castShadow = true)); };
+    const put = (obj, b, at) => { obj.scale.multiplyScalar(s); obj.position.copy(at); root.getWorldQuaternion(q); obj.quaternion.premultiply(q); scene.add(obj); b.attach(obj); obj.traverse(m => m.isMesh && (m.castShadow = false)); };
     head.getWorldPosition(v); top.getWorldPosition(v2);
     // hair or hijab
     if (o.hijab) {
@@ -67,14 +71,15 @@ export async function loadCrowd(onProgress) {
       const drape = new THREE.Mesh(new THREE.CylinderGeometry(.115, .2, .26, 20, 1, true, Math.PI * .25, Math.PI * 1.5), hm); drape.position.set(0, -.16, -.01); h.add(drape);
       put(h, head, v.clone().lerp(v2, .4));
     } else {
-      const hair = new THREE.Mesh(new THREE.SphereGeometry(.112, 20, 12, 0, Math.PI * 2, 0, Math.PI * .46), new THREE.MeshStandardMaterial({ color: o.hair, roughness: .9 }));
+      const hair = new THREE.Mesh(HAIR_G, matOf(o.hair, .9));
       hair.scale.set(1, .9, 1.1); hair.position.z = -.012;
       const g = new THREE.Group(); g.add(hair); put(g, head, v.clone().lerp(v2, .48));
     }
     // tie / lanyard on the chest
     spine.getWorldPosition(v);
-    if (o.tie) { const t = new THREE.Mesh(new THREE.BoxGeometry(.035, .2, .012), new THREE.MeshStandardMaterial({ color: o.tie, roughness: .5 })); const g = new THREE.Group(); g.add(t); t.position.set(0, .03, .13); put(g, spine, v); }
-    else { const g = new THREE.Group(); const card = new THREE.Mesh(new THREE.BoxGeometry(.055, .075, .006), new THREE.MeshStandardMaterial({ color: 0xf5f3fb, roughness: .4 })); card.position.set(0, -.02, .14); g.add(card); put(g, spine, v); }
+    if (opt.lite) {} // v9.2: dasi/kartu nama kecil dilewati di perangkat ringan (tidak terlihat dari jauh)
+    else if (o.tie) { const t = new THREE.Mesh(TIE_G, matOf(o.tie, .5)); const g = new THREE.Group(); g.add(t); t.position.set(0, .03, .13); put(g, spine, v); }
+    else { const g = new THREE.Group(); const card = new THREE.Mesh(CARD_G, matOf(0xf5f3fb, .4)); card.position.set(0, -.02, .14); g.add(card); put(g, spine, v); }
     // briefcase or tote in the right hand
     if (o.bag) { hand.getWorldPosition(v); const g = new THREE.Group(); const bm = new THREE.MeshStandardMaterial({ color: o.bag, roughness: .45, metalness: .1 });
       const b = new THREE.Mesh(new THREE.BoxGeometry(.3, .22, .08), bm); b.position.set(0, -.15, 0); g.add(b);
@@ -95,5 +100,7 @@ export async function loadCrowd(onProgress) {
     if (opt.speed) mixer.timeScale = opt.speed;
     return w;
   }
-  return { spawn, update: dt => mixers.forEach(m => m.update(dt)) };
+  // step: 1 = semua tiap bingkai; 2 = separuh orang bergantian tiap bingkai (hemat CPU di laptop GPU bawaan / HP)
+  let flip = 0;
+  return { spawn, update: (dt, step = 1) => { if (step < 2) { mixers.forEach(m => m.update(dt)); return; } flip ^= 1; for (let i = flip; i < mixers.length; i += 2) mixers[i].update(dt * 2); } };
 }

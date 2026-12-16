@@ -1,7 +1,7 @@
 // v9.1: benda 3D tambahan untuk menu yang tidak punya benda di meja (Dashboard rumah, Pengguna, Keluar). Tinggi ~1.5, alas di y = -.75
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { M } from './props2.js?v=91';
+import { M } from './props2.js?v=92';
 const mk = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; return o; };
 const phys = (c, o = {}) => new THREE.MeshPhysicalMaterial(Object.assign({ color: c, roughness: .4, clearcoat: .6, clearcoatRoughness: .25 }, o));
 

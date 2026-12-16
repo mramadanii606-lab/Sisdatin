@@ -1,7 +1,8 @@
 // v9.1: hiasan 3D tambahan untuk landing (logo timbul, lampu malam, buku panduan, podium statistik, ikon fitur, gaya bahan)
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { Q, text3D } from './kota.js?v=91';
+import { Q, text3D } from './kota.js?v=92';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const ease = x => x * x * (3 - 2 * x);
 const backOut = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
@@ -84,21 +85,22 @@ export function nightLights(S, { posts, strands = [], spots = [], g = GAYA.a }) 
   const glassM = new THREE.MeshStandardMaterial({ color: 0xfff1d6, emissive: 0xffd9a0, emissiveIntensity: .2, roughness: .2, transparent: true, opacity: .92 });
   const poolT = radial('rgba(255,214,150,1)', 'rgba(255,190,110,0)'), glowT = radial('rgba(255,236,200,1)', 'rgba(255,220,160,0)');
   const pools = [], glows = [], lights = [];
-  const nLight = Q.weak ? 3 : 7;
+  // v9.2: lampu titik sungguhan mahal (dihitung di setiap piksel); kolam cahaya di lantai sudah meniru sinarnya
+  const nLight = [0, 0, 3][Q.tier];
+  // v9.2: semua tiang lampu digabung jadi 2 benda (logam + kaca lentera), bukan 6 benda per tiang
+  const metalG = [], glassG = [];
   posts.forEach(([x, z], i) => {
     const P = new THREE.Group(); P.position.set(x, 0, z); grp.add(P);
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(.32, .42, .6, 12), metal); base.position.y = .3; P.add(base);
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.09, .13, 5.2, 10), metal); pole.position.y = 3.1; pole.castShadow = true; P.add(pole);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(.18, .04, 6, 16), metal); ring.rotation.x = Math.PI / 2; ring.position.y = 2; P.add(ring);
-    // kepala lentera: kaca bercahaya + atap
-    const cap = new THREE.Mesh(new THREE.ConeGeometry(.55, .5, 8), metal); cap.position.y = 6.75; P.add(cap);
-    const lan = new THREE.Mesh(new THREE.CylinderGeometry(.38, .26, .9, 8), glassM); lan.position.y = 6.1; P.add(lan);
-    const fin = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 6), metal); fin.position.y = 7.05; P.add(fin);
+    const at = (g, y, rx = 0) => { if (rx) g.rotateX(rx); return g.translate(x, y, z).toNonIndexed(); };
+    metalG.push(at(new THREE.CylinderGeometry(.32, .42, .6, 12), .3), at(new THREE.CylinderGeometry(.09, .13, 5.2, 10), 3.1), at(new THREE.TorusGeometry(.18, .04, 6, 16), 2, Math.PI / 2),
+      at(new THREE.ConeGeometry(.55, .5, 8), 6.75), at(new THREE.SphereGeometry(.09, 8, 6), 7.05));
+    glassG.push(at(new THREE.CylinderGeometry(.38, .26, .9, 8), 6.1));
     const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, color: 0xffe0b0, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); gl.scale.setScalar(3.2); gl.position.y = 6.1; P.add(gl); glows.push(gl);
     const pool = new THREE.Mesh(new THREE.CircleGeometry(7.5, 40), new THREE.MeshBasicMaterial({ map: poolT, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
     pool.rotation.x = -Math.PI / 2; pool.position.y = .06; P.add(pool); pools.push(pool);
     if (i < nLight) { const L = new THREE.PointLight(0xffc98a, 0, 34, 1.6); L.position.y = 5.8; P.add(L); lights.push(L); }
   });
+  if (metalG.length) { const mm = new THREE.Mesh(mergeGeometries(metalG), metal); mm.castShadow = Q.tier === 2; grp.add(mm); grp.add(new THREE.Mesh(mergeGeometries(glassG), glassM)); }
   // lampu untai (festoon) melengkung di antara tiang
   const bulbs = []; const bulbG = new THREE.SphereGeometry(.11, 8, 6), bulbM = new THREE.MeshBasicMaterial({ color: 0xfff0cf });
   const wireM = new THREE.LineBasicMaterial({ color: 0x1a1720 });
@@ -109,6 +111,7 @@ export function nightLights(S, { posts, strands = [], spots = [], g = GAYA.a }) 
   const IB = new THREE.InstancedMesh(bulbG, bulbM, Math.max(1, bulbs.length)); const m4 = new THREE.Matrix4();
   bulbs.forEach((p, i) => { m4.makeTranslation(p.x, p.y, p.z); IB.setMatrixAt(i, m4); }); IB.count = bulbs.length; grp.add(IB);
   // lampu sorot dari lantai ke monumen dan logo
+  if (Q.tier < 2 && spots.length > 1) spots = spots.slice(-1); // GPU bawaan/HP: cukup satu lampu sorot (ke logo)
   const spotL = spots.map(([from, to, col, pow]) => { const L = new THREE.SpotLight(col || 0xfff1dc, 0, 60, .42, .6, 1.2); L.position.set(...from); L.target.position.set(...to); S.add(L, L.target);
     const can = new THREE.Mesh(new THREE.CylinderGeometry(.35, .45, .5, 12), metal); can.position.set(from[0], .25, from[2]); grp.add(can);
     const lens = new THREE.Mesh(new THREE.CircleGeometry(.3, 16), new THREE.MeshBasicMaterial({ color: 0xfff6e8 })); lens.rotation.x = -Math.PI / 2; lens.position.set(from[0], .51, from[2]); grp.add(lens);
@@ -117,8 +120,8 @@ export function nightLights(S, { posts, strands = [], spots = [], g = GAYA.a }) 
   const fill = new THREE.DirectionalLight(0xb8c4ff, 0); fill.position.set(-10, 25, 60); S.add(fill);
   return {
     set(k, t = 0) {
-      lights.forEach((L, i) => L.intensity = k * (Q.weak ? 140 : 95) * (1 + Math.sin(t * 7 + i) * .015));
-      pools.forEach(p => p.material.opacity = k * .3); glows.forEach(s => s.material.opacity = k * .38);
+      lights.forEach((L, i) => L.intensity = k * 95 * (1 + Math.sin(t * 7 + i) * .015));
+      pools.forEach(p => p.material.opacity = k * (lights.length ? .3 : .42)); glows.forEach(s => s.material.opacity = k * .38);
       glassM.emissiveIntensity = .2 + k * 2.6; bulbM.color.setRGB(.55 + k * .45, .52 + k * .42, .45 + k * .36);
       IB.visible = true; spotL.forEach(L => L.intensity = k * L.userData.p); fill.intensity = k * .9;
     }
@@ -215,7 +218,8 @@ export async function book3D({ W = 3.2, g = GAYA.a } = {}) {
   const NP = Q.weak ? 60 : 140, pp = new Float32Array(NP * 3), sp = []; for (let i = 0; i < NP; i++) { sp.push([Math.random() * 6.28, 1 + Math.random() * 2.2, Math.random() * 6, .4 + Math.random()]); }
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
   const dust = new THREE.Points(pg, new THREE.PointsMaterial({ color: g.glow, size: .07, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false })); ped.add(dust);
-  const lamp = new THREE.SpotLight(0xfff3e0, 22, 30, .5, .7, 1.4); lamp.position.set(0, 7, 6); lamp.target = B; G.add(lamp);
+  // v9.2: lampu sorot khusus buku dihapus (bikin silau dan memicu kompilasi ulang saat buku muncul); halaman diberi cahaya sendiri yang lembut
+  leaves.forEach(l => l.L.children.forEach(m => { m.material.emissive = new THREE.Color(0xffffff); m.material.emissiveMap = m.material.map; m.material.emissiveIntensity = .22; }));
 
   function shape(l, a) { // lengkung halaman: ujung tertinggal saat dibalik
     const c = -.9 * Math.sin(a), arr = l.geo.attributes.position.array, b = l.base;
