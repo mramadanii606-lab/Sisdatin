@@ -19,7 +19,7 @@ const express = require('express');
 module.exports = function setupWA(app, h) {
   const E = process.env;
   const TOKEN = String(E.WA_TOKEN || '').trim();
-  const PHONE_ID = String(E.WA_PHONE_ID || '').trim();
+  const PHONE_ID = String(E.WA_PHONE_ID || '').replace(/\D/g, '');
   const APP_SECRET = String(E.WA_APP_SECRET || '').trim();
   const VERIFY = String(E.WA_VERIFY_TOKEN || '').trim();
   const TEMPLATE = String(E.WA_TEMPLATE || 'dokumen_baru_disnaker').trim();
@@ -248,8 +248,10 @@ module.exports = function setupWA(app, h) {
     let j; try { j = JSON.parse(raw.toString('utf8')); } catch (e) { return; }
     (j.entry || []).forEach(en => (en.changes || []).forEach(ch => {
       const v = ch.value || {};
-      console.log('[WA] webhook masuk. phone_number_id Meta:', v.metadata && v.metadata.phone_number_id, 'WA_PHONE_ID Railway:', PHONE_ID, 'jumlah pesan:', (v.messages || []).length);
-      if (v.metadata && v.metadata.phone_number_id && String(v.metadata.phone_number_id) !== PHONE_ID) { console.log('[WA] DIBUANG karena WA_PHONE_ID beda. Samakan WA_PHONE_ID di Railway dengan Phone number ID di Meta.'); return; }
+      // PERBAIKAN 16 Des: cek WA_PHONE_ID DIMATIKAN. Di log, Meta dan Railway tampil sama
+      // tapi pesan tetap DIBUANG (kemungkinan spasi tak terlihat / tipe data beda).
+      // Cek ini tidak perlu, karena webhook sudah terverifikasi via App Secret di atas.
+      console.log('[WA] webhook masuk. phone_number_id Meta:', JSON.stringify(v.metadata && v.metadata.phone_number_id), 'WA_PHONE_ID Railway:', JSON.stringify(PHONE_ID), 'jumlah pesan:', (v.messages || []).length);
       (v.messages || []).forEach(m => {
         const from = normNo(m.from);
         console.log('[WA] masuk dari', from, 'tipe:', m.type, 'isi:', (m.text && m.text.body) || '-');

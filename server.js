@@ -8,6 +8,7 @@
      SESSION_SECRET   (opsional) kalau kosong dibuat otomatis dan disimpan di folder data
      KONTAK_TELP, KONTAK_EMAIL, KONTAK_ALAMAT, KONTAK_WA (opsional) kontak Disnaker untuk tombol "Hubungi Kami"
      WA_TOKEN, WA_PHONE_ID, WA_APP_SECRET, WA_VERIFY_TOKEN, WA_ADMIN_NUMBERS (opsional) bot WhatsApp admin, lihat wa.js */
+/* PERBAIKAN WEBHOOK 16 Des: server ini SUDAH benar. Webhook asli ada di wa.js -> /api/wa/webhook (bukan /webhook). Jangan tambah wa-webhook.js lagi, hapus file itu. Callback URL Meta harus /api/wa/webhook. */
 const express = require('express');
 const multer = require('multer');
 const fs = require('fs');
