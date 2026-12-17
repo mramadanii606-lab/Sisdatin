@@ -61,11 +61,15 @@ const TUJ = [
 ];
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const pose = (k, da = 0) => { const T = TUJ[k], a = T.a + da;
-  if (T.l) { const L = V3(...T.l); return { L, P: V3(L.x + Math.sin(a) * T.d, T.h, L.z + Math.cos(a) * T.d) }; }
+  if (T.l) { const L = V3(...T.l), P = V3(L.x + Math.sin(a) * T.d, T.h, L.z + Math.cos(a) * T.d);
+    // layar lebar: kantor + monumen di kiri, kartu isi di kanan; layar tegak: naikkan ke atas
+    const s0 = innerWidth > innerHeight ? V3(Math.cos(a), 0, -Math.sin(a)).multiplyScalar(30) : V3(0, -16, 0);
+    return { L: L.add(s0), P: P.add(s0) }; }
   const M = V3(T.m[0], T.w * .78, T.m[1]), D = 2.7 * T.w, el = T.el || .45, hor = D * Math.cos(el);
   const P = V3(M.x + Math.sin(a) * hor, M.y + D * Math.sin(el), M.z + Math.cos(a) * hor);
   // layar lebar: monumen digeser ke kiri; layar tegak (HP): monumen di tengah
-  const sh = innerWidth > innerHeight ? V3(Math.cos(a), 0, -Math.sin(a)).multiplyScalar(.17 * 1.295 * D) : V3(0, 0, 0);
+  // layar tegak (HP): monumen di bagian atas layar, kartu isi di bawah
+  const sh = innerWidth > innerHeight ? V3(Math.cos(a), 0, -Math.sin(a)).multiplyScalar(.17 * 1.295 * D) : V3(0, -T.w * .55, 0);
   return { L: M.clone().add(sh), P: P.add(sh) }; };
 const spot = k => { const T = TUJ[k], P = pose(k).P; return { x: T.m[0], z: T.m[1], w: T.w, yaw: Math.atan2(P.x - T.m[0], P.z - T.m[1]) }; };
 const camP = pose(0).P.clone().add(V3(0, 40, 60)), camL = pose(0).L.clone();

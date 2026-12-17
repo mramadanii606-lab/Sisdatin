@@ -47,15 +47,15 @@
 @media (prefers-reduced-motion:reduce){#ld95 .r,#ld95 .core{animation:none}}
 </style>
 <style>
-/* v9.6 kota nyata: teks pindah ke monumen 3D di kota; HTML hanya tombol */
+/* v9.6 kota nyata: monumen 3D di kiri, isi asli halaman (teks, langkah, statistik) di kartu kanan */
 html{scroll-snap-type:y mandatory;scroll-behavior:smooth}section{scroll-snap-align:start}
-.shade{background:linear-gradient(0deg,rgba(8,14,34,.5),transparent 30%),linear-gradient(180deg,rgba(8,14,34,.5),transparent 22%) !important}
+.shade{background:linear-gradient(0deg,rgba(8,14,34,.45),transparent 30%),linear-gradient(180deg,rgba(8,14,34,.5),transparent 22%),linear-gradient(270deg,rgba(8,14,34,.45),transparent 42%) !important}
 .hint{display:none !important}
-section .blk>*:not(.cta):not(.s90dl){display:none !important}
-section .blk{background:none !important;border:0 !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;padding:0 !important;width:auto !important;max-width:none !important}
-section .blk .s90dl{display:inline-block !important}
-section{align-items:flex-end !important;padding-bottom:84px !important}
-.u3ic,.blk .ic{display:none !important}
+@media(min-width:901px){section{justify-content:flex-end !important;align-items:center !important;padding-top:90px !important;padding-bottom:40px !important}
+ section .blk{width:min(430px,34vw) !important;margin-top:0 !important}}
+@media(max-width:900px){section{align-items:flex-end !important;padding-bottom:24px !important}
+ section .blk{max-height:44vh;overflow:auto}
+ section .blk .lead{font-size:13px}}
 </style>
 </head><body class="g-b">
 <div id="ld95" aria-label="Memuat"><div class="bg"></div>
