@@ -1,7 +1,7 @@
 // Kota realistis (referensi): gedung PBR, jalan bermarka, trotoar, lampu, pohon, mobil, orang.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { fasad, aspal, paving, daun, genangan, R } from './tekstur.js?v=96';
+import { fasad, aspal, paving, daun, genangan, R } from './tekstur.js?v=99';
 
 export const KOSONG = new Set(['-1,0', '1,-1', '-1,1', '1,1']);
 export const PITCH = 86, BLOCK = 70, N = 3; // blok -3..3

@@ -56,6 +56,10 @@ html{scroll-snap-type:y mandatory;scroll-behavior:smooth}section{scroll-snap-ali
 @media(max-width:900px){section{align-items:flex-end !important;padding-bottom:24px !important}
  section .blk{max-height:44vh;overflow:auto}
  section .blk .lead{font-size:13px}}
+#h360{position:fixed;z-index:20;left:50%;top:84px;transform:translateX(-50%);font:800 11px Archivo,sans-serif;letter-spacing:.14em;color:#f6dc8e;background:rgba(8,12,32,.7);padding:7px 14px;border-radius:99px;border:1px solid rgba(233,197,107,.25);pointer-events:none;opacity:0;transition:opacity .6s;display:flex;gap:8px;align-items:center;white-space:nowrap}
+#h360 b{display:inline-block;width:14px;height:14px;border:2px solid #f6dc8e;border-radius:50%;border-left-color:transparent;animation:h360 1.4s linear infinite}@keyframes h360{to{transform:rotate(360deg)}}
+#cv{touch-action:pan-y;cursor:grab}#cv.drag{cursor:grabbing}
+@media(max-width:900px){#h360{top:64px;font-size:10px}}
 </style>
 </head><body class="g-b">
 <div id="ld95" aria-label="Memuat"><div class="bg"></div>
@@ -66,7 +70,7 @@ var L=document.getElementById('ld95'),bar=L.querySelector('.lb i'),pc=L.querySel
 window.__ldp=function(v,m){if(v>tgt)tgt=v;if(m&&m!==txt){txt=m;ms.style.opacity=0;setTimeout(function(){ms.textContent=m+'\u2026';ms.style.opacity=1;},200);}};
 (function tk(){if(!L.isConnected)return;var cap=tgt>=100?100:Math.min(tgt+9,99);cur+=(cap-cur)*(tgt>=100?.25:.07)+(tgt>=100?1:0);if(cur>cap)cur=cap;var v=Math.round(cur);bar.style.width=v+'%';pc.textContent=v+'%';if(v<100||!window.__ldDone)requestAnimationFrame(tk);else window.__ldDone();})();
 })();</script>
-<canvas id="cv"></canvas><div class="shade"></div><div id="tags"></div>
+<canvas id="cv"></canvas><div id="h360"><b></b><span>GESER LAYAR UNTUK MELIHAT 360°</span></div><div class="shade"></div><div id="tags"></div>
 <nav class="top"><div class="lk"><a href="#s0" class="on">BERANDA</a><a href="#s1">FITUR</a><a href="#s4">PANDUAN</a><a href="#s5">STATISTIK</a></div>
 <button class="ms" data-login>MASUK</button></nav>
 <section id="s0" class="hero"><div class="blk"><div class="pill">SISTEM DATA TENAGA KERJA</div>
@@ -110,5 +114,5 @@ window.__ldp=function(v,m){if(v>tgt)tgt=v;if(m&&m!==txt){txt=m;ms.style.opacity=
 })();
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
-<script type="module" src="kota2/main.js?v=96"></script>
+<script type="module" src="kota2/main.js?v=99"></script>
 </body></html>

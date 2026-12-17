@@ -2,8 +2,8 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { R } from './tekstur.js?v=96';
-import { ST, PITCH, BLOCK, N } from './kota.js?v=96';
+import { R } from './tekstur.js?v=99';
+import { ST, PITCH, BLOCK, N } from './kota.js?v=99';
 
 const LIM = (N + .5) * PITCH + 20;
 const PAINT = [0xf2f2f0, 0xf2f2f0, 0xc9ccd1, 0xc9ccd1, 0x1d1f22, 0x1d1f22, 0x50555c, 0x8e1b1b, 0x1d3f75, 0x6b6f4a, 0xb7a58a, 0x23444f];
@@ -93,6 +93,8 @@ export function siapkanFerrari(gltf) {
 }
 
 // ---------- orang (model Michelle + animasi jalan dari Xbot) ----------
+// gerak Xbot dipasang ke model Michelle: simpul 'Character' bawaan diputar 90°, jadi orang tampak rebah. Luruskan.
+export function tegak(m) { m.children.forEach(c => { if (Math.abs(c.rotation.x - Math.PI / 2) < .02) c.rotation.x = 0; }); return m; }
 export function warga(S, michelle, clips, count) {
   const walk = clips.find(c => c.name === 'walk'), idle = clips.find(c => c.name === 'idle') || walk;
   const strip = c => { const k = c.clone(); k.tracks = k.tracks.filter(t => !/Hips\.position/.test(t.name)); return k; };
@@ -102,6 +104,7 @@ export function warga(S, michelle, clips, count) {
   const ppl = [];
   for (let i = 0; i < count; i++) {
     const m = SkeletonUtils.clone(base); m.scale.setScalar(sc * (.94 + R() * .1));
+    tegak(m);
     m.traverse(o => { if (o.isSkinnedMesh || o.isMesh) { o.castShadow = true; o.frustumCulled = false; o.material = o.material.clone(); o.material.color.set(TINT[i % TINT.length]); } });
     const mixer = new THREE.AnimationMixer(m);
     // pejalan di trotoar
