@@ -49,8 +49,9 @@ module.exports = function setupTG(app, h) {
   const cariRef = k => { const v = refs.get(k); return v && v.exp > Date.now() ? v : null; };
   const kb = rows => ({ inline_keyboard: rows.map(r => r.map(b => ({ text: T(b.t, 30), callback_data: b.d.slice(0, 64) }))) });
   const text = (chat, body, rows) => call('sendMessage', Object.assign({ chat_id: chat, text: String(body || '-').slice(0, 4000), disable_web_page_preview: true }, rows ? { reply_markup: kb(rows) } : {}));
-  const menu = chat => text(chat, 'Admin Disnaker\n\nPilih menu, atau ketik:\n• ANTRIAN — dokumen menunggu verifikasi\n• CARI nama — cari perusahaan\n• REKAP — ringkasan + file Excel\n• BATAL — batalkan tolak',
-    [[{ t: 'Antrian', d: 'a' }, { t: 'Rekap', d: 'r' }], [{ t: 'Bantuan', d: 'h' }]]);
+  // tombol menu tetap di bawah layar Telegram (tidak hilang setelah dipencet)
+  const KEYB = { keyboard: [[{ text: '📋 Antrian' }, { text: '📊 Rekap Excel' }], [{ text: '🔍 Cari perusahaan' }, { text: '❓ Bantuan' }]], resize_keyboard: true, is_persistent: true };
+  const menu = chat => call('sendMessage', { chat_id: chat, text: '🏠 MENU ADMIN DISNAKER\n\nTekan tombol di bawah:\n\n📋 Antrian — dokumen yang menunggu diperiksa\n🔍 Cari perusahaan — lihat status satu perusahaan\n📊 Rekap Excel — ringkasan dan file Excel\n❓ Bantuan — cara pakai', reply_markup: KEYB });
   async function sendFile(chat, buf, filename, mime, caption) {
     const fd = new FormData();
     fd.append('chat_id', String(chat)); if (caption) fd.append('caption', T(caption, 1000));
@@ -73,14 +74,14 @@ module.exports = function setupTG(app, h) {
   function kartuDok(chat, r, d) {
     const k = kode(r.id, d.key, d.uploadedAt);
     const body = 'Perusahaan: ' + namaOf(r) + '\nDokumen: ' + DOCNAMES[d.key] + (d.nomor ? '\nNomor: ' + d.nomor : '') + (d.tanggal ? '\nTanggal: ' + d.tanggal : '') + '\nKecamatan: ' + (r.kecamatan || '-') + '\nDiunggah: ' + tgl(d.uploadedAt) + '\nStatus: ' + (d.status || '-') + (d.alasan ? '\nAlasan: ' + d.alasan : '');
-    if (d.status !== 'Menunggu Verifikasi') return text(chat, body, [[{ t: 'Lihat file', d: 'f:' + k }, { t: 'Menu', d: 'm' }]]);
-    return text(chat, body, [[{ t: 'Lihat file', d: 'f:' + k }], [{ t: '✅ Terima', d: 't:' + k }, { t: '❌ Tolak', d: 'x:' + k }]]);
+    if (d.status !== 'Menunggu Verifikasi') return text(chat, body, [[{ t: '📄 Lihat file', d: 'f:' + k }, { t: '🏠 Menu', d: 'm' }]]);
+    return text(chat, body, [[{ t: '📄 Lihat file', d: 'f:' + k }], [{ t: '✅ Terima', d: 't:' + k }, { t: '❌ Tolak', d: 'x:' + k }], [{ t: '⬅️ Kembali ke antrian', d: 'a' }]]);
   }
   async function kirimAntrian(chat) {
     const a = antrian();
-    if (!a.length) return text(chat, 'Tidak ada dokumen yang menunggu verifikasi. 👍', [[{ t: 'Rekap', d: 'r' }, { t: 'Menu', d: 'm' }]]);
+    if (!a.length) return text(chat, '✅ Tidak ada dokumen yang menunggu diperiksa.', [[{ t: '📊 Rekap', d: 'r' }, { t: '🏠 Menu', d: 'm' }]]);
     const rows = a.slice(0, 10).map(({ r, d }) => [{ t: T(namaOf(r) + ' · ' + pendek(d.key) + ' · ' + umur(d.uploadedAt), 60), d: 'd:' + kode(r.id, d.key, d.uploadedAt) }]);
-    return text(chat, 'Menunggu verifikasi: ' + a.length + ' dokumen' + (a.length > 10 ? '\nTampil 10 terlama.' : '') + '\nPilih untuk membuka.', rows);
+    return text(chat, '📋 ANTRIAN VERIFIKASI\n\nMenunggu diperiksa: ' + a.length + ' dokumen' + (a.length > 10 ? '\n(tampil 10 yang paling lama)' : '') + '\n\nPilih perusahaan di bawah untuk memeriksa.', rows);
   }
   async function kirimCari(chat, q) {
     q = String(q || '').trim().toLowerCase();
@@ -127,7 +128,7 @@ module.exports = function setupTG(app, h) {
     const nama = (x.d.file && x.d.file.originalName) || (pendek(x.d.key) + '.' + ext);
     log(chat, 'lihat', namaOf(x.r) + ' / ' + x.d.key);
     await sendFile(chat, fs.readFileSync(fp), nama, MIME[ext] || 'application/octet-stream', namaOf(x.r) + ' — ' + DOCNAMES[x.d.key]);
-    if (x.d.status === 'Menunggu Verifikasi') return text(chat, 'Keputusan untuk ' + pendek(x.d.key) + ' ' + namaOf(x.r) + '?', [[{ t: '✅ Terima', d: 't:' + k }, { t: '❌ Tolak', d: 'x:' + k }], [{ t: 'Antrian', d: 'a' }]]);
+    if (x.d.status === 'Menunggu Verifikasi') return text(chat, 'Keputusan untuk ' + pendek(x.d.key) + ' ' + namaOf(x.r) + '?', [[{ t: '✅ Terima', d: 't:' + k }, { t: '❌ Tolak', d: 'x:' + k }], [{ t: '⬅️ Kembali ke antrian', d: 'a' }]]);
   }
   function setStatus(chat, k, status, alasan) {
     const x = cekRef(k); if (x.err) return { err: x.err };
@@ -142,7 +143,7 @@ module.exports = function setupTG(app, h) {
   }
   async function lanjut(chat, pesan) {
     const sisa = antrian().length;
-    return text(chat, pesan + '\nSisa antrian: ' + sisa + ' dokumen', sisa ? [[{ t: 'Berikutnya', d: 'n' }, { t: 'Antrian', d: 'a' }], [{ t: 'Menu', d: 'm' }]] : [[{ t: 'Rekap', d: 'r' }, { t: 'Menu', d: 'm' }]]);
+    return text(chat, pesan + '\nSisa antrian: ' + sisa + ' dokumen', sisa ? [[{ t: '➡️ Berikutnya', d: 'n' }, { t: '📋 Antrian', d: 'a' }], [{ t: '🏠 Menu', d: 'm' }]] : [[{ t: '📊 Rekap', d: 'r' }, { t: '🏠 Menu', d: 'm' }]]);
   }
   async function aksiTolak(chat, k) {
     const x = cekRef(k); if (x.err) return text(chat, x.err);
@@ -159,7 +160,7 @@ module.exports = function setupTG(app, h) {
     if (data === 'a') return kirimAntrian(chat);
     if (data === 'r') return kirimRekap(chat);
     if (data === 'n') return berikutnya(chat);
-    if (data === 'h') return text(chat, 'Cara pakai:\n1. Saat ada dokumen baru, bot mengirim pesan.\n2. Buka ANTRIAN, pilih dokumen.\n3. Tekan Lihat file untuk memeriksa.\n4. Tekan Terima, atau Tolak lalu tulis alasannya.\n\nPerubahan langsung tampil di web Disnaker.\nKetik CARI nama untuk melihat status satu perusahaan.');
+    if (data === 'h') return kirimBantuan(chat);
     if (c === 'd') { const x = cekRef(ref); if (x.err) return text(chat, x.err); return kartuDok(chat, x.r, x.d); }
     if (c === 'p') { const v = cariRef(ref); if (!v) return text(chat, 'Tombol ini sudah kedaluwarsa. Ketik CARI lagi.'); return kirimPerusahaan(chat, v.rid); }
     if (c === 'f') return aksiFile(chat, ref);
@@ -167,6 +168,7 @@ module.exports = function setupTG(app, h) {
     if (c === 'x') return aksiTolak(chat, ref);
     return menu(chat);
   }
+  const kirimBantuan = chat => call('sendMessage', { chat_id: chat, reply_markup: KEYB, text: '❓ CARA PAKAI\n\n1. Saat ada dokumen baru, bot mengirim pesan.\n2. Tekan 📋 Antrian, lalu pilih perusahaan.\n3. Tekan 📄 Lihat file untuk memeriksa dokumen.\n4. Tekan ✅ Terima, atau ❌ Tolak lalu tulis alasannya.\n\nPerubahan langsung tampil di web Disnaker.\n\n🔍 Cari perusahaan: ketik CARI lalu nama.\nContoh: CARI sinar\n\nKetik BATAL untuk membatalkan penolakan.' });
   async function handleText(chat, body) {
     const p = pending.get(String(chat));
     const up = body.trim().toUpperCase();
@@ -179,10 +181,14 @@ module.exports = function setupTG(app, h) {
       const x = setStatus(chat, p.ref, 'Ditolak', body.trim()); if (x.err) return text(chat, x.err);
       return lanjut(chat, '❌ ' + pendek(x.d.key) + ' ' + namaOf(x.r) + ': Ditolak\nAlasan: ' + x.d.alasan);
     }
-    if (/^(ANTRIAN|ANTRI|LIHAT ANTRIAN)\b/.test(up)) return kirimAntrian(chat);
-    if (/^REKAP\b/.test(up)) return kirimRekap(chat);
-    if (/^CARI\b/.test(up)) return kirimCari(chat, body.trim().slice(4));
-    if (/^BATAL\b/.test(up)) return text(chat, 'Tidak ada yang sedang dibatalkan.');
+    // tombol menu mengirim teks dengan emoji di depan, jadi emoji dibuang dulu
+    const bersih = body.trim().replace(/^[^A-Za-z0-9]+/, '').trim(), U = bersih.toUpperCase();
+    if (/^(ANTRIAN|ANTRI|LIHAT ANTRIAN)\b/.test(U)) return kirimAntrian(chat);
+    if (/^REKAP\b/.test(U)) return kirimRekap(chat);
+    if (U === 'CARI PERUSAHAAN') return text(chat, 'Ketik CARI lalu nama perusahaan.\nContoh: CARI sinar');
+    if (/^CARI\b/.test(U)) return kirimCari(chat, bersih.slice(4));
+    if (/^BANTUAN\b/.test(U)) return kirimBantuan(chat);
+    if (/^BATAL\b/.test(U)) return text(chat, 'Tidak ada yang sedang dibatalkan.');
     return menu(chat);
   }
 
