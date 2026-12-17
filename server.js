@@ -7,8 +7,8 @@
      ADMIN_GOOGLE_EMAILS (opsional) email Google yang boleh jadi admin, pisahkan dengan koma
      SESSION_SECRET   (opsional) kalau kosong dibuat otomatis dan disimpan di folder data
      KONTAK_TELP, KONTAK_EMAIL, KONTAK_ALAMAT, KONTAK_WA (opsional) kontak Disnaker untuk tombol "Hubungi Kami"
-     WA_TOKEN, WA_PHONE_ID, WA_APP_SECRET, WA_VERIFY_TOKEN, WA_ADMIN_NUMBERS (opsional) bot WhatsApp admin, lihat wa.js */
-/* PERBAIKAN WEBHOOK 16 Des: server ini SUDAH benar. Webhook asli ada di wa.js -> /api/wa/webhook (bukan /webhook). Jangan tambah wa-webhook.js lagi, hapus file itu. Callback URL Meta harus /api/wa/webhook. */
+     WA_TOKEN, WA_PHONE_ID, WA_APP_SECRET, WA_VERIFY_TOKEN, WA_ADMIN_NUMBERS (opsional) bot WhatsApp admin, lihat wa.js
+   TELEGRAM_BOT_TOKEN, TELEGRAM_ADMIN_IDS (opsional) bot Telegram admin, lihat telegram.js */
 const express = require('express');
 const multer = require('multer');
 const fs = require('fs');
@@ -151,6 +151,8 @@ app.use('/api', (req, res, next) => {
 app.use('/api', limiter('api', 600, 60e3));
 /* v8.13: Bot WhatsApp admin (route /api/wa/webhook butuh body mentah, jadi dipasang sebelum express.json) */
 const WA = require('./wa')(app, { readDB: () => readDB(), writeDB: d => writeDB(d), DOCNAMES, fileNameOf: d => fileNameOf(d), UPLOAD_DIR, DATA_DIR, clean: v => clean(v), buildRekap: q => buildRekap(q), statusOf: p => statusOf(p) });
+/* v9.6: Bot Telegram admin (TELEGRAM_BOT_TOKEN, TELEGRAM_ADMIN_IDS) */
+const TG = require('./telegram')(app, { readDB: () => readDB(), writeDB: d => writeDB(d), DOCNAMES, fileNameOf: d => fileNameOf(d), UPLOAD_DIR, DATA_DIR, clean: v => clean(v), buildRekap: q => buildRekap(q), statusOf: p => statusOf(p) });
 app.use(express.json({ limit: '8mb' }));
 
 /* ---------- Siapa yang sedang login ---------- */
@@ -380,6 +382,7 @@ app.post('/api/upload', auth, limiter('upload', 60, 10 * 60e3), (req, res) => {
         rec.updatedAt = new Date().toISOString();
         writeDB(d); attached = true;
         try { WA.notifyUpload(rec.id); } catch (e) {} // v8.13: kabari admin lewat WhatsApp
+        try { TG.notifyUpload(rec.id); } catch (e) {} // v9.6: kabari admin lewat Telegram
         if (oldFn && oldFn !== fn && norm(readFiles()[oldFn] || em) === em) removeFile(oldFn); // file lama milik sendiri dibuang
       } catch (e) { console.error('attach upload gagal', e); }
     }
