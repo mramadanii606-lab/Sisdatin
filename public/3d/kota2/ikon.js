@@ -94,12 +94,15 @@ export async function buatIkon(S, spots, logoTex, angka) {
     return { root, ic, ring, a: 0, y0: ic.position.y, isz, spin: I.ik !== 'grafik' };
   });
   return {
+    // ganti ikon sederhana dengan benda asli (mis. buku panduan 3D yang halamannya dibalik)
+    pasang(k, obj, { sc = 1, y = 1.1 } = {}) { const o = list[k]; o.ic.children.forEach(c => c.visible = false); const h = new THREE.Group(); h.scale.setScalar(sc); h.position.y = y; h.add(obj); o.ic.add(h); o.spin = false; o.diam = true; o.obj = obj; },
     update(sec, dt, t) {
       list.forEach((o, k) => {
         const tgt = k === sec ? 1 : 0; o.a += (tgt - o.a) * Math.min(1, dt * (tgt ? 2.2 : 4));
         o.root.visible = o.a > .01; if (!o.root.visible) return;
         const e = 1 - Math.pow(1 - o.a, 3); o.root.scale.set(e, e, e);
-        o.ic.rotation.y = o.spin ? t * .7 : Math.sin(t * .6) * .5; o.ic.position.y = o.y0 + Math.sin(t * 1.5) * o.isz * .08;
+        o.ic.rotation.y = o.spin ? t * .7 : o.diam ? Math.sin(t * .4) * .12 : Math.sin(t * .6) * .5;
+        if (o.obj && o.obj.update) o.obj.update(t, dt, k === sec && o.a > .6); o.ic.position.y = o.y0 + Math.sin(t * 1.5) * o.isz * .08;
         o.ring.rotation.z = t * .5;
       });
     }

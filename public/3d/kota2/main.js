@@ -12,6 +12,7 @@ import { MUTU, TIER, PHONE, shadowPacer, governor, pacer } from '../mutu.js?v=92
 import { buatKota, kelapa } from './kota.js?v=96';
 import { lalulintas, siapkanFerrari, warga, plaza } from './isi.js?v=96';
 import { buatIkon } from './ikon.js?v=96';
+import { book3D, GAYA } from '../hias.js?v=92';
 
 const QS = new URLSearchParams(location.search);
 const AO = QS.has('ao') ? QS.get('ao') !== '0' : TIER === 2;
@@ -107,7 +108,9 @@ const pFer = gl.loadAsync('kota2/models/ferrari.glb').catch(() => null);
 const pLogo = tl.loadAsync('img/logo-tjb.webp').catch(() => null);
 const pGrass = tl.loadAsync('kota2/rumput.webp').catch(() => null);
 const idle = () => new Promise(r => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 200 }) : setTimeout(r, 30)));
-let K = null, TR = null, PZ = null, PP = null, PB = null;
+let K = null, TR = null, PZ = null, PP = null, PB = null, BOOK = null;
+const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
+cv.addEventListener('pointerdown', e => { if (!BOOK || sec !== 4) return; pt.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(pt, C); if (ray.intersectObject(BOOK, true).length) BOOK.next(clk.elapsedTime); });
 (async () => {
   await pHDR; ldp(30, 'Membangun gedung & jalan'); await idle();
   K = buatKota(S, { lite: PHONE, grassTex: await pGrass }); await idle();
@@ -117,6 +120,9 @@ let K = null, TR = null, PZ = null, PP = null, PB = null;
   ldp(46, 'Memasang ikon 3D');
   const st = await statP; const angka = st ? [String(st.total), String(st.kec), st.verif + '%'] : null;
   PB = await buatIkon(S, TUJ.map((_, k) => spot(k)), logoT, angka); await idle();
+  // Panduan: buku 3D asli berisi halaman Buku Panduan, halaman dibalik otomatis (ketuk buku = halaman berikut)
+  ldp(52, 'Menyusun buku panduan');
+  try { const B = await book3D({ W: 3.2, g: GAYA.b }); B.children[1].visible = false; B.update(0, 1, true); PB.pasang(4, B, { sc: .6, y: 1.4 }); BOOK = B; } catch (e) { console.error(e); }
   ldp(58, 'Menghadirkan kendaraan');
   const fer = await pFer; TR = lalulintas(S, fer ? siapkanFerrari(fer) : null, [40, 80, 110][TIER]); TR.M.lamp.emissiveIntensity = .3; TR.M.tail.emissiveIntensity = .24; await idle();
   ldp(70, 'Menghadirkan warga kota');
