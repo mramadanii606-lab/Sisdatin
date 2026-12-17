@@ -53,7 +53,7 @@ S.fog = new THREE.FogExp2(0xbfd0de, .0007);
 
 // ---- kamera: terbang ke tujuan halaman yang dibuka ----
 const TUJ = [
-  { n: 'Kantor Dinas', l: [10, 8, 4], a: .35, d: 100, h: 52, m: [22, 26], w: 28 }, // s0 Beranda
+  { n: 'Kantor Dinas', l: [-2, 10, 4], a: .1, d: 88, h: 66, m: [-22, 25], w: 20, ikon: { p: [0, 21.5, -8], s: 5.2 } }, // s0 Beranda: monumen di kiri depan, logo melayang di atas atap kantor
   { n: 'Isi Sendiri', m: [-86, 0], w: 24, a: .6 },          // s1
   { n: 'Aman', m: [86, -86], w: 24, a: -.7 },               // s2
   { n: 'Terhubung', m: [-86, 86], w: 34, a: .9, el: .72 },  // s3
@@ -62,9 +62,10 @@ const TUJ = [
 ];
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const pose = (k, da = 0) => { const T = TUJ[k], a = T.a + da;
-  if (T.l) { const L = V3(...T.l), P = V3(L.x + Math.sin(a) * T.d, T.h, L.z + Math.cos(a) * T.d);
+  if (T.l) { const tegak = innerWidth <= innerHeight, b = tegak ? a - .5 : a; // HP: kamera dari kiri depan agar monumen ikut terlihat
+    const L = V3(...T.l), P = V3(L.x + Math.sin(b) * T.d, T.h, L.z + Math.cos(b) * T.d);
     // layar lebar: kantor + monumen di kiri, kartu isi di kanan; layar tegak: naikkan ke atas
-    const s0 = innerWidth > innerHeight ? V3(Math.cos(a), 0, -Math.sin(a)).multiplyScalar(30) : V3(0, -16, 0);
+    const s0 = innerWidth > innerHeight ? V3(Math.cos(a), 0, -Math.sin(a)).multiplyScalar(12) : V3(-12, -12, 6);
     return { L: L.add(s0), P: P.add(s0) }; }
   const M = V3(T.m[0], T.w * .78, T.m[1]), D = 2.7 * T.w, el = T.el || .45, hor = D * Math.cos(el);
   const P = V3(M.x + Math.sin(a) * hor, M.y + D * Math.sin(el), M.z + Math.cos(a) * hor);
@@ -72,7 +73,8 @@ const pose = (k, da = 0) => { const T = TUJ[k], a = T.a + da;
   // layar tegak (HP): monumen di bagian atas layar, kartu isi di bawah
   const sh = innerWidth > innerHeight ? V3(Math.cos(a), 0, -Math.sin(a)).multiplyScalar(.17 * 1.295 * D) : V3(0, -T.w * .55, 0);
   return { L: M.clone().add(sh), P: P.add(sh) }; };
-const spot = k => { const T = TUJ[k], P = pose(k).P; return { x: T.m[0], z: T.m[1], w: T.w, yaw: Math.atan2(P.x - T.m[0], P.z - T.m[1]) }; };
+const spot = k => { const T = TUJ[k], P = pose(k).P; const o = { x: T.m[0], z: T.m[1], w: T.w, yaw: Math.atan2(P.x - T.m[0], P.z - T.m[1]) };
+  if (T.ikon) o.ikon = Object.assign({ yaw: Math.atan2(P.x - T.ikon.p[0], P.z - T.ikon.p[2]) }, T.ikon); return o; };
 const camP = pose(0).P.clone().add(V3(0, 40, 60)), camL = pose(0).L.clone();
 let sec = 0, tr = null, idleA = 0, kunci = 0;
 const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;

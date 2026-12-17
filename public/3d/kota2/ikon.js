@@ -86,12 +86,22 @@ export async function buatIkon(S, spots, logoTex, angka) {
     lines.forEach(l => { l.scale.setScalar(sc); l.position.set(0, y, faceZ); root.add(l); y -= lh; });
     sub.scale.setScalar(subSc); sub.position.set(0, Wm * .05 + pad * .7, faceZ); root.add(sub);
     // ikon di atas prasasti
-    const ic = ikon(I.ik, font, logoTex, I.angka); const isz = Wm * (I.hero ? .26 : .3); ic.scale.setScalar(isz);
-    const top = Wm * .08 + blockH; ic.position.y = top + isz * .25; root.add(ic);
-    // cincin cahaya di bawah ikon
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(isz * 1.25, isz * .04, 10, 64), kaca); ring.rotation.x = Math.PI / 2; ring.position.y = top + isz * .12; root.add(ring);
+    const ic = ikon(I.ik, font, logoTex, I.angka);
+    let isz = Wm * .3, hold = null, ring2 = null, ring;
+    if (sp.ikon) { // ikon dilepas dari prasasti, melayang di tempat lain (logo di atas atap kantor Dinas)
+      isz = sp.ikon.s; hold = new THREE.Group(); hold.position.set(...sp.ikon.p); hold.rotation.y = sp.ikon.yaw ?? sp.yaw;
+      ic.scale.setScalar(isz); hold.add(ic);
+      ring = new THREE.Mesh(new THREE.TorusGeometry(isz * 1.35, isz * .05, 12, 80), kaca); ring.rotation.x = Math.PI / 2; ring.position.y = isz * .05; hold.add(ring);
+      ring2 = new THREE.Mesh(new THREE.TorusGeometry(isz * 1.55, isz * .035, 12, 96), emas); ring2.position.y = isz * 1.15; hold.add(ring2);
+      hold.scale.setScalar(.001); hold.visible = false; S.add(hold);
+    } else {
+      ic.scale.setScalar(isz);
+      const top = Wm * .08 + blockH; ic.position.y = top + isz * .25; root.add(ic);
+      // cincin cahaya di bawah ikon
+      ring = new THREE.Mesh(new THREE.TorusGeometry(isz * 1.25, isz * .04, 10, 64), kaca); ring.rotation.x = Math.PI / 2; ring.position.y = top + isz * .12; root.add(ring);
+    }
     root.scale.setScalar(.001); root.visible = false; S.add(root);
-    return { root, ic, ring, a: 0, y0: ic.position.y, isz, spin: I.ik !== 'grafik' };
+    return { root, ic, ring, ring2, hold, a: 0, y0: ic.position.y, isz, spin: I.ik !== 'grafik', pelan: !!hold };
   });
   return {
     // ganti ikon sederhana dengan benda asli (mis. buku panduan 3D yang halamannya dibalik)
@@ -99,9 +109,10 @@ export async function buatIkon(S, spots, logoTex, angka) {
     update(sec, dt, t) {
       list.forEach((o, k) => {
         const tgt = k === sec ? 1 : 0; o.a += (tgt - o.a) * Math.min(1, dt * (tgt ? 2.2 : 4));
-        o.root.visible = o.a > .01; if (!o.root.visible) return;
+        o.root.visible = o.a > .01; if (o.hold) o.hold.visible = o.root.visible; if (!o.root.visible) return;
         const e = 1 - Math.pow(1 - o.a, 3); o.root.scale.set(e, e, e);
-        o.ic.rotation.y = o.spin ? t * .7 : o.diam ? Math.sin(t * .4) * .12 : Math.sin(t * .6) * .5;
+        if (o.hold) { o.hold.visible = true; o.hold.scale.set(e, e, e); if (o.ring2) { o.ring2.rotation.y = t * .8; o.ring2.rotation.x = Math.sin(t * .5) * .35; } }
+        o.ic.rotation.y = o.spin ? t * (o.pelan ? .45 : .7) : o.diam ? Math.sin(t * .4) * .12 : Math.sin(t * .6) * .5;
         if (o.obj && o.obj.update) o.obj.update(t, dt, k === sec && o.a > .6); o.ic.position.y = o.y0 + Math.sin(t * 1.5) * o.isz * .08;
         o.ring.rotation.z = t * .5;
       });
