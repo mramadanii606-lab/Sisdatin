@@ -69,3 +69,8 @@ html body #auth .btn-masuk{background:linear-gradient(100deg,#8b4dff,#078fff)!im
 html body #auth .google-btn{background:rgba(245,249,255,.96)!important;color:#233451!important;border:1px solid rgba(255,255,255,.55)!important}
 html body #auth .login-brand-mini{color:#75dfff!important}html body #auth .glass-foot,html body #auth .glass-foot a{color:#b9d4ff!important}html body #auth .glass-foot a{color:#74dcff!important}
 @media(max-width:900px){html body #auth.login{grid-template-columns:1fr!important}html body #auth .login-left{display:none!important}}
+
+/* FIX v9.8.1: hormati status tampil/sembunyi dari aplikasi (login <-> dashboard). Jangan dihapus. */
+html body #auth.login[style*="display: none"],html body #auth.login[style*="display:none"],
+html body #auth[style*="display: none"],html body #auth[style*="display:none"],
+html body #app[style*="display: none"],html body #app[style*="display:none"]{display:none!important}
