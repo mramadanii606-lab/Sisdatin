@@ -323,3 +323,23 @@ html.nx body #auth.login .sound-toggle{position:absolute!important;top:16px!impo
   html.nx body #auth.login .glass-card{max-width:100%!important;width:100%!important;padding:24px 18px 18px!important}
   html.nx body #auth.login #loginBox>div:first-child{overflow:hidden!important;max-width:100%!important}
 }
+
+/* ==========================================================================
+   TRANSISI MASUK v10.2 — "Gerbang Kaca" (ganti layar ungu lama #reveal):
+   dua panel kaca menutup ke tengah + logo, lalu membuka ke samping.
+   ========================================================================== */
+html.nx body #reveal,html.nx body #reveal.expand,html.nx body #reveal.shrink{background:transparent!important;clip-path:none!important;transition:none!important;overflow:hidden}
+html.nx body #reveal::before,html.nx body #reveal::after{content:"";position:absolute;top:0;bottom:0;width:50.5%;pointer-events:none;
+  background:linear-gradient(160deg,rgba(22,56,140,.97),rgba(5,18,56,.99));backdrop-filter:blur(14px)}
+html.nx body #reveal::before{left:0;transform:translateX(-101%);border-right:2px solid #2fe3ff;box-shadow:8px 0 30px rgba(47,227,255,.6)}
+html.nx body #reveal::after{right:0;transform:translateX(101%);border-left:2px solid #2fe3ff;box-shadow:-8px 0 30px rgba(47,227,255,.6)}
+html.nx body #reveal.expand::before,html.nx body #reveal.expand::after{transition:transform .7s cubic-bezier(.7,0,.25,1);transform:none}
+html.nx body #reveal.shrink::before{transition:transform .6s cubic-bezier(.7,0,.25,1) .05s;transform:translateX(-101%)}
+html.nx body #reveal.shrink::after{transition:transform .6s cubic-bezier(.7,0,.25,1) .05s;transform:translateX(101%)}
+.nx-rvlogo{display:none;position:absolute;z-index:2;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;background:url('/3d/img/logo-tjb.webp') center/contain no-repeat;filter:drop-shadow(0 0 16px rgba(47,227,255,.9))}
+html.nx body #reveal.expand .nx-rvlogo,html.nx body #reveal.shrink .nx-rvlogo{display:block}
+html.nx body #reveal.expand .nx-rvlogo{animation:nxLg .75s ease forwards}
+html.nx body #reveal.shrink .nx-rvlogo{animation:nxLgo .3s ease forwards}
+@keyframes nxLg{0%,55%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
+@keyframes nxLgo{from{opacity:1}to{opacity:0;transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){html.nx body #reveal::before,html.nx body #reveal::after,.nx-rvlogo{transition-duration:.01s!important;animation-duration:.01s!important}}

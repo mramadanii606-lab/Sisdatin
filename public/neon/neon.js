@@ -309,6 +309,6 @@ setInterval(function(){ if(AUTO && visDash()) refresh(true); },60e3);
 window.addEventListener('popstate',soon);
 /* data baru setelah unggah/verifikasi: segarkan saat kembali ke Dashboard */
 D.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#sideMenu button'); if(b && /dashboard/i.test(b.textContent)) setTimeout(function(){ refresh(true); },150); },true);
-function boot(){ loginArt(); refresh(true); tick(); }
+function boot(){ var rv=$('#reveal'); if(rv && !$('.nx-rvlogo',rv)){ var lg=D.createElement('span'); lg.className='nx-rvlogo'; rv.appendChild(lg); } loginArt(); refresh(true); tick(); }
 if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',boot); else boot();
 })();
