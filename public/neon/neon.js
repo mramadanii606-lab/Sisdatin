@@ -237,7 +237,7 @@ function build(page){
   }).join('') || '<div class="nx-empty">Belum ada aktivitas dokumen.</div>';
 
   home.innerHTML=
-   '<div class="nx-hero"><div class="hey">Selamat Datang,</div><h2>'+esc(nama)+' <span aria-hidden="true">👋</span></h2><p>'+(adm?'Pantau pendaftaran perusahaan, verifikasi dokumen, dan rekap kelayakan dalam satu tampilan.':'Kelola data dan dokumen perusahaan Anda dengan lebih mudah melalui sistem terpadu Disnaker.')+'</p><button type="button" class="nx-cta" data-go="cta">'+cta[0]+' '+svgi('arrow','width="18" height="18" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"')+'</button></div>'+
+   '<div class="nx-hero"><div class="hey">Selamat Datang,</div><h2>'+esc(nama)+'<span class="nx-wave" aria-hidden="true">👋</span></h2><p>'+(adm?'Pantau pendaftaran perusahaan, verifikasi dokumen, dan rekap kelayakan dalam satu tampilan.':'Kelola data dan dokumen perusahaan Anda dengan lebih mudah melalui sistem terpadu Disnaker.')+'</p><button type="button" class="nx-cta" data-go="cta">'+cta[0]+' '+svgi('arrow','width="18" height="18" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"')+'</button></div>'+
    '<div class="nx-stats">'+stats.map(function(s,i){ var c={blue:['#3d8bff','#2fe3ff'],violet:['#8b5cff','#c09bff'],green:['#22d68a','#7dffc4'],amber:['#ffb020','#ffd27a']}[s[1]];
       return '<div class="nx-card nx-stat k-'+s[1]+'">'+ic(s[0],s[1],'lg')+'<div class="tx"><small>'+s[2]+'</small><b>'+esc(s[3])+'</b><em class="'+s[5]+'">'+(s[5]?'↓ ':'↑ ')+esc(s[4])+'</em></div>'+spark(s14.map(function(v,j){return v+(i===0?j*.15:0);}),c[0],c[1],'nxs'+i)+'</div>'; }).join('')+'</div>'+
    '<div class="nx-card nx-chart"><div class="top"><h3><span class="hi">'+svgi('chart','fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"')+'</span>Aktivitas Dokumen</h3><select class="nx-sel"><option value="30">30 Hari</option><option value="14">14 Hari</option><option value="7">7 Hari</option></select></div>'+
@@ -276,12 +276,22 @@ function sysPaint(home){
   var all=SYS.srv&&SYS.db, s0=$('.s0',home); if(s0){ s0.textContent=SYS.srv==null?'Memeriksa…':all?'Berjalan Normal':'Ada gangguan'; s0.style.color=all||SYS.srv==null?'':'#ff6b8a'; }
 }
 
+
+/* ---------- login v10.0: judul + lengkung cahaya di atas latar gedung ---------- */
+function loginArt(){
+  var a=$('#auth'); if(!a || $('.nx-art',a)) return;
+  var art=D.createElement('div'); art.className='nx-art';
+  art.innerHTML='<h2>DATA PENERAPAN<span>TATA KELOLA KERJA</span></h2><p>Pemantauan penerapan tata kelola kerja yang layak pada perusahaan di Kabupaten Tanjung Jabung Barat.</p>';
+  var c1=D.createElement('div'); c1.className='nx-arc'; var c2=D.createElement('div'); c2.className='nx-arc b';
+  a.appendChild(c1); a.appendChild(c2); a.appendChild(art);
+}
 /* ---------- siklus ---------- */
 function visDash(){ var a=$('#dashAdmin'), p=$('#dashPerusahaan');
   if(a && a.style.display!=='none' && getComputedStyle(a).display!=='none') return a;
   if(p && p.style.display!=='none' && getComputedStyle(p).display!=='none') return p; return null; }
 var busy=false;
 function refresh(force){
+  loginArt();
   var app=$('#app'); if(!app || getComputedStyle(app).display==='none') { H.classList.remove('nx-dash'); return; }
   sidebar(); header();
   var pg=visDash(); H.classList.toggle('nx-dash',!!pg);
@@ -299,6 +309,6 @@ setInterval(function(){ if(AUTO && visDash()) refresh(true); },60e3);
 window.addEventListener('popstate',soon);
 /* data baru setelah unggah/verifikasi: segarkan saat kembali ke Dashboard */
 D.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#sideMenu button'); if(b && /dashboard/i.test(b.textContent)) setTimeout(function(){ refresh(true); },150); },true);
-function boot(){ refresh(true); tick(); }
+function boot(){ loginArt(); refresh(true); tick(); }
 if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',boot); else boot();
 })();
